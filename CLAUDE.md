@@ -6,6 +6,6 @@ Lire la section « Pour développer » du README avant de modifier le projet.
 - Ne reproduis aucune question officielle d'Altus ou d'Acuity Insights : les mises en situation sont originales.
 - Le pied de page contient exactement « Outil de pratique non affilié à Altus ni à Acuity Insights. Les notes sont des estimations. » (construire.py le vérifie).
 - La question d'un jour déjà publié ne change jamais : un nouveau scénario reçoit un champ « depuis » (AAAA-MM) au plus tôt le mois suivant, et `node tests/calendrier.cjs` doit passer.
-- Nouvelle version : entrée en tête de `src/versions.json`, `python3 construire.py`, tous les tests (`npm test --prefix tests`), commit sur `main`, puis tag `vX.Y` poussé. Le workflow `.github/workflows/publier.yml` publie la version et son zip.
+- Nouvelle version : entrée en tête de `src/versions.json`, `python3 construire.py`, tous les tests (`npm test --prefix tests`), puis commit et push sur `main`. Le workflow `.github/workflows/publier.yml` crée alors le tag `vX.Y` et la version avec son zip (inutile de pousser un tag : la session Claude Code ne peut pas le faire).
 - Le dépôt est public : n'y mets jamais de fichier personnel de l'utilisateur (par exemple des simulations fournies par son école).
 - Le contenu dynamique est inséré avec textContent, jamais innerHTML. Toute nouvelle connexion réseau doit être ajoutée à la CSP dans `construire.py` et expliquée dans le README et LISEZ-MOI.txt.

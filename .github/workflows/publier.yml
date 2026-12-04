@@ -1,15 +1,28 @@
-# Publication d'une version : quand un tag vX.Y est poussé, GitHub construit l'archive à partir
-# des sources (python construire.py --tag vX.Y) et crée la page de la version avec le zip.
-# Les applications installées affichent ensuite « Nouvelle version disponible ».
+# Publication d'une version à partir des sources :
+# - à chaque push sur main, si la version en tête de src/versions.json n'est pas encore publiée,
+#   GitHub construit le zip (python construire.py) et crée la version vX.Y (tag compris) avec ses notes;
+# - un tag vX.Y poussé à la main fait la même chose pour ce tag.
+# Une version déjà publiée n'est jamais remplacée. Les applications installées affichent ensuite
+# « Nouvelle version disponible ».
 name: Publier une version
 
 on:
   push:
+    branches:
+      - main
+    paths:
+      - 'src/**'
+      - 'construire.py'
+      - '.github/workflows/publier.yml'
     tags:
       - 'v*'
 
 permissions:
   contents: write
+
+concurrency:
+  group: publier-une-version
+  cancel-in-progress: false
 
 jobs:
   publier:
@@ -27,16 +40,28 @@ jobs:
         run: python -m pip install --disable-pip-version-check pillow==12.3.0
 
       - name: Construire la version
-        run: python construire.py --tag "$GITHUB_REF_NAME"
+        id: construction
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            tag="$GITHUB_REF_NAME"
+          else
+            tag="v$(python -c 'import json; print(json.load(open("src/versions.json", encoding="utf-8"))[0]["version"])')"
+          fi
+          python construire.py --tag "$tag"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
-      - name: Publier la version
+      - name: Publier la version si elle ne l'est pas déjà
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ steps.construction.outputs.tag }}
         run: |
-          archive="dist/advent-of-casper-${TAG}.zip"
-          if gh release view "$TAG" > /dev/null 2>&1; then
-            gh release upload "$TAG" "$archive" --clobber
+          zip="advent-of-casper-${TAG}.zip"
+          if ! gh release view "$TAG" > /dev/null 2>&1; then
+            gh release create "$TAG" "dist/${zip}" --target "$GITHUB_SHA" --title "Advent of CASPer ${TAG#v}" --notes-file "dist/notes-${TAG}.md"
+            echo "Version ${TAG} publiée."
+          elif ! gh release view "$TAG" --json assets --jq '.assets[].name' | grep -qxF "$zip"; then
+            gh release upload "$TAG" "dist/${zip}"
+            echo "Zip ajouté à la version ${TAG}."
           else
-            gh release create "$TAG" "$archive" --verify-tag --title "Advent of CASPer ${TAG#v}" --notes-file "dist/notes-${TAG}.md"
+            echo "La version ${TAG} est déjà publiée : rien à faire."
           fi

@@ -112,8 +112,8 @@ Les tests utilisent une horloge fixe (4 décembre 2026, midi à Montréal). La c
 
 1. Ajoute une entrée en tête de `src/versions.json` : numéro, date et changements, écrits pour l'utilisateur.
 2. Lance `python3 construire.py`, puis les tests.
-3. Pousse sur `main`, puis crée et pousse le tag : `git tag v1.6` puis `git push origin v1.6`.
-4. GitHub Actions (`.github/workflows/publier.yml`) construit le zip à partir des sources et crée la version avec ses notes. La construction s'arrête si le tag ne correspond pas à `src/versions.json`. Les applications installées affichent l'avis dans les 20 heures qui suivent.
+3. Pousse sur `main`. GitHub Actions (`.github/workflows/publier.yml`) voit que la version en tête de `src/versions.json` n'est pas encore publiée : il construit le zip à partir des sources et crée la version `vX.Y` (tag compris) avec ses notes. Une version déjà publiée n'est jamais remplacée. Pousser soi-même un tag `vX.Y` fonctionne aussi.
+4. Les applications installées affichent l'avis de nouvelle version dans les 20 heures qui suivent.
 
 ### Règles du projet
 
