@@ -1,0 +1,42 @@
+# Publication d'une version : quand un tag vX.Y est poussé, GitHub construit l'archive à partir
+# des sources (python construire.py --tag vX.Y) et crée la page de la version avec le zip.
+# Les applications installées affichent ensuite « Nouvelle version disponible ».
+name: Publier une version
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer les sources
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Installer Pillow
+        run: python -m pip install --disable-pip-version-check pillow==12.3.0
+
+      - name: Construire la version
+        run: python construire.py --tag "$GITHUB_REF_NAME"
+
+      - name: Publier la version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          archive="dist/advent-of-casper-${TAG}.zip"
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "$archive" --clobber
+          else
+            gh release create "$TAG" "$archive" --verify-tag --title "Advent of CASPer ${TAG#v}" --notes-file "dist/notes-${TAG}.md"
+          fi

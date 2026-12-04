@@ -1,0 +1,84 @@
+/* ==========================================================================
+   Styles propres à la page « Question du jour »
+   ========================================================================== */
+.mise-en-page-jour { display: grid; gap: 1.25rem; align-items: start; }
+.colonne-calendrier { display: grid; gap: 1.25rem; min-width: 0; }
+.colonne-calendrier .carte + .carte { margin-top: 0; }
+@media (min-width: 960px) {
+  .mise-en-page-jour { grid-template-columns: minmax(330px, 400px) minmax(0, 1fr); }
+}
+.calendrier { container-type: inline-size; }
+.calendrier-entete { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.6rem; }
+.calendrier-entete h2 { margin: 0; font-size: 1.2rem; text-align: center; }
+table.grille { width: 100%; border-collapse: separate; border-spacing: 4px; table-layout: fixed; }
+.grille th { padding: 0 0 0.2rem; font-size: 0.75rem; font-weight: 600; color: var(--attenue); text-align: center; }
+.grille td { padding: 0; vertical-align: top; }
+.jour {
+  position: relative;
+  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
+  width: 100%; aspect-ratio: 1; min-height: 40px; padding: 0.3rem 0.35rem;
+  border: 1px solid var(--bordure); border-radius: 8px;
+  background: var(--surface); color: var(--texte);
+  font: inherit; text-align: left; cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.jour .numero { font-size: 1rem; font-weight: 700; line-height: 1; }
+.jour .etat { display: flex; align-items: center; gap: 0.2rem; min-height: 14px; font-size: 0.7rem; line-height: 1.1; color: var(--attenue); }
+.jour .etat-texte { display: none; }
+@container (min-width: 520px) {
+  .jour { padding: 0.45rem 0.5rem; }
+  .jour .numero { font-size: 1.25rem; }
+  .jour .etat-texte { display: inline; }
+}
+.jour:hover { border-color: var(--accent); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); transform: translateY(-1px); }
+.jour.aujourdhui { border: 2px solid var(--accent); }
+.jour.aujourdhui .numero { color: var(--accent); }
+.jour.fait { background: var(--succes-doux); border-color: var(--succes-trait); }
+.jour.fait .etat { color: var(--succes); font-weight: 700; }
+.jour.en-cours { background: var(--avert-doux); border-color: var(--avert-trait); }
+.jour.en-cours .etat { color: var(--avert); font-weight: 700; }
+.jour.aujourdhui.fait, .jour.aujourdhui.en-cours { border-width: 2px; }
+.jour.marque-ecrit::after, .jour.marque-video::after {
+  content: ""; position: absolute; left: 6px; right: 6px; bottom: 3px; height: 4px; border-radius: 2px;
+}
+.jour.marque-ecrit::after { background: var(--ecrit-trait); }
+.jour.marque-video::after { background: var(--video-trait); }
+.jour.selectionne { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--texte); }
+.jour.verrouille {
+  background: repeating-linear-gradient(135deg, var(--surface-2) 0 5px, var(--surface) 5px 10px);
+  color: var(--attenue); cursor: not-allowed;
+}
+.jour.verrouille:hover { transform: none; box-shadow: none; border-color: var(--bordure); }
+.legende { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin: 0.75rem 0 0.4rem; padding: 0; list-style: none; font-size: 0.85rem; color: var(--texte-2); }
+.legende li { display: flex; align-items: center; gap: 0.4rem; }
+.pastille { width: 0.95rem; height: 0.95rem; border-radius: 4px; border: 1px solid var(--bordure-forte); background: var(--surface); }
+.pastille-aujourdhui { border: 2px solid var(--accent); }
+.pastille-fait { background: var(--succes-doux); border-color: var(--succes-trait); }
+.pastille-en-cours { background: var(--avert-doux); border-color: var(--avert-trait); }
+.pastille-ecrit { background: var(--ecrit-trait); border-color: var(--ecrit-trait); }
+.pastille-video { background: var(--video-trait); border-color: var(--video-trait); }
+.pastille-verrou { background: repeating-linear-gradient(135deg, var(--surface-2) 0 3px, var(--surface) 3px 6px); }
+#message-calendrier:empty { display: none; }
+@media (max-width: 959px) {
+  .zone-exercice { scroll-margin-top: 1rem; }
+}
+
+
+/* Série de jours : la flamme */
+.carte-serie { border-top: 4px solid var(--flamme); }
+.carte-serie.serie-eteinte { border-top-color: var(--eteint); }
+.carte-serie.serie-attente { border-top-color: var(--avert-trait); }
+.serie-entete { display: flex; align-items: center; gap: 0.85rem; }
+.serie-entete h2 { margin: 0 0 0.2rem; font-size: 1.3rem; }
+.serie-allumee .serie-entete h2 { color: var(--flamme-texte); }
+.serie-etat { margin: 0; font-size: 0.92rem; color: var(--texte-2); }
+.serie-allumee .serie-entete .flamme { animation: vaciller 2.6s ease-in-out infinite; }
+.semaine { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.25rem; margin: 0.9rem 0 0.5rem; padding: 0; list-style: none; }
+.semaine li {
+  display: flex; flex-direction: column; align-items: center; gap: 0.15rem; padding: 0.3rem 0;
+  border-radius: 8px; font-size: 0.78rem; font-weight: 700; color: var(--attenue);
+}
+.semaine li.fait { color: var(--flamme-texte); }
+.semaine li.aujourdhui { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--bordure-forte); }
+.serie-record { margin: 0.25rem 0 0; font-size: 0.88rem; color: var(--texte-2); }
+.carte-serie .bouton-lien { margin-top: 0.15rem; color: var(--attenue); }

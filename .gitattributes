@@ -1,0 +1,4 @@
+# Les scripts Mac gardent des fins de ligne LF, même dans un clone sur Windows
+# (construire.py refuse un .sh ou un .command qui contient des CR).
+*.sh text eol=lf
+*.command text eol=lf

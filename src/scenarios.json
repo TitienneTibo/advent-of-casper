@@ -1,0 +1,615 @@
+[
+  {
+    "id": "fr-01",
+    "langue": "fr",
+    "type": "vidéo",
+    "titre": "La température notée d'avance",
+    "role": "Tu fais un stage en soins dans un CHSLD.",
+    "description": "Fin d'après-midi, dans un corridor. L'étage manque de personnel depuis le matin. Ta superviseure, Mme Tremblay, passe près de toi avec une pile de dossiers et te dit à voix basse : « Note que la température de M. Gagnon a été prise à 14 h. Écris 37,1, il est toujours à 37,1. On n'a juste pas eu le temps. » Derrière elle, par la porte entrouverte, tu aperçois M. Gagnon, plus pâle que d'habitude, qui demande un verre d'eau. Mme Tremblay attend ta réponse, visiblement épuisée.",
+    "questions": [
+      "Que fais-tu dans l'immédiat? Explique ton raisonnement.",
+      "Comment aborderais-tu, plus tard, la question du manque de personnel avec Mme Tremblay?"
+    ],
+    "competences": ["éthique", "professionnalisme", "communication"],
+    "source": "original"
+  },
+  {
+    "id": "fr-02",
+    "langue": "fr",
+    "type": "vidéo",
+    "titre": "Le temps de jeu",
+    "role": "Tu entraînes bénévolement une équipe de soccer de joueuses de 11 et 12 ans.",
+    "description": "Après un match perdu de justesse, dans le stationnement du parc. M. Bouchard, le père de Léa, s'approche, fâché : « Ma fille a joué quinze minutes. Tes favorites ont joué tout le match. Si ça continue, j'en parle à l'association et je l'écris dans le groupe Facebook des parents. » Léa se tient derrière lui, les yeux baissés. D'autres parents ralentissent pour écouter.",
+    "questions": [
+      "Que dis-tu à M. Bouchard sur le moment?",
+      "Quelle règle de temps de jeu te semblerait équitable pour une équipe de cet âge? Pourquoi?"
+    ],
+    "competences": ["communication", "équité", "résolution de problèmes"],
+    "source": "original"
+  },
+  {
+    "id": "fr-03",
+    "langue": "fr",
+    "type": "vidéo",
+    "titre": "La capture d'écran",
+    "role": "Tu travailles au service à la clientèle d'une entreprise de télécommunications.",
+    "description": "Salle de pause, midi. Deux collègues rient devant un téléphone. Dans la conversation de groupe de l'équipe, quelqu'un a publié une capture d'écran du dossier d'une cliente : son nom, son adresse et une note sur ses retards de paiement, avec un commentaire moqueur. Un collègue lance : « Relaxe, c'est juste entre nous. » Une employée arrivée la semaine dernière regarde ailleurs, mal à l'aise.",
+    "questions": [
+      "Que fais-tu?",
+      "Si c'était ta cheffe d'équipe qui avait publié la capture, ta réponse changerait-elle? Explique."
+    ],
+    "competences": ["éthique", "professionnalisme", "collaboration"],
+    "source": "original"
+  },
+  {
+    "id": "fr-04",
+    "langue": "fr",
+    "type": "vidéo",
+    "titre": "Le rapport cité en exemple",
+    "role": "Tu fais un baccalauréat en sciences biomédicales.",
+    "description": "Ton équipe vient de recevoir un A pour son rapport de laboratoire. À la fin du cours, la professeure t'annonce qu'elle aimerait le présenter comme modèle à la cohorte de l'an prochain. Dans le corridor, ton coéquipier Karim te prend à part, mal à l'aise : il a rédigé presque toute sa section avec un outil d'intelligence artificielle, ce que le plan de cours interdit. « Personne ne s'en est rendu compte. Si on dit quelque chose maintenant, c'est toute l'équipe qui va payer. »",
+    "questions": [
+      "Que fais-tu?",
+      "Comment en parles-tu avec Karim?"
+    ],
+    "competences": ["éthique", "collaboration", "communication"],
+    "source": "original"
+  },
+  {
+    "id": "fr-05",
+    "langue": "fr",
+    "type": "vidéo",
+    "titre": "Le deuxième panier",
+    "role": "Tu es bénévole à la banque alimentaire de ton quartier.",
+    "description": "Jour de distribution. La règle affichée à l'entrée : un panier par ménage inscrit. Mme Lavoie, que tu reconnais, revient dans la file pour un deuxième panier. Elle t'explique que sa sœur et ses deux enfants habitent chez elle depuis lundi, mais qu'ils ne sont pas encore inscrits. Derrière elle, des gens s'impatientent : « Pourquoi elle a droit à deux? » La coordonnatrice est partie pour l'après-midi.",
+    "questions": [
+      "Comment gères-tu la situation sur le moment?",
+      "Quelles modifications proposerais-tu à la coordonnatrice pour éviter ce genre de situation?"
+    ],
+    "competences": ["équité", "empathie", "résolution de problèmes"],
+    "source": "original"
+  },
+  {
+    "id": "fr-06",
+    "langue": "fr",
+    "type": "vidéo",
+    "titre": "Le retour du chalet",
+    "role": "Tu assistes à l'anniversaire d'un ami, dans un chalet à 45 minutes de la ville.",
+    "description": "Il est 1 h du matin. Jérémie, qui a conduit quatre personnes jusqu'au chalet, affirme qu'il n'a bu « que trois bières en quatre heures » et qu'il peut ramener tout le monde en ville. Camille commence à travailler tôt et veut partir maintenant. Quand tu hésites, Jérémie s'impatiente : « Tu me fais pas confiance? » Les autres te regardent.",
+    "questions": [
+      "Que fais-tu?",
+      "Comment préserverais-tu ta relation avec Jérémie après cette soirée?"
+    ],
+    "competences": ["éthique", "communication", "résolution de problèmes"],
+    "source": "original"
+  },
+  {
+    "id": "fr-07",
+    "langue": "fr",
+    "type": "écrit",
+    "titre": "La lettre de référence",
+    "role": "Tu as été responsable d'une équipe dans une épicerie l'été dernier.",
+    "description": "Ton ami Olivier, qui travaillait sous ta supervision, te demande d'être sa référence pour un emploi d'assistant technique en pharmacie. Il était chaleureux avec la clientèle, mais il est souvent arrivé en retard et a eu deux écarts de caisse. Il te dit que cet emploi est essentiel pour payer ses études.",
+    "questions": [
+      "Acceptes-tu d'être sa référence? Explique ton raisonnement.",
+      "Décris une situation où tu as dû donner une rétroaction honnête à quelqu'un que tu appréciais. Comment as-tu procédé?"
+    ],
+    "competences": ["éthique", "communication", "conscience de soi"],
+    "source": "original"
+  },
+  {
+    "id": "fr-08",
+    "langue": "fr",
+    "type": "écrit",
+    "titre": "Le dernier enfant",
+    "role": "Tu travailles dans un service de garde scolaire.",
+    "description": "À 17 h 50, le père d'Émile, 7 ans, arrive pour le chercher. Il parle lentement, semble somnolent et cherche ses mots. Il explique qu'il sort d'un double quart de travail à l'usine et qu'il a sa voiture dans le stationnement. Émile court vers lui, tout content. Tu es la seule personne de l'équipe encore sur place.",
+    "questions": [
+      "Que fais-tu?",
+      "Quelles personnes sont touchées par ta décision, et comment chacune pourrait-elle réagir?"
+    ],
+    "competences": ["éthique", "empathie", "résolution de problèmes"],
+    "source": "original"
+  },
+  {
+    "id": "fr-09",
+    "langue": "fr",
+    "type": "écrit",
+    "titre": "Le budget de l'association",
+    "role": "Tu es responsable du budget de l'association étudiante de ton programme.",
+    "description": "Il reste 1 500 $ à attribuer d'ici la fin de la session. Deux demandes sont sur la table. Le club de débat, présidé par ta meilleure amie, demande 1 500 $ pour participer à un tournoi à Toronto. Un groupe d'étudiants demande 1 200 $ pour offrir des ateliers de soutien en mathématiques ouverts à tous. Le vote a lieu demain et ta voix risque d'être décisive.",
+    "questions": [
+      "Comment prends-tu ta décision?",
+      "Comment gères-tu le conflit d'intérêts possible?"
+    ],
+    "competences": ["équité", "éthique", "professionnalisme"],
+    "source": "original"
+  },
+  {
+    "id": "fr-10",
+    "langue": "fr",
+    "type": "écrit",
+    "titre": "Les blagues sur l'accent",
+    "role": "Tu suis un cours obligatoire de première année au cégep.",
+    "description": "Ton professeur fait souvent des blagues sur l'accent des étudiants qui viennent des régions. La plupart des gens rient. Tu remarques cependant que Marie-Ève, originaire du Saguenay, ne prend plus la parole en classe depuis quelques semaines et s'assoit maintenant au fond de la salle.",
+    "questions": [
+      "Que fais-tu, si tu fais quelque chose? Pourquoi?",
+      "Comment ta réponse changerait-elle si tu étais toi-même la cible de ces blagues?"
+    ],
+    "competences": ["empathie", "communication", "équité"],
+    "source": "original"
+  },
+  {
+    "id": "fr-11",
+    "langue": "fr",
+    "type": "écrit",
+    "titre": "Les données retirées",
+    "role": "Tu fais un stage d'été dans un laboratoire de recherche universitaire.",
+    "description": "En compilant les résultats d'une étude, tu remarques que la postdoctorante qui te supervise a retiré trois participants de l'analyse sans le documenter. Avec eux, l'effet principal n'est plus statistiquement significatif. L'article doit être soumis vendredi, et ta lettre de recommandation pour la maîtrise dépend en partie d'elle.",
+    "questions": [
+      "Que fais-tu?",
+      "Selon toi, pourquoi l'intégrité en recherche est-elle importante pour le public?"
+    ],
+    "competences": ["éthique", "professionnalisme", "résilience"],
+    "source": "original"
+  },
+  {
+    "id": "fr-12",
+    "langue": "fr",
+    "type": "écrit",
+    "titre": "Les écrans en classe",
+    "role": "Tu représentes la population étudiante à la commission des études de ton cégep.",
+    "description": "La direction propose d'interdire les cellulaires et les ordinateurs portables pendant les cours, sauf quand une activité prévue par l'enseignante ou l'enseignant les exige. Une partie du corps enseignant y voit un moyen de réduire les distractions. Des étudiantes et des étudiants s'inquiètent : plusieurs travaillent ou sont parents et doivent rester joignables; d'autres utilisent des outils d'aide à la lecture ou à la prise de notes en raison d'un trouble d'apprentissage.",
+    "questions": [
+      "Quels sont les principaux arguments pour et contre cette mesure?",
+      "Quelle position défendrais-tu à la commission des études, et quelles conditions y ajouterais-tu?"
+    ],
+    "competences": ["résolution de problèmes", "équité", "communication"],
+    "source": "original"
+  },
+  {
+    "id": "fr-13",
+    "langue": "fr",
+    "type": "écrit",
+    "titre": "Une critique difficile à recevoir",
+    "role": "Tu poses ta candidature à un programme dans le domaine de la santé.",
+    "description": "Le comité d'admission s'intéresse à la façon dont les personnes candidates reçoivent la rétroaction et en tirent parti. Il n'y a pas de situation à analyser : réponds à partir de ton expérience personnelle.",
+    "questions": [
+      "Raconte une critique que tu as d'abord jugée injuste. Comment as-tu réagi sur le moment?",
+      "Qu'as-tu changé ensuite, et en quoi cette expérience t'aide-t-elle aujourd'hui à poursuivre tes objectifs?"
+    ],
+    "competences": ["résilience", "conscience de soi", "motivation"],
+    "source": "original"
+  },
+  {
+    "id": "fr-14",
+    "langue": "fr",
+    "type": "écrit",
+    "titre": "Le quatrième colocataire",
+    "role": "Tu partages un appartement à Montréal avec deux colocataires.",
+    "description": "Depuis deux mois, le chum de ta colocataire Alexandra dort à l'appartement cinq soirs par semaine. Il prend de longues douches, utilise la laveuse et mange parfois dans le frigo commun. Ton autre colocataire, Nicolas, est furieux. Il propose d'annoncer à Alexandra, par un message dans la conversation de groupe, que sa part du loyer augmente dès le mois prochain.",
+    "questions": [
+      "Comment abordes-tu la situation?",
+      "Quels principes devraient guider le partage des coûts dans une colocation?"
+    ],
+    "competences": ["communication", "équité", "collaboration"],
+    "source": "original"
+  },
+  {
+    "id": "fr-15",
+    "langue": "fr",
+    "type": "écrit",
+    "titre": "L'attente à l'urgence",
+    "role": "Tu es bénévole à l'accueil de l'urgence d'un hôpital.",
+    "description": "La salle d'attente est pleine et le délai prévu pour les cas jugés non urgents est de quatre heures. Un homme d'environ 70 ans, poli mais visiblement inquiet, te dit qu'il doit absolument voir un médecin avant 15 h : il est le proche aidant de sa femme atteinte d'Alzheimer, restée seule à la maison. Ce matin, une infirmière t'a rappelé que l'ordre de passage est déterminé uniquement par le triage.",
+    "questions": [
+      "Que fais-tu pour l'aider tout en respectant ton rôle?",
+      "Est-il juste que le triage ne tienne pas compte de la situation familiale des patients? Explique."
+    ],
+    "competences": ["empathie", "équité", "professionnalisme"],
+    "source": "original"
+  },
+  {
+    "id": "fr-16",
+    "langue": "fr",
+    "type": "écrit",
+    "titre": "La promotion",
+    "role": "Tu travailles depuis un an dans une petite agence de marketing.",
+    "description": "Ta gestionnaire t'offre un poste de coordination d'équipe. Ce poste implique de superviser ton collègue Samuel, qui travaille à l'agence depuis cinq ans, qui a assuré ton intégration à ton arrivée et qui avait lui-même posé sa candidature. Ta gestionnaire veut ta réponse d'ici demain matin.",
+    "questions": [
+      "Acceptes-tu le poste? Quels facteurs considères-tu?",
+      "Si tu acceptes, comment abordes-tu ta première conversation avec Samuel?"
+    ],
+    "competences": ["motivation", "communication", "conscience de soi"],
+    "source": "original"
+  },
+  {
+    "id": "fr-17",
+    "langue": "fr",
+    "type": "vidéo",
+    "titre": "La liste de vérification de l'échafaudage",
+    "role": "Tu fais un stage d'été dans une firme de génie civil.",
+    "description": "Tôt le matin, sur un chantier. Ton superviseur, Denis, te tend une liste de vérification d'échafaudage et un stylo : « Je l'ai regardé à 6 h, il est correct. Signe, que l'équipe puisse commencer. Chaque heure d'attente nous coûte 2 000 $. » Tu n'as vu aucune inspection. En levant les yeux, tu remarques qu'un garde-corps semble manquer au deuxième niveau. L'équipe attend au pied de l'échelle.",
+    "questions": [
+      "Que fais-tu?",
+      "Que dirais-tu à Denis s'il insiste?"
+    ],
+    "competences": ["éthique", "professionnalisme", "communication"],
+    "source": "original"
+  },
+  {
+    "id": "fr-18",
+    "langue": "fr",
+    "type": "vidéo",
+    "titre": "L'appel d'étude",
+    "role": "Tu es en deuxième année d'université.",
+    "description": "La veille d'un quiz individuel en ligne, ton amie Priya t'appelle, visiblement stressée. Elle est en probation et perdra sa place dans le programme si elle échoue à un autre cours. Elle propose que vous fassiez le quiz ensemble demain, en appel vidéo : « De toute façon, c'est à livre ouvert. S'entraider, ce n'est pas vraiment tricher. » Le plan de cours précise que les quiz doivent être faits seuls.",
+    "questions": [
+      "Que fais-tu?",
+      "Comment soutiendrais-tu Priya sans compromettre ton intégrité?"
+    ],
+    "competences": ["éthique", "empathie", "équité"],
+    "source": "original"
+  },
+  {
+    "id": "fr-19",
+    "langue": "fr",
+    "type": "vidéo",
+    "titre": "La livraison en retard",
+    "role": "Tu es chef d'équipe de soir dans une pizzeria achalandée.",
+    "description": "Vendredi soir, à l'heure de pointe. Marcus, un livreur, revient d'une livraison avec 40 minutes de retard. Le client a déjà appelé deux fois, furieux, et a été remboursé. Visiblement secoué, Marcus explique qu'il a eu un accrochage mineur et qu'il n'a pas pu appeler parce que la batterie de son cellulaire était à plat. Au haut-parleur, le propriétaire te demande de lui donner un avertissement écrit et de retenir le montant remboursé sur sa paie.",
+    "questions": [
+      "Comment gères-tu la situation avec Marcus?",
+      "Que réponds-tu au propriétaire?"
+    ],
+    "competences": ["empathie", "communication", "professionnalisme"],
+    "source": "original"
+  },
+  {
+    "id": "fr-20",
+    "langue": "fr",
+    "type": "vidéo",
+    "titre": "Les photos de l'atelier de bricolage",
+    "role": "Tu es bénévole dans un organisme qui offre des activités parascolaires aux enfants du quartier.",
+    "description": "Pendant un atelier de bricolage, une autre bénévole, Emma, prend des photos des enfants pour les publier sur son compte Instagram personnel. Le mois dernier, la mère d'un garçon a indiqué à l'équipe que son fils ne doit pas être photographié, en raison d'une situation de garde. Quand tu le mentionnes, Emma hausse les épaules : « C'est juste une story, ça disparaît dans 24 heures. »",
+    "questions": [
+      "Que fais-tu?",
+      "Quelle politique proposerais-tu à la coordonnatrice de l'organisme?"
+    ],
+    "competences": ["éthique", "professionnalisme", "résolution de problèmes"],
+    "source": "original"
+  },
+  {
+    "id": "fr-21",
+    "langue": "fr",
+    "type": "vidéo",
+    "titre": "Le résultat entendu à l'accueil",
+    "role": "Tu travailles à l'accueil d'une clinique de médecine familiale achalandée.",
+    "description": "Une infirmière passe près du comptoir et lance à voix haute à une collègue : « Le résultat du test de dépistage du VIH de la salle 3 est arrivé. » Quelques minutes plus tard, M. Chen, qui attend dans la salle d'attente, s'approche du comptoir. Il est convaincu que la patiente de la salle 3 est sa voisine et te demande de le lui confirmer. Il s'inquiète, parce que ses enfants jouent avec les siens.",
+    "questions": [
+      "Que réponds-tu à M. Chen?",
+      "Que ferais-tu, s'il y a lieu, au sujet du commentaire de l'infirmière?"
+    ],
+    "competences": ["éthique", "professionnalisme", "communication"],
+    "source": "original"
+  },
+  {
+    "id": "fr-22",
+    "langue": "fr",
+    "type": "vidéo",
+    "titre": "Dix minutes avant la présentation",
+    "role": "Tu fais partie d'une équipe de quatre dans un cours de gestion.",
+    "description": "Dix minutes avant que ton équipe présente devant la classe, ton coéquipier Alex annonce au groupe qu'il ne pourra pas présenter sa partie : il fait une crise de panique et veut rentrer chez lui. Une autre coéquipière, Bianca, réplique sèchement : « Alors je vais dire au prof que tu n'as rien fait de la session. » La présentation compte pour 30 % de la note finale.",
+    "questions": [
+      "Que fais-tu dans les dix prochaines minutes?",
+      "Comment aborderais-tu le commentaire de Bianca, après la présentation?"
+    ],
+    "competences": ["empathie", "collaboration", "résolution de problèmes"],
+    "source": "original"
+  },
+  {
+    "id": "fr-23",
+    "langue": "fr",
+    "type": "écrit",
+    "titre": "Les billets de spectacle",
+    "role": "Tu travailles depuis peu au service des événements d'une ville.",
+    "description": "Un promoteur de spectacles qui soumissionne pour un contrat de la ville t'envoie deux billets VIP gratuits pour un spectacle à guichets fermés, « pour te remercier de ton aide ». Tu as participé à la préparation des documents qui servent à évaluer les soumissions. Un collègue te dit que tout le monde accepte les petits cadeaux et que refuser serait malaisant.",
+    "questions": [
+      "Que fais-tu des billets?",
+      "Où places-tu la limite entre une politesse et un conflit d'intérêts?"
+    ],
+    "competences": ["éthique", "professionnalisme", "conscience de soi"],
+    "source": "original"
+  },
+  {
+    "id": "fr-24",
+    "langue": "fr",
+    "type": "écrit",
+    "titre": "Une bourse, deux finalistes",
+    "role": "Tu fais partie d'un comité étudiant qui remet une seule bourse communautaire de 5 000 $.",
+    "description": "Il reste deux finalistes. La première a d'excellentes notes et une longue liste d'activités bénévoles, organisées pour la plupart par son école privée. La seconde a des notes un peu plus faibles, travaille 25 heures par semaine pour aider sa famille et a lancé un club de devoirs dans son immeuble. Le comité est divisé à parts égales.",
+    "questions": [
+      "Quels facteurs devraient compter le plus dans cette décision?",
+      "Comment aiderais-tu le comité à prendre une décision que tout le monde peut accepter?"
+    ],
+    "competences": ["équité", "collaboration", "résolution de problèmes"],
+    "source": "original"
+  },
+  {
+    "id": "fr-25",
+    "langue": "fr",
+    "type": "écrit",
+    "titre": "Le petit-fils interprète",
+    "role": "Tu es bénévole à l'accompagnement des patients dans un hôpital.",
+    "description": "Une dame âgée qui parle seulement le pendjabi s'apprête à signer un formulaire de consentement pour une intervention. Son petit-fils de 14 ans traduit pour elle. Tu remarques qu'il résume chaque paragraphe en quelques mots et qu'il lui répète « c'est correct, signe ». L'infirmière est occupée et dit qu'un interprète professionnel prendrait 45 minutes à arriver.",
+    "questions": [
+      "Que fais-tu?",
+      "Pourquoi le consentement éclairé peut-il être particulièrement difficile à obtenir quand il y a une barrière linguistique?"
+    ],
+    "competences": ["éthique", "empathie", "communication"],
+    "source": "original"
+  },
+  {
+    "id": "fr-26",
+    "langue": "fr",
+    "type": "écrit",
+    "titre": "Le dossier photographié",
+    "role": "Tu es en première année d'un programme en sciences de la santé.",
+    "description": "Pendant une visite d'observation clinique, tu vois ton amie et collègue de classe photographier le dossier d'une patiente avec son cellulaire. On y voit le nom, la date de naissance et le diagnostic de la patiente. Plus tard, elle t'explique que c'était « juste pour étudier les médicaments à la maison » et qu'elle supprimera la photo après l'examen. La semaine dernière, elle t'a confié qu'elle vit une dépression et qu'elle a peur d'échouer au cours.",
+    "questions": [
+      "Que fais-tu?",
+      "Comment un programme devrait-il concilier responsabilisation et soutien envers une personne étudiante dans cette situation?"
+    ],
+    "competences": ["professionnalisme", "éthique", "empathie"],
+    "source": "original"
+  },
+  {
+    "id": "fr-27",
+    "langue": "fr",
+    "type": "écrit",
+    "titre": "La semaine de quatre jours",
+    "role": "Tu fais partie du comité consultatif citoyen de ta municipalité.",
+    "description": "La municipalité envisage un projet pilote : le personnel municipal travaillerait quatre jours par semaine (32 heures) pour le même salaire. Les partisans évoquent un meilleur bien-être et un recrutement plus facile. Les opposants s'inquiètent de la réduction des heures de service à la population et de l'équité envers les contribuables qui travaillent cinq jours par semaine.",
+    "questions": [
+      "À quelles questions voudrais-tu obtenir des réponses avant de recommander ce projet pilote?",
+      "L'appuierais-tu? Défends ta position tout en reconnaissant le point de vue opposé."
+    ],
+    "competences": ["résolution de problèmes", "équité", "communication"],
+    "source": "original"
+  },
+  {
+    "id": "fr-28",
+    "langue": "fr",
+    "type": "écrit",
+    "titre": "Une erreur qui a touché d'autres personnes",
+    "role": "Tu poses ta candidature à un programme professionnel.",
+    "description": "Les comités d'admission valorisent les personnes candidates qui assument la responsabilité de leurs actes. Il n'y a pas de situation à analyser : réponds à partir de ton expérience personnelle.",
+    "questions": [
+      "Décris une situation où tu as commis une erreur qui a eu des conséquences pour d'autres personnes. Comment l'as-tu gérée?",
+      "Qu'as-tu appris sur toi-même, et en quoi cette expérience influence-t-elle ta façon d'envisager ta future pratique professionnelle?"
+    ],
+    "competences": ["conscience de soi", "résilience", "motivation"],
+    "source": "original"
+  },
+  {
+    "id": "fr-29",
+    "langue": "fr",
+    "type": "écrit",
+    "titre": "Trente minutes après la fermeture",
+    "role": "Tu travailles à temps partiel dans un magasin de vêtements.",
+    "description": "Ta gérante demande régulièrement au personnel de poinçonner à l'heure de fermeture, puis de rester trente minutes pour ranger le magasin « en équipe ». La plupart de tes collègues sont aux études, ont besoin de cet emploi et ne se plaignent pas. L'un d'eux, Thomas, te dit qu'il pense porter plainte aux Normes du travail (CNESST) et te demande si tu l'appuierais.",
+    "questions": [
+      "Que réponds-tu à Thomas?",
+      "Que ferais-tu si la gérante te demandait directement si quelqu'un compte porter plainte?"
+    ],
+    "competences": ["éthique", "équité", "collaboration"],
+    "source": "original"
+  },
+  {
+    "id": "fr-30",
+    "langue": "fr",
+    "type": "écrit",
+    "titre": "L'admission par tirage au sort",
+    "role": "Tu participes à un forum public sur l'admission universitaire.",
+    "description": "Certaines personnes proposent que les programmes contingentés choisissent leurs étudiants par tirage au sort parmi toutes les candidatures qui atteignent un seuil scolaire minimal. Selon elles, de petits écarts de notes ou de résultats d'entrevue ne permettent pas de prédire qui deviendra un meilleur professionnel, et un tirage réduirait l'avantage des personnes qui peuvent se payer une préparation privée coûteuse.",
+    "questions": [
+      "Quelles sont les forces et les faiblesses de cette proposition?",
+      "L'appuierais-tu? Pourquoi?"
+    ],
+    "competences": ["équité", "résolution de problèmes", "motivation"],
+    "source": "original"
+  },
+  {
+    "id": "fr-31",
+    "langue": "fr",
+    "type": "écrit",
+    "titre": "Le voisin qui cogne à la porte",
+    "role": "Tu habites un immeuble à logements et tu es en pleine période d'examens.",
+    "description": "Ton voisin âgé, M. Okafor, qui vit seul, cogne maintenant à ta porte plusieurs fois par semaine, parfois tard le soir, pour que tu l'aides avec sa télécommande ou simplement pour jaser. La semaine dernière, il ne se souvenait plus qu'il était déjà venu te voir le jour même. Tu manques de sommeil et, à ta connaissance, il n'a pas de famille à proximité.",
+    "questions": [
+      "Comment gères-tu la situation?",
+      "Comment concilies-tu l'aide aux autres et la protection de ton propre bien-être? Décris une situation où tu as dû le faire."
+    ],
+    "competences": ["empathie", "résilience", "résolution de problèmes"],
+    "source": "original"
+  },
+  {
+    "id": "fr-32",
+    "langue": "fr",
+    "type": "écrit",
+    "titre": "Deux jours avant le championnat",
+    "role": "Tu es capitaine de l'équipe universitaire de volleyball.",
+    "description": "Deux jours avant le championnat provincial, ton coéquipier Samuel te confie qu'il s'est frappé la tête durement à l'entraînement d'hier et qu'il a des maux de tête depuis. Il veut jouer et te demande de n'en parler à personne. Quand tu fais allusion au problème, l'entraîneur répond que Samuel « a l'air correct » et que l'équipe a besoin de lui.",
+    "questions": [
+      "Que fais-tu?",
+      "Comment gérerais-tu la réaction des membres de l'équipe qui n'acceptent pas ta décision?"
+    ],
+    "competences": ["éthique", "collaboration", "résilience"],
+    "source": "original"
+  },
+  {
+    "id": "fr-33",
+    "langue": "fr",
+    "type": "écrit",
+    "titre": "Les cartes-cadeaux",
+    "role": "Tu travailles à la caisse d'une pharmacie de quartier.",
+    "description": "Un mardi matin, M. Lavoie, un client régulier d'environ 80 ans, dépose sur le comptoir huit cartes-cadeaux de 200 $. Il semble nerveux et garde son téléphone collé à l'oreille. Entre deux phrases, il t'explique que son petit-fils a eu un accident à l'étranger et qu'il doit payer un avocat avant midi. La personne au bout du fil lui a demandé de ne parler de cet appel à personne, pas même à sa fille.\n\nPrès de la caisse, une affiche de la police décrit justement ce genre de fraude. Derrière M. Lavoie, la file s'allonge et une cliente soupire bruyamment. Ta gérante, occupée au laboratoire, te lance de loin : « On n'est pas là pour juger les achats des clients. Passe la vente. »\n\nM. Lavoie te tend sa carte de débit d'une main qui tremble.",
+    "questions": [
+      "Que fais-tu? Explique ton raisonnement.",
+      "Si M. Lavoie se fâchait et exigeait que tu passes la vente, que ferais-tu?"
+    ],
+    "competences": ["éthique", "empathie", "communication"],
+    "depuis": "2027-01",
+    "source": "original"
+  },
+  {
+    "id": "fr-34",
+    "langue": "fr",
+    "type": "écrit",
+    "titre": "Les boîtes de la banque alimentaire",
+    "role": "Tu coordonnes les bénévoles d'une banque alimentaire.",
+    "description": "Depuis quelques semaines, il manque chaque vendredi deux ou trois boîtes de denrées au moment de la distribution. Jeudi soir, en fermant le local, tu vois Ginette, bénévole depuis six ans et pilier de l'organisme, déposer discrètement deux boîtes dans le coffre de sa voiture.\n\nQuand tu lui en parles le lendemain, elle fond en larmes. Depuis qu'elle a perdu son emploi, elle a du mal à nourrir ses deux adolescents, mais elle a trop honte pour s'inscrire comme bénéficiaire auprès de gens qu'elle connaît. La règle de l'organisme est claire : les bénévoles ne peuvent pas se servir dans les dons.\n\nD'autres bénévoles ont remarqué les boîtes manquantes. Certains soupçonnent un nouveau bénévole, arrivé il y a un mois, et en parlent ouvertement dans le groupe de discussion de l'équipe.",
+    "questions": [
+      "Comment réagis-tu face à Ginette? Explique ce qui guide ta décision.",
+      "Que fais-tu au sujet des soupçons qui visent le nouveau bénévole?"
+    ],
+    "competences": ["équité", "empathie", "résolution de problèmes"],
+    "depuis": "2027-01",
+    "source": "original"
+  },
+  {
+    "id": "fr-35",
+    "langue": "fr",
+    "type": "vidéo",
+    "titre": "La fête au camp de jour",
+    "role": "Tu animes un groupe d'enfants de 7 ans dans un camp de jour municipal.",
+    "description": "Midi, au parc. Il fait chaud et les enfants sont excités depuis le matin. Ton coanimateur, Jérémie, distribue des biscuits maison apportés par la mère de Nathan pour son anniversaire. Les biscuits n'ont pas d'étiquette. Sur la liste remise ce matin, tu vois que Maëlle est allergique aux arachides; sa fiche précise qu'elle a un auto-injecteur d'épinéphrine dans son sac.\n\nMaëlle tend déjà la main. Jérémie hausse les épaules : « La mère m'a dit qu'il n'y avait pas de noix. Tu ne vas pas l'empêcher de fêter avec les autres. » Plusieurs enfants scandent le nom de Nathan. La mère de Nathan, restée pour la fête, vous regarde, un peu vexée, pendant que Maëlle te fixe avec espoir.",
+    "questions": [
+      "Que fais-tu dans l'immédiat?",
+      "Une fois la journée terminée, que proposerais-tu à l'équipe du camp pour éviter que la situation se reproduise?"
+    ],
+    "competences": ["résolution de problèmes", "communication", "professionnalisme"],
+    "depuis": "2027-01",
+    "source": "original"
+  },
+  {
+    "id": "fr-36",
+    "langue": "fr",
+    "type": "écrit",
+    "titre": "Le fichier des clients",
+    "role": "Tu fais un stage d'été dans un petit cabinet de services financiers.",
+    "description": "Ton superviseur, Marc-André, est apprécié de toute l'équipe et t'a beaucoup aidé depuis ton arrivée. Vendredi, à 16 h 30, il te demande d'exporter la liste complète des clients (noms, adresses, numéros de téléphone et montants investis) et de la lui envoyer à son adresse courriel personnelle : il veut avancer un dossier à son chalet pendant la fin de semaine, et il n'y a pas accès au réseau du cabinet.\n\nPendant ta formation, on t'a expliqué que les données des clients ne doivent jamais sortir des systèmes du cabinet et qu'un manquement peut entraîner un congédiement. Marc-André insiste : « Je fais ça tout le temps, c'est juste pour gagner du temps. Le dossier doit être prêt lundi matin pour notre plus gros client. »\n\nLes autres employés sont déjà partis.",
+    "questions": [
+      "Que réponds-tu à Marc-André? Explique ton raisonnement.",
+      "Si tu apprenais lundi qu'une autre stagiaire lui a envoyé le fichier, que ferais-tu?"
+    ],
+    "competences": ["éthique", "professionnalisme", "communication"],
+    "depuis": "2027-01",
+    "source": "original"
+  },
+  {
+    "id": "fr-37",
+    "langue": "fr",
+    "type": "écrit",
+    "titre": "Le stage à l'étranger",
+    "role": "Tu termines ta deuxième année d'université.",
+    "description": "Après des mois de démarches, ta candidature à un stage de trois mois dans un centre de santé communautaire au Sénégal vient d'être retenue. C'est le projet dont tu rêves depuis le secondaire, et il pourrait peser dans ta demande d'admission au programme que tu vises. Tu dois confirmer ta place d'ici 48 heures; aucun report n'est possible.\n\nHier, ta mère, qui élève seule tes deux jeunes frères, s'est fracturé la jambe. Elle ne pourra pas conduire pendant au moins deux mois, et tu es la seule autre personne de la famille qui a son permis. Elle t'assure qu'elle se débrouillera avec l'aide des voisins et refuse que tu renonces à ton stage pour elle. Ton frère de 9 ans, lui, te demande en pleurant si tu vas vraiment partir.",
+    "questions": [
+      "Que fais-tu? Explique comment tu prends ta décision.",
+      "Décris une situation où tu as dû renoncer à quelque chose d'important pour toi. Qu'en as-tu retiré?"
+    ],
+    "competences": ["motivation", "résilience", "conscience de soi"],
+    "depuis": "2027-01",
+    "source": "original"
+  },
+  {
+    "id": "fr-38",
+    "langue": "fr",
+    "type": "écrit",
+    "titre": "L'horaire des Fêtes",
+    "role": "Tu prépares les horaires du personnel d'une épicerie.",
+    "description": "Selon la convention collective, les congés des Fêtes sont attribués par ancienneté. Résultat : depuis trois ans, ce sont presque toujours les mêmes employés étudiants qui travaillent le 24 et le 25 décembre.\n\nCette année, Sofia, une étudiante qui travaille à l'épicerie depuis deux ans, vient te voir. Sa grand-mère est en soins palliatifs à Gaspé et ce sera probablement son dernier Noël. Sofia te demande d'être en congé le 24. Robert, le seul employé qui pourrait la remplacer, refuse sèchement d'échanger son congé : il rappelle qu'il a attendu quinze ans avant d'avoir ses Noëls.\n\nLe gérant te laisse décider, à condition que l'horaire soit affiché demain matin et que le magasin ait assez de personnel.",
+    "questions": [
+      "Que fais-tu? Explique ton raisonnement.",
+      "Est-il juste d'attribuer les congés selon l'ancienneté? Explique."
+    ],
+    "competences": ["équité", "empathie", "résolution de problèmes"],
+    "depuis": "2027-01",
+    "source": "original"
+  },
+  {
+    "id": "fr-39",
+    "langue": "fr",
+    "type": "vidéo",
+    "titre": "L'idée présentée au conseil",
+    "role": "Tu travailles dans un organisme communautaire d'aide aux devoirs.",
+    "description": "Salle de réunion, en fin de journée. Il y a deux semaines, ton collègue Amadou a proposé en réunion d'équipe un programme de tutorat entre élèves; la coordonnatrice, Nathalie, l'avait interrompu en disant que ce n'était pas le moment. Ce soir, devant le conseil d'administration, Nathalie présente exactement ce projet comme sa propre idée et reçoit des félicitations.\n\nAmadou ne dit rien. À la sortie, il te glisse qu'il se demande à quoi ça sert de proposer des idées ici et qu'il pense à quitter l'organisme. Nathalie est ta supérieure immédiate : c'est elle qui rédigera ton évaluation annuelle le mois prochain. Elle s'approche de vous en souriant et vous demande comment vous avez trouvé la présentation.",
+    "questions": [
+      "Que réponds-tu à Nathalie sur le moment?",
+      "Que fais-tu ensuite, auprès d'Amadou et de Nathalie? Explique ton raisonnement."
+    ],
+    "competences": ["équité", "communication", "collaboration"],
+    "depuis": "2027-01",
+    "source": "original"
+  },
+  {
+    "id": "fr-40",
+    "langue": "fr",
+    "type": "écrit",
+    "titre": "Le portefeuille trouvé",
+    "role": "Tu fais des courses dans un centre commercial.",
+    "description": "Dans le stationnement, tu trouves un portefeuille qui contient 340 $ en argent comptant. Il n'y a aucune pièce d'identité, seulement la carte de fidélité d'une pharmacie du centre.",
+    "questions": [
+      "Que fais-tu?",
+      "Décris une situation où tu as fait ce qui te semblait juste alors que personne ne t'aurait reproché d'agir autrement."
+    ],
+    "competences": ["éthique", "conscience de soi"],
+    "depuis": "2027-01",
+    "source": "original"
+  },
+  {
+    "id": "fr-41",
+    "langue": "fr",
+    "type": "vidéo",
+    "titre": "L'appel de la mère de Thomas",
+    "role": "Thomas est ton meilleur ami depuis le primaire.",
+    "description": "Thomas t'écrit : « Si ma mère t'appelle, dis-lui que j'ai dormi chez toi hier. » Tu ne l'as pas vu depuis une semaine. Une minute plus tard, ton téléphone sonne : c'est sa mère, et elle semble inquiète.",
+    "questions": [
+      "Que dis-tu à la mère de Thomas?",
+      "Que dis-tu ensuite à Thomas?"
+    ],
+    "competences": ["éthique", "communication"],
+    "depuis": "2027-01",
+    "source": "original"
+  },
+  {
+    "id": "fr-42",
+    "langue": "fr",
+    "type": "écrit",
+    "titre": "L'examen en ligne",
+    "role": "Tu suis un cours de chimie à distance.",
+    "description": "Pendant un examen en ligne fait à la maison, une amie du cours t'écrit pour te demander la réponse à une question. Elle ajoute qu'elle risque d'échouer le cours si elle rate cet examen.",
+    "questions": [
+      "Que fais-tu?",
+      "Comment en parles-tu avec elle après l'examen?"
+    ],
+    "competences": ["éthique", "communication"],
+    "depuis": "2027-01",
+    "source": "original"
+  },
+  {
+    "id": "fr-43",
+    "langue": "fr",
+    "type": "écrit",
+    "titre": "Une décision contestée",
+    "role": "Tu poses ta candidature à un programme universitaire.",
+    "description": "Il n'y a pas de situation à analyser : réponds à partir de ton expérience personnelle.",
+    "questions": [
+      "Décris une décision difficile que tu as prise alors que des personnes importantes pour toi n'étaient pas d'accord. Comment l'as-tu prise?",
+      "Avec le recul, referais-tu le même choix? Pourquoi?"
+    ],
+    "competences": ["conscience de soi", "résilience", "motivation"],
+    "depuis": "2027-01",
+    "source": "original"
+  }
+]

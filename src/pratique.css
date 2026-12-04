@@ -1,0 +1,75 @@
+/* ==========================================================================
+   Styles propres à la page « Pratique illimitée »
+   ========================================================================== */
+.filtres { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.75rem 1rem; align-items: end; }
+.champ { display: flex; flex-direction: column; gap: 0.3rem; }
+.champ-case { align-self: center; padding-top: 1.4rem; }
+#compte-filtre { margin: 0.75rem 0 0; }
+.bandeau-serie {
+  margin-top: 1.25rem; padding: 1rem 1.25rem;
+  border: 1px solid var(--accent); border-radius: var(--rayon); background: var(--accent-doux);
+}
+.bandeau-serie h2 { margin-bottom: 0.4rem; font-size: 1.1rem; }
+.progression { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.85rem; }
+progress { width: min(320px, 100%); height: 0.8rem; accent-color: var(--accent); }
+.zone-exercice { margin-top: 1.25rem; }
+.vide {
+  padding: 1.25rem; border: 1px dashed var(--bordure-forte); border-radius: var(--rayon);
+  background: var(--surface); color: var(--texte-2);
+}
+.vide p:last-child { margin-bottom: 0; }
+.liste-brouillons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+
+.tuiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin: 0 0 1.25rem; padding: 0; list-style: none; }
+.tuile { padding: 0.85rem 1rem; border: 1px solid var(--bordure); border-left: 4px solid var(--accent); border-radius: 8px; }
+.tuile .etiquette { display: flex; align-items: center; gap: 0.35rem; font-size: 0.85rem; color: var(--attenue); }
+.tuile .etiquette .icone { color: var(--accent); }
+.tuile-serie { border-left-color: var(--flamme); background: var(--flamme-doux); }
+.tuile-serie .etiquette { color: var(--texte-2); }
+.tuile-serie .valeur { color: var(--flamme-texte); }
+.tuile-jour { border-left-color: var(--succes-trait); }
+.tuile-jour .etiquette .icone { color: var(--succes-trait); }
+.tuile .valeur { overflow-wrap: anywhere; }
+.mention-dictee { font-size: 0.82rem; color: var(--attenue); }
+.tuile .valeur { display: block; font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+.tuile .unite { font-size: 1rem; font-weight: 600; color: var(--attenue); }
+.liste-suggestions { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.liste-suggestions li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 1rem; padding: 0.5rem 0.75rem; border: 1px solid var(--bordure); border-radius: 8px; }
+
+.figure-graphe { position: relative; margin: 1.5rem 0; }
+.figure-graphe figcaption { margin-bottom: 0.75rem; }
+.titre-graphe { display: block; font-weight: 700; }
+.sous-titre-graphe { display: block; font-size: 0.88rem; color: var(--attenue); }
+.graphe-competences { margin: 0; padding: 0; list-style: none; }
+.ligne-graphe {
+  display: grid; grid-template-columns: minmax(8.5rem, 12rem) minmax(0, 1fr) 3rem;
+  align-items: center; gap: 0.75rem; padding: 0.3rem 0.4rem; border-radius: 6px;
+}
+.graphe-competences .ligne-graphe:hover, .graphe-competences .ligne-graphe:focus-visible { background: var(--surface-2); }
+.ligne-graphe .nom { font-size: 0.93rem; }
+.valeur-graphe { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+.valeur-graphe.sans-donnee { font-weight: 400; color: var(--attenue); }
+svg.barre { display: block; width: 100%; height: 14px; overflow: visible; }
+.barre .piste { fill: var(--graphe-piste); }
+.barre .remplissage { fill: var(--graphe-barre); }
+.infobulle {
+  position: absolute; z-index: 5; max-width: 270px; padding: 0.5rem 0.65rem;
+  border: 1px solid var(--bordure); border-radius: 8px; background: var(--surface);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18); font-size: 0.85rem; pointer-events: none;
+}
+.infobulle strong { display: block; font-size: 1.05rem; color: var(--texte); }
+.infobulle span { color: var(--texte-2); }
+.vue-tableau { margin-top: 0.75rem; }
+.section-historique { margin-top: 1.5rem; }
+td .bouton-petit { white-space: nowrap; }
+.bilan h3 { margin-top: 1.25rem; }
+pre.modele {
+  overflow-x: auto; margin: 0.5rem 0 0; padding: 0.75rem;
+  border-radius: 8px; background: var(--surface-2); font-size: 0.85rem; line-height: 1.45;
+}
+#resultat-import:empty { display: none; }
+@media (max-width: 560px) {
+  .ligne-graphe { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0.3rem; }
+  .ligne-graphe svg.barre { grid-column: 1 / -1; grid-row: 2; }
+  .champ-case { padding-top: 0; }
+}

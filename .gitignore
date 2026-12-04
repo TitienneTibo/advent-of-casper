@@ -1,0 +1,12 @@
+# Résultats de construction (les versions publiées sont sur la page Releases)
+dist/
+*.zip
+
+# Tests
+tests/captures/
+node_modules/
+
+# Divers
+__pycache__/
+.env
+.DS_Store

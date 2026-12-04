@@ -1,0 +1,94 @@
+ADVENT OF CASPER — version {{VERSION}}
+Entraînement au jugement situationnel. Outil de pratique non affilié à Altus ni à Acuity Insights.
+
+DÉJÀ INSTALLÉ? METTRE À JOUR (tes réponses sont gardées)
+  Windows : clic droit sur le zip, « Extraire tout », puis double-clique sur « Mettre à jour sur Windows ».
+  Mac : double-clique sur le zip, puis double-clique sur « Mettre à jour sur Mac ».
+  Rien à désinstaller avant. La mise à jour remplace seulement l'application et garde le même
+  navigateur : tes réponses, ta série de jours, tes brouillons et tes réglages restent là.
+  Par prudence, tu peux d'abord faire Réglages > « Sauvegarder mes données ».
+  Les mêmes avertissements de sécurité qu'à l'installation peuvent s'afficher (voir ci-dessous).
+  Si une ancienne fenêtre du site est ouverte, ferme-la après la mise à jour.
+
+NOUVELLES VERSIONS
+  Quand une nouvelle version est publiée, un bandeau « Nouvelle version disponible » s'affiche en haut
+  du site, avec un bouton pour télécharger le zip. Installe-la ensuite avec « Mettre à jour » (voir plus haut).
+  Toutes les versions : {{PAGE_VERSIONS}}
+  Sur la page d'une version, télécharge le fichier qui commence par advent-of-casper-v dans la liste
+  « Assets », pas « Source code ».
+  Pour le savoir, le site demande une fois par jour à GitHub le numéro de la dernière version (avec Internet).
+  Rien d'autre n'est envoyé. Pour désactiver l'avis : Réglages > Mises à jour.
+
+INSTALLER (première fois)
+
+Windows
+  1. Clic droit sur le fichier zip, puis « Extraire tout ».
+  2. Dans le dossier extrait, double-clique sur « Installer sur Windows ».
+     Si Windows affiche « Windows a protégé votre ordinateur », clique sur
+     « Informations complémentaires », puis sur « Exécuter quand même ».
+  3. C'est tout : le raccourci « Advent of CASPer » est sur ton Bureau et dans le menu Démarrer.
+
+Mac
+  1. Double-clique sur le fichier zip pour le décompresser.
+  2. Double-clique sur « Installer sur Mac ».
+     Si macOS refuse de l'ouvrir : clic droit (ou Ctrl+clic) sur le fichier, puis « Ouvrir », puis « Ouvrir ».
+     Si ce choix n'apparaît pas : Réglages Système > Confidentialité et sécurité > « Ouvrir quand même ».
+     Autre solution : ouvre Terminal, tape « bash » suivi d'une espace, glisse le fichier
+     dans la fenêtre, puis appuie sur Entrée.
+  3. L'app « Advent of CASPer » est dans le dossier Applications de ton dossier personnel,
+     avec un raccourci sur ton Bureau.
+
+UTILISER
+  Double-clique sur le raccourci « Advent of CASPer ». Le site s'ouvre dans une fenêtre de Chrome
+  (ou d'Edge sur Windows si Chrome n'est pas installé).
+  Aucun serveur et aucun Node.js ne sont nécessaires. Internet sert seulement à la dictée au micro
+  et à l'avis de nouvelle version.
+  Sans rien installer, tu peux aussi ouvrir directement fichiers/advent-of-casper.html.
+
+QUESTION DU JOUR : ÉCRIT OU VIDÉO
+  Par défaut, la question du jour se fait à l'écrit. Sous le calendrier (ou dans Réglages), choisis
+  « Écrit et vidéo » pour suivre le format de chaque mise en situation, ou « Vidéo seulement ».
+  La pratique illimitée propose les deux formats et des mises en situation courtes, moyennes ou longues.
+
+RÉPONDRE À VOIX HAUTE (facultatif)
+  Avant de commencer, coche « Dictée au micro », « Enregistrer ma réponse », ou les deux.
+  Dictée au micro
+    Ce que tu dis s'écrit dans la zone de réponse; tu peux corriger au clavier.
+    Fonctionne dans Chrome et Edge, avec Internet : le son est transcrit par le service du navigateur
+    (Google pour Chrome, Microsoft pour Edge).
+    Clique d'abord sur « Tester la dictée ». Si elle ne fonctionne pas (certains navigateurs la bloquent
+    pour un fichier ouvert depuis l'ordinateur), utilise la dictée de ton système dans la zone de réponse :
+    Windows + H sur Windows; sur Mac, la touche Micro du clavier ou le menu Édition > Démarrer la dictée
+    (le raccourci se choisit dans Réglages Système > Clavier > Dictée).
+  Enregistrer ma réponse
+    La caméra et le micro enregistrent ta réponse pour que tu puisses te revoir. L'enregistrement reste
+    sur ton ordinateur et disparaît quand tu changes de question ou fermes la page, sauf si tu le télécharges.
+  Pour la correction, c'est le texte (tapé ou dicté) qui est copié vers Claude, pas l'audio.
+  Le navigateur demande l'autorisation d'utiliser le micro et la caméra. Sur Mac, autorise aussi Chrome
+  dans Réglages Système > Confidentialité et sécurité > Micro (et Caméra).
+
+SÉRIE DE JOURS
+  La flamme s'allume chaque jour où tu réponds à au moins une question (question du jour ou pratique).
+  Reviens le lendemain pour la garder allumée.
+  Pour retirer la flamme et les félicitations : Réglages > « Mode sérieux ».
+
+FAIRE CORRIGER UNE RÉPONSE
+  À la fin d'une réponse, clique sur « Copier pour la correction », puis colle le texte
+  (Ctrl+V sur Windows, Cmd+V sur Mac) dans une conversation avec Claude.
+
+CAMÉRA
+  Le bouton « Caméra » en haut du site affiche ton image dans un coin de l'écran, pour t'habituer
+  à te voir comme dans la section vidéo du test. Ce bouton n'enregistre rien et n'envoie rien.
+
+TES DONNÉES
+  Tout reste dans ton navigateur, sur ton ordinateur. Seul le son de la dictée, quand tu l'actives,
+  passe par le service de reconnaissance vocale du navigateur. L'avis de nouvelle version demande
+  seulement à GitHub le numéro de la dernière version publiée : aucune de tes données n'est envoyée.
+  Pour changer d'ordinateur ou de navigateur, utilise « Sauvegarder mes données » dans Réglages.
+  Les réponses faites avec les versions 1.0 à 1.2 (site ouvert à l'adresse localhost:3000)
+  ne sont pas reprises automatiquement.
+
+DÉSINSTALLER
+  Windows : supprime le raccourci et le dossier %LOCALAPPDATA%\AdventOfCasper.
+  Mac : supprime l'app « Advent of CASPer » (dossier Applications de ton dossier personnel),
+        le raccourci du Bureau et le dossier ~/Library/AdventOfCasper.

@@ -1,0 +1,88 @@
+/* ==========================================================================
+   Styles de l'application : en-tête, vues, version, caméra
+   ========================================================================== */
+.entete::before { content: ""; display: block; height: 4px; background: var(--degrade-marque); }
+html[data-serieux] .entete::before { background: var(--accent); }
+.entete .conteneur { row-gap: 0.4rem; }
+.marque { display: flex; align-items: center; gap: 0.65rem; }
+.logo { display: inline-flex; flex: none; }
+.logo svg { display: block; width: 40px; height: 40px; }
+.marque-texte { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.5rem; margin: 0; font-weight: 700; font-size: 1.05rem; color: var(--texte); }
+.marque-texte .slogan { flex-basis: 100%; display: block; font-weight: 400; font-size: 0.85rem; color: var(--attenue); }
+.badge-version {
+  display: inline-block; padding: 0.05rem 0.5rem; border-radius: 999px;
+  background: var(--accent-doux); color: var(--accent); font-size: 0.78rem; font-weight: 700; text-decoration: none;
+}
+.badge-version:hover { color: var(--accent-fonce); text-decoration: underline; }
+.navigation { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; }
+.badge-serie {
+  display: inline-flex; align-items: center; gap: 0.3rem; min-height: 40px; padding: 0.25rem 0.7rem 0.25rem 0.5rem;
+  border: 1px solid var(--bordure); border-radius: 999px; background: var(--surface);
+  color: var(--texte-2); font-weight: 700; font-variant-numeric: tabular-nums; text-decoration: none;
+}
+.badge-serie:hover { background: var(--surface-2); color: var(--texte); }
+.badge-serie.serie-allumee { border-color: var(--flamme); background: var(--flamme-doux); color: var(--flamme-texte); }
+.badge-serie.serie-allumee .flamme { animation: vaciller 2.6s ease-in-out infinite; }
+.badge-serie .nombre-serie { font-size: 1.05rem; }
+.bouton-camera { min-height: 40px; padding: 0.35rem 0.8rem; font-size: 0.95rem; }
+.bouton-camera[aria-pressed="true"] { background: var(--accent-doux); border-color: var(--accent); color: var(--accent); }
+
+.bandeau-version { background: var(--accent-doux); border-bottom: 1px solid var(--accent); }
+.bandeau-version .conteneur { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 0.4rem; padding-bottom: 0.4rem; }
+.bandeau-version p { margin: 0; }
+
+/* Avis de nouvelle version (bandeau, Réglages, Nouveautés) */
+.bandeau-maj { background: var(--accent-doux); border-bottom: 1px solid var(--accent); }
+.bandeau-maj .conteneur { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1.25rem; padding-top: 0.65rem; padding-bottom: 0.65rem; }
+.bandeau-maj p { margin: 0; }
+.bandeau-maj-texte { flex: 1 1 24rem; }
+.bandeau-maj-titre { font-weight: 700; }
+.bandeau-maj-texte p + p { margin-top: 0.15rem; font-size: 0.92rem; color: var(--texte-2); }
+.bandeau-maj .groupe-boutons { margin-top: 0; }
+.etat-maj .groupe-boutons { margin-top: 0.6rem; }
+#vue-nouveautes .etat-maj { max-width: 760px; }
+.section-maj p, .etapes-maj { max-width: 70ch; }
+.section-maj h3 { margin-top: 1.25rem; }
+.etapes-maj { margin: 0.5rem 0 0.75rem; padding-left: 1.4rem; }
+.etapes-maj li + li { margin-top: 0.3rem; }
+a.bouton:hover { color: var(--texte); }
+a.bouton-principal, a.bouton-principal:hover { color: var(--accent-texte); }
+
+.vue h1:focus { outline: none; }
+.section-donnees p { max-width: 70ch; }
+
+.journal-versions { display: grid; gap: 1rem; max-width: 760px; }
+.version { padding: 1rem 1.25rem; border: 1px solid var(--bordure); border-radius: var(--rayon); background: var(--surface); }
+.version:first-child { border-left: 4px solid var(--accent); }
+.version h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.15rem; font-size: 1.2rem; }
+.date-version { margin: 0 0 0.6rem; font-size: 0.88rem; color: var(--attenue); }
+.version ul { margin: 0; padding-left: 1.2rem; }
+.version li + li { margin-top: 0.35rem; }
+
+/* Aperçu de la caméra : petite fenêtre en coin, en miroir */
+.camera {
+  position: fixed; z-index: 40; width: 260px;
+  padding: 6px; border: 1px solid var(--bordure-forte); border-radius: 12px;
+  background: var(--surface); box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+}
+.camera.coin-bas-droite { right: 16px; bottom: 16px; }
+.camera.coin-bas-gauche { left: 16px; bottom: 16px; }
+.camera.coin-haut-gauche { left: 16px; top: 16px; }
+.camera.coin-haut-droite { right: 16px; top: 16px; }
+.camera video { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; background: #000; transform: scaleX(-1); }
+.camera-message { margin: 0.4rem 0.2rem 0; font-size: 0.85rem; color: var(--danger); }
+.camera-message:empty { display: none; }
+.camera-barre { display: flex; align-items: center; gap: 0.25rem; margin-top: 4px; }
+.camera-note { flex: 1; font-size: 0.75rem; color: var(--attenue); padding-left: 0.2rem; }
+.bouton-camera-outil {
+  display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px;
+  border: 1px solid var(--bordure-forte); border-radius: 8px; background: var(--surface); color: var(--texte); cursor: pointer;
+}
+.bouton-camera-outil:hover { background: var(--surface-2); }
+@media (max-width: 560px) {
+  .camera { width: 160px; }
+  .camera-note { display: none; }
+}
+@media print {
+  .camera, .entete, .pied, .bandeau-version, .bandeau-maj { display: none !important; }
+}

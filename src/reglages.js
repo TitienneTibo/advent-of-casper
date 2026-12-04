@@ -1,0 +1,120 @@
+/* ==========================================================================
+   Vue « Réglages » : mode sérieux, format des questions du jour, sauvegarde des données
+   ========================================================================== */
+(() => {
+  const caseSerieux = $('case-serieux');
+  const etatSerieux = $('etat-serieux');
+  const btnSauvegarder = $('btn-sauvegarder');
+  const champRestaurer = $('fichier-restaurer');
+  const resultatSauvegarde = $('resultat-sauvegarde');
+
+  /* ---------- Mode sérieux ---------- */
+
+  function rendreSerieux() {
+    caseSerieux.checked = modeSerieux();
+    etatSerieux.textContent = modeSerieux()
+      ? 'Mode sérieux activé : la flamme, la série de jours et les messages d’encouragement sont masqués.'
+      : 'La flamme et la série de jours sont affichées.';
+  }
+
+  caseSerieux.addEventListener('change', () => {
+    preferences.modifier({ serieux: caseSerieux.checked });
+    appliquerModeSerieux();
+    signaler('preferences', { serieux: caseSerieux.checked });
+  });
+  document.addEventListener('casper:preferences', (evenement) => {
+    if ('serieux' in (evenement.detail || {})) rendreSerieux();
+  });
+
+  lierChoixFormat('format-jour-reglages');
+
+  /* ---------- Sauvegarde et restauration des données ---------- */
+
+  async function lireJson(fichier) {
+    if (fichier.size > 5_000_000) throw new Error('Fichier trop volumineux (5 Mo au maximum).');
+    try {
+      return JSON.parse(await fichier.text());
+    } catch {
+      throw new Error('Ce fichier ne contient pas de JSON valide.');
+    }
+  }
+
+  btnSauvegarder.addEventListener('click', () => {
+    const donnees = {};
+    for (const cle of stockage.cles('')) donnees[cle] = stockage.lire(cle, null);
+    donnees['jours-actifs'] = [...serieJours.jours()].sort();
+    const sauvegarde = { application: 'advent-of-casper', version: VERSION, date: new Date().toISOString(), donnees };
+    telechargerFichier(`advent-of-casper-sauvegarde-${dateDuJour()}.json`, JSON.stringify(sauvegarde, null, 2));
+    resultatSauvegarde.className = 'alerte alerte-succes';
+    resultatSauvegarde.replaceChildren(el('p', {},
+      `Sauvegarde téléchargée (${pluriel(historique.lister().length, 'réponse', 'réponses')}). Garde ce fichier : il permet de retrouver tes données dans un autre navigateur ou sur un autre ordinateur.`));
+  });
+
+  // Fusionne une sauvegarde avec les données actuelles, sans rien effacer.
+  function restaurer(sauvegarde) {
+    if (!sauvegarde || sauvegarde.application !== 'advent-of-casper' || !sauvegarde.donnees || typeof sauvegarde.donnees !== 'object') {
+      throw new Error('Ce fichier n’est pas une sauvegarde d’Advent of CASPer.');
+    }
+    const d = sauvegarde.donnees;
+    let reponses = 0;
+    if (Array.isArray(d.historique)) {
+      const parId = new Map(historique.lister().map((t) => [t.id, t]));
+      for (const t of d.historique.filter(tentativeValide)) {
+        if (!parId.has(t.id)) reponses += 1;
+        parId.set(t.id, t);
+      }
+      const fusion = [...parId.values()].sort((a, b) => String(a.date).localeCompare(String(b.date))).slice(-MAX_HISTORIQUE);
+      stockage.ecrire('historique', fusion);
+      for (const t of fusion) {
+        const instant = Date.parse(t.date);
+        if (!Number.isNaN(instant)) serieJours.noter(jourDe(instant));
+      }
+    }
+    serieJours.fusionner(d['jours-actifs']);
+    let scenarios = 0;
+    if (Array.isArray(d['scenarios-perso'])) {
+      const parId = new Map((stockage.lire('scenarios-perso', []) || []).map((s) => [s.id, s]));
+      for (const s of d['scenarios-perso']) {
+        if (s && typeof s.id === 'string' && validerScenario(s).scenario) {
+          if (!parId.has(s.id)) scenarios += 1;
+          parId.set(s.id, s);
+        }
+      }
+      stockage.ecrire('scenarios-perso', [...parId.values()].slice(-200));
+    }
+    let brouillons = 0;
+    for (const [cle, valeur] of Object.entries(d)) {
+      const permise = cle.startsWith('brouillon:') || cle === 'prefs' || cle === 'serie';
+      if (permise && stockage.lire(cle, null) === null) {
+        stockage.ecrire(cle, valeur);
+        if (cle.startsWith('brouillon:')) brouillons += 1;
+      }
+    }
+    return { reponses, scenarios, brouillons };
+  }
+
+  champRestaurer.addEventListener('change', async () => {
+    const fichier = champRestaurer.files?.[0];
+    if (!fichier) return;
+    resultatSauvegarde.replaceChildren();
+    try {
+      const bilan = restaurer(await lireJson(fichier));
+      resultatSauvegarde.className = 'alerte alerte-succes';
+      resultatSauvegarde.append(el('p', {},
+        `Sauvegarde restaurée : ${pluriel(bilan.reponses, 'réponse ajoutée', 'réponses ajoutées')}, ${pluriel(bilan.scenarios, 'scénario personnel ajouté', 'scénarios personnels ajoutés')}, ${pluriel(bilan.brouillons, 'brouillon ajouté', 'brouillons ajoutés')}. Rien n’a été effacé.`));
+    } catch (erreur) {
+      resultatSauvegarde.className = 'alerte alerte-erreur';
+      resultatSauvegarde.append(el('p', {}, erreur.message));
+    } finally {
+      champRestaurer.value = '';
+      signaler('historique', { restauration: true });
+    }
+  });
+
+  VUES.reglages = {
+    entrer() {
+      rendreSerieux();
+    },
+  };
+  rendreSerieux();
+})();

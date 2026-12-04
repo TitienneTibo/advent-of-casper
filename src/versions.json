@@ -1,0 +1,65 @@
+[
+  {
+    "version": "1.5",
+    "date": "2026-12-04",
+    "changements": [
+      "Avis de nouvelle version : quand une nouvelle version est publiée, un bandeau l’annonce en haut du site, avec un bouton pour la télécharger. Pour le savoir, Advent of CASPer demande une fois par jour à GitHub le numéro de la dernière version; rien d’autre n’est envoyé.",
+      "Réglages > Mises à jour indique si tu as la version la plus récente, avec un bouton « Vérifier maintenant », les étapes pour installer une nouvelle version et une case pour désactiver l’avis.",
+      "Les versions sont maintenant publiées sur GitHub, avec leurs nouveautés et le fichier zip à télécharger."
+    ]
+  },
+  {
+    "version": "1.4",
+    "date": "2026-12-04",
+    "changements": [
+      "Réponds à voix haute : la dictée au micro écrit ta réponse pendant que tu parles (Chrome ou Edge, avec Internet). Le texte copié pour Claude précise quelles réponses ont été dictées.",
+      "Enregistrement facultatif de ta réponse avec la caméra et le micro, pour te revoir et te réécouter. L’enregistrement reste sur ton ordinateur et peut être téléchargé.",
+      "La question du jour se fait maintenant à l’écrit. Sous le calendrier ou dans Réglages, choisis « Écrit et vidéo » pour alterner, ou « Vidéo seulement ».",
+      "Série de jours : une flamme s’allume chaque jour où tu réponds à au moins une question. Ton record et ton nombre de jours de pratique sont affichés.",
+      "Nouvelle page Réglages, avec un mode sérieux qui retire la flamme, les félicitations et tout ce qui ressemble à un jeu.",
+      "Couleurs utiles : écrit en bleu-vert, vidéo en violet, réponses faites en vert, temps presque écoulé en ambre. Nouvelle icône.",
+      "11 nouvelles mises en situation, plus courtes ou plus longues, et un filtre par longueur dans la pratique illimitée. Elles s’ajoutent au calendrier à partir de janvier : celui de décembre ne change pas.",
+      "Fichiers « Mettre à jour sur Windows » et « Mettre à jour sur Mac » : la nouvelle version remplace l’ancienne sans rien désinstaller, et tes réponses, ta série et tes brouillons sont gardés.",
+      "La sauvegarde de tes données est maintenant dans Réglages et inclut ta série de jours."
+    ]
+  },
+  {
+    "version": "1.3",
+    "date": "2026-12-03",
+    "changements": [
+      "Plus besoin de serveur ni de Node.js : tout le site tient dans un seul fichier qui s’ouvre directement dans le navigateur, même sans Internet.",
+      "Installateurs pour Windows et Mac : un double-clic installe le site et crée un raccourci « Advent of CASPer » sur le Bureau.",
+      "La correction automatique est retirée. À la fin de chaque réponse, le bouton « Copier pour la correction » copie la mise en situation, tes réponses et les consignes de correction, à coller dans une conversation avec Claude.",
+      "Copie d’une série complète de 5 réponses, ou de deux versions de la même réponse pour les comparer.",
+      "Aperçu de ta caméra dans un coin de l’écran, pour t’habituer à te voir comme dans la section vidéo du test. Rien n’est enregistré ni envoyé.",
+      "Le numéro de version est affiché en haut de la page, et cette page « Nouveautés » liste les changements.",
+      "L’historique montre maintenant combien de réponses tu as faites par compétence, avec un raccourci pour t’exercer sur les moins pratiquées.",
+      "Sauvegarde et restauration de tes données, pour les garder en lieu sûr ou les retrouver sur un autre ordinateur."
+    ]
+  },
+  {
+    "version": "1.2",
+    "date": "2026-12-03",
+    "changements": [
+      "Format ajusté au guide officiel 2026 : 30 secondes de réflexion facultative avant les questions, en vidéo comme à l’écrit.",
+      "Copier-coller désactivé dans les réponses en mode strict, comme dans le test.",
+      "Critères de correction alignés sur le guide : la longueur, l’orthographe et la mise en forme ne comptent pas; chaque question compte."
+    ]
+  },
+  {
+    "version": "1.1",
+    "date": "2026-12-03",
+    "changements": [
+      "Site entièrement en français : 32 mises en situation adaptées au Québec.",
+      "La mise en situation reste cachée jusqu’au clic sur « Commencer ».",
+      "Lanceurs run.bat (Windows) et lancer.command (Mac)."
+    ]
+  },
+  {
+    "version": "1.0",
+    "date": "2026-11-23",
+    "changements": [
+      "Première version : question du jour avec calendrier, pratique illimitée, série de 5, historique, import de scénarios et correction estimée."
+    ]
+  }
+]
