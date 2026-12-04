@@ -1,7 +1,9 @@
 // Outils communs des tests de bout en bout (Playwright et Chromium).
 // La page testée est celle construite dans dist/ par « python3 construire.py », ou le fichier donné en argument.
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
+const { pathToFileURL } = require('url');
 const { chromium } = require('playwright');
 
 const RACINE = path.resolve(__dirname, '..');
@@ -33,6 +35,7 @@ function creerBilan(titre) {
   const lignes = [];
   const erreurs = [];
   const permises = [];
+  let pagesSurveillees = 0;
   const bilan = {
     verifier(condition, message) {
       lignes.push(`${condition ? 'OK   ' : 'ÉCHEC'} ${message}`);
@@ -43,6 +46,7 @@ function creerBilan(titre) {
       permises.push(motif);
     },
     surveiller(page, etiquette = '') {
+      pagesSurveillees += 1;
       page.on('console', (m) => {
         if (!['error', 'warning'].includes(m.type())) return;
         const texte = `${m.text()} ${m.location()?.url || ''}`;
@@ -52,7 +56,7 @@ function creerBilan(titre) {
       return page;
     },
     afficher() {
-      bilan.verifier(erreurs.length === 0, `aucune erreur de console ni violation CSP${erreurs.length ? ` :\n  ${erreurs.join('\n  ')}` : ''}`);
+      if (pagesSurveillees) bilan.verifier(erreurs.length === 0, `aucune erreur de console ni violation CSP${erreurs.length ? ` :\n  ${erreurs.join('\n  ')}` : ''}`);
       const echecs = lignes.filter((l) => l.startsWith('ÉCHEC')).length;
       console.log(`${titre}\n${lignes.join('\n')}\n${lignes.length - echecs} vérification(s) réussie(s), ${echecs} échec(s)`);
     },
@@ -176,9 +180,19 @@ async function repondre(p, racine, texte1, texte2) {
   await p.waitForSelector(`${racine} .fin-exercice h3`);
 }
 
+// Copie de la page à l'endroit où « Installer sur Mac » la met (~/Library/AdventOfCasper) : elle s'y reconnaît comme
+// installée et affiche le bouton « Mettre à jour maintenant ». L'emplacement Windows (C:\…) ne peut pas être reproduit ici.
+function copieInstallee() {
+  const racine = fs.mkdtempSync(path.join(os.tmpdir(), 'advent-of-casper-installe-'));
+  const fichier = path.join(racine, 'Library', 'AdventOfCasper', 'advent-of-casper.html');
+  fs.mkdirSync(path.dirname(fichier), { recursive: true });
+  fs.copyFileSync(FICHIER, fichier);
+  return { page: pathToFileURL(fichier).href, supprimer: () => fs.rmSync(racine, { recursive: true, force: true }) };
+}
+
 const lireStockage = (p, cle) => p.evaluate((c) => JSON.parse(localStorage.getItem(`casper:v1:${c}`)), cle);
 
 module.exports = {
-  RACINE, VERSIONS, VERSION, SCENARIOS, DEPOT, API_GITHUB, PAGE, CAPTURES, HEURE, AUJOURDHUI, Z, P,
-  sansInsecables, executer, lancerNavigateur, versionPubliee, simulerGitHub, recoSimulee, nouveauContexte, repondre, lireStockage,
+  RACINE, VERSIONS, VERSION, SCENARIOS, DEPOT, API_GITHUB, FICHIER, PAGE, CAPTURES, HEURE, AUJOURDHUI, Z, P,
+  sansInsecables, executer, lancerNavigateur, versionPubliee, simulerGitHub, recoSimulee, nouveauContexte, copieInstallee, repondre, lireStockage,
 };

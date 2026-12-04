@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.6",
+    "date": "2026-12-04",
+    "changements": [
+      "Bouton « Mettre à jour maintenant » : quand une nouvelle version est annoncée, un clic la télécharge, l’installe et l’ouvre. Ton navigateur demande seulement la permission d’ouvrir l’outil de mise à jour (« Windows PowerShell » sur Windows, « Mettre à jour Advent of CASPer » sur Mac). Tes réponses sont gardées.",
+      "Le bouton fonctionne quand Advent of CASPer est installé avec « Installer sur Windows » ou « Installer sur Mac ». Installe cette version une fois avec « Mettre à jour sur Windows » ou « Mettre à jour sur Mac » : les suivantes s’installeront avec le bouton."
+    ]
+  },
+  {
     "version": "1.5",
     "date": "2026-12-04",
     "changements": [

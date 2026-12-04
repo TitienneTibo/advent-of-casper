@@ -223,6 +223,22 @@ function comparerVersions(a, b) {
   return 0;
 }
 
+// « windows » ou « mac » quand la page est la copie installée par « Installer sur Windows »
+// (%LOCALAPPDATA%\AdventOfCasper) ou « Installer sur Mac » (~/Library/AdventOfCasper), sinon null :
+// par exemple le dossier décompressé du zip. Seule la copie installée a l'outil du bouton « Mettre à jour maintenant ».
+function systemeInstallation(adresse) {
+  let url;
+  try {
+    url = new URL(String(adresse));
+  } catch {
+    return null;
+  }
+  const chemin = url.pathname.toLowerCase();
+  if (url.protocol !== 'file:' || !chemin.endsWith('/adventofcasper/advent-of-casper.html')) return null;
+  if (/^\/[a-z]:\//.test(chemin)) return 'windows';
+  return chemin.endsWith('/library/adventofcasper/advent-of-casper.html') ? 'mac' : null;
+}
+
 /* ---------- Construction du DOM ---------- */
 
 function el(balise, proprietes = {}, ...enfants) {

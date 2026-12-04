@@ -1,10 +1,11 @@
 // Avis de nouvelle version, avec GitHub simulé : nouvelle version, à jour, erreurs, liens inattendus,
-// pas d'Internet, hors ligne, avis désactivé, « Plus tard » et délais entre deux vérifications.
+// pas d'Internet, hors ligne, avis désactivé, « Plus tard » et délais entre deux vérifications;
+// bouton « Mettre à jour maintenant » de la copie installée (le lien advent-of-casper:// part, la page reste ouverte).
 // Usage : node tests/maj.cjs [fichier HTML]
 const path = require('path');
 const { devices } = require('playwright');
 const {
-  VERSION, VERSIONS, DEPOT, API_GITHUB, PAGE, CAPTURES, HEURE, sansInsecables, executer, lancerNavigateur, versionPubliee, nouveauContexte,
+  VERSION, VERSIONS, DEPOT, API_GITHUB, PAGE, CAPTURES, HEURE, sansInsecables, executer, lancerNavigateur, versionPubliee, nouveauContexte, copieInstallee,
 } = require('./outils.cjs');
 
 const UNE_HEURE = 60 * 60 * 1000;
@@ -17,6 +18,15 @@ const PRECEDENTE = VERSIONS[1]?.version || '0.1';
 const PAGE_LATEST = `https://github.com/${DEPOT}/releases/latest`;
 
 const texte = async (p, selecteur) => sansInsecables(await p.textContent(selecteur));
+const LIEN_OUTIL = 'advent-of-casper://mettre-a-jour';
+
+async function attendreQue(condition, message, delai = 5000) {
+  const debut = Date.now();
+  while (!condition()) {
+    if (Date.now() - debut > delai) throw new Error(message);
+    await new Promise((fin) => setTimeout(fin, 50));
+  }
+}
 const etatMaj = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('casper:v1:maj') || '{}'));
 
 // Attend que GitHub simulé ait reçu n requêtes, puis que l'état affiché soit à jour.
@@ -46,6 +56,20 @@ executer('Avis de nouvelle version', async (bilan) => {
     verifier(JSON.stringify(r) === JSON.stringify(['1.10', '1.6', '2.0', null, null, null, null]), `numéros lus dans les tags : ${JSON.stringify(r)}`);
     const c2 = await p.evaluate(() => [comparerVersions('1.10', '1.9') > 0, comparerVersions('1.5', '1.5.0') === 0, comparerVersions('1.4', '1.5') < 0, comparerVersions('2.0', '1.99') > 0]);
     verifier(c2.every(Boolean), 'comparaison : 1.10 > 1.9, 1.5 = 1.5.0, 1.4 < 1.5, 2.0 > 1.99');
+    const systemes = await p.evaluate(() => [
+      'file:///C:/Users/Jo%20Ann/AppData/Local/AdventOfCasper/advent-of-casper.html#jour/2026-12-04',
+      'file:///c:/users/jo/appdata/local/adventofcasper/Advent-of-CASPer.html',
+      'file:///Users/jo/Library/AdventOfCasper/advent-of-casper.html#reglages',
+      'file:///Users/jo/Downloads/advent-of-casper-v1.6/fichiers/advent-of-casper.html',
+      'file:///C:/Users/jo/Downloads/advent-of-casper-v1.6/fichiers/advent-of-casper.html',
+      'file:///home/jo/AdventOfCasper/advent-of-casper.html',
+      'file://serveur/partage/AdventOfCasper/advent-of-casper.html',
+      'https://exemple.org/Library/AdventOfCasper/advent-of-casper.html',
+      '',
+      null,
+    ].map((adresse) => systemeInstallation(adresse)));
+    verifier(JSON.stringify(systemes) === JSON.stringify(['windows', 'windows', 'mac', null, null, null, null, null, null, null]),
+      `copie installée reconnue à son emplacement seulement (Windows, Mac, puis 8 autres cas) : ${JSON.stringify(systemes)}`);
     const csp = await p.getAttribute('meta[http-equiv="Content-Security-Policy"]', 'content');
     verifier(/(^|; )connect-src https:\/\/api\.github\.com(;|$)/.test(csp), 'CSP : connexions permises seulement vers api.github.com');
     const autreSite = await p.evaluate(() => fetch('https://exemple.org/').then(() => 'permise', () => 'bloquée'));
@@ -67,6 +91,7 @@ executer('Avis de nouvelle version', async (bilan) => {
     verifier((await p.getAttribute('#bandeau-maj .lien-notes-maj', 'href')) === `https://github.com/${DEPOT}/releases/tag/v${SUIVANTE}`, 'lien vers les nouveautés de la version sur GitHub');
     const cibles = await p.$$eval('#bandeau-maj a', (liens) => liens.map((a) => `${a.target} ${a.rel}`));
     verifier(cibles.length === 2 && cibles.every((x) => x === '_blank noopener noreferrer'), 'liens du bandeau : nouvelle fenêtre, sans opener ni referrer');
+    verifier(await p.locator('.btn-mettre-a-jour, .aide-maj').count() === 0, 'dossier décompressé (pas installé) : aucun bouton « Mettre à jour maintenant »');
 
     const [requete] = c.github.requetes;
     verifier(c.github.requetes.length === 1 && requete.url === API_GITHUB && requete.methode === 'GET', `une seule requête : GET ${requete?.url}`);
@@ -120,6 +145,79 @@ executer('Avis de nouvelle version', async (bilan) => {
     verifier(await p.isVisible('#bandeau-maj') && (await texte(p, '#bandeau-maj .bandeau-maj-titre')).endsWith(` ${SURSUIVANTE}`),
       `« Vérifier maintenant » : la ${SURSUIVANTE} s’affiche même si « Plus tard » a été choisi pour la ${SUIVANTE}`);
     await c.close();
+  }
+
+  /* ---------- Copie installée : bouton « Mettre à jour maintenant » ---------- */
+  {
+    const copie = copieInstallee(); // ~/Library/AdventOfCasper, comme « Installer sur Mac »
+    try {
+      const c = await nouveauContexte(navigateur, { github: versionPubliee(SUIVANTE) });
+      await c.addInitScript(() => {
+        window.__pagehide = 0;
+        window.addEventListener('pagehide', () => { window.__pagehide += 1; });
+      });
+      const liensOutil = [];
+      c.on('request', (r) => { if (!/^(file|https):/.test(r.url())) liensOutil.push(r.url()); });
+      const p = bilan.surveiller(await c.newPage(), 'copie installée');
+      await p.goto(`${copie.page}#jour`);
+      await p.waitForSelector('#bandeau-maj:not([hidden]) .btn-mettre-a-jour', { timeout: 10000 });
+      verifier(await p.locator('#bandeau-maj .lien-telecharger-maj').count() === 0 && (await texte(p, '#bandeau-maj .btn-mettre-a-jour')).trim() === 'Mettre à jour maintenant',
+        'copie installée : bouton « Mettre à jour maintenant » à la place du lien de téléchargement');
+      verifier((await p.getAttribute('#bandeau-maj .lien-notes-maj', 'href')) === `https://github.com/${DEPOT}/releases/tag/v${SUIVANTE}`, 'copie installée : lien vers les nouveautés gardé');
+      const avant = await texte(p, '#bandeau-maj .aide-maj');
+      verifier(avant === `« Mettre à jour maintenant » installe la version ${SUIVANTE}, puis l’ouvre dans une nouvelle fenêtre. Tes réponses sont gardées.`, `bandeau : « ${avant} »`);
+      verifier((await p.getAttribute('#bandeau-maj .aide-maj', 'role')) === 'status', 'texte d’aide du bandeau annoncé par les lecteurs d’écran (role=status)');
+
+      await p.evaluate(() => { window.__marqueur = 'même page'; });
+      await p.click('#bandeau-maj .btn-mettre-a-jour');
+      await attendreQue(() => liensOutil.length >= 1, 'le clic n’a ouvert aucun lien');
+      verifier(JSON.stringify(liensOutil) === JSON.stringify([LIEN_OUTIL]), `clic : ouvre ${liensOutil.join(', ')} (outil de mise à jour de l’ordinateur)`);
+      await p.waitForFunction(() => document.querySelector('#bandeau-maj .aide-maj')?.textContent.startsWith('Mise à jour lancée'));
+      const apres = await texte(p, '#bandeau-maj .aide-maj');
+      verifier(apres.startsWith(`Mise à jour lancée. Si ton navigateur demande d’ouvrir « Mettre à jour Advent of CASPer », accepte : après quelques secondes, la version ${SUIVANTE} s’ouvre dans une nouvelle fenêtre.`)
+        && apres.includes('Rien ne se passe? Télécharge le zip') && apres.endsWith('puis double-clique sur « Mettre à jour sur Mac ».'), `après le clic : « ${apres} »`);
+      verifier((await p.getAttribute('#bandeau-maj .lien-zip-maj', 'href')) === `https://github.com/${DEPOT}/releases/download/v${SUIVANTE}/advent-of-casper-v${SUIVANTE}.zip`
+        && (await p.getAttribute('#bandeau-maj .lien-zip-maj', 'rel')) === 'noopener noreferrer', 'solution de rechange : lien direct vers le zip, dans une nouvelle fenêtre');
+      const etatPage = await p.evaluate(() => ({
+        marqueur: window.__marqueur,
+        pagehide: window.__pagehide,
+        focus: Boolean(document.activeElement?.matches('#bandeau-maj .btn-mettre-a-jour')),
+      }));
+      verifier(etatPage.marqueur === 'même page' && etatPage.pagehide === 0 && p.url().startsWith('file:'), 'la page reste ouverte (ni rechargement ni pagehide) : exercice, caméra et brouillon intacts');
+      verifier(etatPage.focus, 'le focus reste sur le bouton');
+      await p.locator('#bandeau-maj').screenshot({ path: path.join(CAPTURES, 'maj-bouton-installe.png') });
+
+      await p.click('.nav-principale >> text=Réglages');
+      await p.waitForSelector('#vue-reglages:not([hidden]) #etat-maj .btn-mettre-a-jour');
+      verifier(await p.locator('#etat-maj .lien-telecharger-maj').count() === 0 && (await texte(p, '#etat-maj .aide-maj')).startsWith('Mise à jour lancée.'),
+        'Réglages : bouton, et texte d’aide de la mise à jour lancée');
+      await p.click('#etat-maj .btn-mettre-a-jour');
+      await attendreQue(() => liensOutil.length >= 2, 'le bouton des Réglages n’a ouvert aucun lien');
+      verifier(liensOutil.length === 2 && liensOutil[1] === LIEN_OUTIL, 'Réglages : le bouton relance l’outil');
+      await p.locator('.section-maj').screenshot({ path: path.join(CAPTURES, 'maj-bouton-installe-reglages.png') });
+      await p.click('.nav-principale >> text=Nouveautés');
+      await p.waitForSelector('#vue-nouveautes:not([hidden]) #etat-maj-nouveautes .btn-mettre-a-jour');
+      verifier((await texte(p, '#etat-maj-nouveautes .aide-maj')).startsWith('Mise à jour lancée.'), 'Nouveautés : bouton et texte d’aide');
+      await p.reload();
+      await p.waitForSelector('#bandeau-maj:not([hidden]) .aide-maj');
+      const rechargee = await texte(p, '#bandeau-maj .aide-maj');
+      verifier(rechargee.startsWith('« Mettre à jour maintenant » installe'), `page rechargée : texte d’aide de départ (« ${rechargee} »)`);
+      verifier(liensOutil.length === 2, 'aucun lien ouvert sans clic');
+      await c.close();
+
+      const c2 = await nouveauContexte(navigateur, { github: versionPubliee(SUIVANTE), ...devices['iPhone 13'], colorScheme: 'dark' });
+      const p2 = bilan.surveiller(await c2.newPage(), 'copie installée, mobile');
+      await p2.goto(`${copie.page}#jour`);
+      await p2.waitForSelector('#bandeau-maj:not([hidden]) .btn-mettre-a-jour', { timeout: 10000 });
+      await p2.click('#bandeau-maj .btn-mettre-a-jour');
+      await p2.waitForFunction(() => document.querySelector('#bandeau-maj .aide-maj')?.textContent.startsWith('Mise à jour lancée'));
+      const debord = await p2.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      verifier(debord <= 0, `téléphone : bandeau de la copie installée sans défilement horizontal (${debord} px)`);
+      await p2.screenshot({ path: path.join(CAPTURES, 'maj-bouton-installe-mobile-sombre.png') });
+      await c2.close();
+    } finally {
+      copie.supprimer();
+    }
   }
 
   /* ---------- Déjà à jour, ou version publiée plus ancienne (version en développement) ---------- */

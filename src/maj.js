@@ -3,7 +3,11 @@
    Au plus une fois toutes les 20 heures, l'application demande à GitHub le numéro de la dernière
    version publiée (releases/latest du dépôt DEPOT_GITHUB, injecté par construire.py depuis
    src/publication.json). Rien d'autre n'est envoyé. Si la version publiée est plus récente,
-   un bandeau propose de la télécharger. Réglages > Mises à jour permet de désactiver l'avis.
+   un bandeau l'annonce. Réglages > Mises à jour permet de désactiver l'avis.
+   Copie installée (Installer sur Windows ou sur Mac) : le bouton « Mettre à jour maintenant » ouvre le lien
+   advent-of-casper://mettre-a-jour, que le navigateur confie, après sa propre demande de permission,
+   à l'outil de mise à jour installé sur l'ordinateur (src/installateurs/mettre-a-jour-*.ps1 et .sh).
+   Ailleurs (dossier décompressé), le bandeau propose de télécharger le zip.
    ========================================================================== */
 (() => {
   const HEURE = 60 * 60 * 1000;
@@ -13,6 +17,12 @@
   const DELAI_REPONSE = 10000;
   const ADRESSE_API = `https://api.github.com/repos/${DEPOT_GITHUB}/releases/latest`;
   const PAGE_VERSIONS = `https://github.com/${DEPOT_GITHUB}/releases`;
+  const SYSTEME = systemeInstallation(window.location.href); // 'windows', 'mac' ou null
+  const LIEN_OUTIL_MAJ = 'advent-of-casper://mettre-a-jour';
+  // Nom de l'outil dans la demande de permission du navigateur, et fichier de la mise à jour à la main.
+  const NOM_OUTIL = { windows: 'Windows PowerShell', mac: 'Mettre à jour Advent of CASPer' };
+  const FICHIER_MISE_A_JOUR = { windows: 'Mettre à jour sur Windows', mac: 'Mettre à jour sur Mac' };
+  let majLancee = null; // version dont la mise à jour a été lancée depuis cette fenêtre
 
   const bandeau = $('bandeau-maj');
   const caseAvis = $('case-verifier-maj');
@@ -116,10 +126,41 @@
   const lienExterne = (href, classe, ...contenu) => el('a', { href, class: classe, target: '_blank', rel: 'noopener noreferrer' },
     ...contenu, el('span', { class: 'visuellement-cache' }, ' (s’ouvre dans une nouvelle fenêtre)'));
 
+  const lienZip = (etat) => etat.zip || etat.page || `${PAGE_VERSIONS}/latest`;
+
   const liensVersion = (etat, version) => [
-    lienExterne(etat.zip || etat.page || `${PAGE_VERSIONS}/latest`, 'bouton bouton-principal lien-telecharger-maj', icone('telecharger', 18), `Télécharger la version ${version}`),
+    SYSTEME
+      ? el('button', { type: 'button', class: 'bouton bouton-principal btn-mettre-a-jour', onclick: () => lancerMiseAJour(version) },
+        icone('telecharger', 18), 'Mettre à jour maintenant')
+      : lienExterne(lienZip(etat), 'bouton bouton-principal lien-telecharger-maj', icone('telecharger', 18), `Télécharger la version ${version}`),
     lienExterne(etat.page || `${PAGE_VERSIONS}/latest`, 'bouton lien-notes-maj', `Nouveautés de la ${version}`),
   ];
+
+  // Copie installée : ce que fait le bouton; une fois la mise à jour lancée, quoi accepter et quoi faire si rien ne se passe.
+  function aideMaj(etat, version) {
+    if (majLancee !== version) {
+      return [`« Mettre à jour maintenant » installe la version ${version}, puis l’ouvre dans une nouvelle fenêtre. Tes réponses sont gardées.`];
+    }
+    const suite = SYSTEME === 'windows'
+      ? `une fenêtre affiche la progression, puis la version ${version} s’ouvre dans une nouvelle fenêtre.`
+      : `après quelques secondes, la version ${version} s’ouvre dans une nouvelle fenêtre.`;
+    return [
+      `Mise à jour lancée. Si ton navigateur demande d’ouvrir « ${NOM_OUTIL[SYSTEME]} », accepte : ${suite} Tu pourras fermer celle-ci. Rien ne se passe? `,
+      lienExterne(lienZip(etat), 'lien-zip-maj', 'Télécharge le zip'),
+      `, décompresse-le, puis double-clique sur « ${FICHIER_MISE_A_JOUR[SYSTEME]} ».`,
+    ];
+  }
+  // data-version-maj, pas data-version : app.js écrit le numéro de la version courante dans les éléments data-version.
+  const paragrapheAide = (etat, version, attributs = {}) => el('p', { class: 'aide-maj', 'data-version-maj': version, ...attributs }, ...aideMaj(etat, version));
+
+  // Le navigateur confie le lien à l'outil de mise à jour de l'ordinateur. La page reste ouverte :
+  // seul le texte d'aide change, et le bouton garde le focus.
+  function lancerMiseAJour(version) {
+    majLancee = version;
+    const etat = lireEtat();
+    for (const aide of document.querySelectorAll('.aide-maj')) aide.replaceChildren(...aideMaj(etat, aide.dataset.versionMaj));
+    window.location.href = LIEN_OUTIL_MAJ;
+  }
 
   function reporter(version) {
     modifierEtat({ plusTard: { version, jusqua: Date.now() + DELAI_PLUS_TARD } });
@@ -141,7 +182,9 @@
     bandeau.replaceChildren(el('div', { class: 'conteneur' },
       el('div', { class: 'bandeau-maj-texte' },
         el('p', { class: 'bandeau-maj-titre' }, `Nouvelle version disponible : Advent of CASPer ${version}`),
-        el('p', {}, 'Télécharge le zip, décompresse-le, puis double-clique sur « Mettre à jour sur Windows » ou « Mettre à jour sur Mac ». Tes réponses sont gardées.')),
+        SYSTEME
+          ? paragrapheAide(etat, version, { role: 'status' })
+          : el('p', {}, 'Télécharge le zip, décompresse-le, puis double-clique sur « Mettre à jour sur Windows » ou « Mettre à jour sur Mac ». Tes réponses sont gardées.')),
       el('div', { class: 'groupe-boutons' },
         ...liensVersion(etat, version),
         el('button', { type: 'button', class: 'bouton', onclick: () => reporter(version) }, 'Plus tard'))));
@@ -160,6 +203,7 @@
       contenu = [
         el('p', {}, el('strong', {}, `La version ${version} est disponible${publiee}.`), ` Tu utilises la version ${VERSION}.`),
         el('div', { class: 'groupe-boutons' }, ...liensVersion(etat, version)),
+        ...(SYSTEME ? [paragrapheAide(etat, version)] : []),
       ];
     } else if (etat.echec) {
       type = 'avert';
@@ -186,6 +230,7 @@
     etatNouveautes.replaceChildren(...(version ? [
       el('p', {}, el('strong', {}, `La version ${version} est disponible.`), ` Tu utilises la version ${VERSION}.`),
       el('div', { class: 'groupe-boutons' }, ...liensVersion(etat, version)),
+      ...(SYSTEME ? [paragrapheAide(etat, version)] : []),
     ] : []));
   }
 

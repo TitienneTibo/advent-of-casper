@@ -1,8 +1,9 @@
 // Audit d'accessibilité axe-core (WCAG 2.2 AA et bonnes pratiques), en mode clair et en mode sombre :
-// toutes les vues, options de voix, dictée et enregistrement simulés, mode sérieux, avis de nouvelle version.
+// toutes les vues, options de voix, dictée et enregistrement simulés, mode sérieux, avis de nouvelle version,
+// bouton « Mettre à jour maintenant » de la copie installée.
 // Usage : node tests/accessibilite.cjs [fichier HTML]   (axe-core : npm install --prefix tests)
 const fs = require('fs');
-const { VERSION, PAGE, Z, executer, lancerNavigateur, nouveauContexte, versionPubliee } = require('./outils.cjs');
+const { VERSION, PAGE, Z, executer, lancerNavigateur, nouveauContexte, versionPubliee, copieInstallee } = require('./outils.cjs');
 
 let axe;
 try {
@@ -17,6 +18,7 @@ const SUIVANTE = `${MAJEURE}.${MINEURE + 1}`;
 executer('Accessibilité (axe-core)', async (bilan) => {
   bilan.permettre(/Failed to load resource.*api\.github\.com/); // connexion coupée simulée
   const navigateur = await lancerNavigateur();
+  const copie = copieInstallee();
 
   async function auditer(contexte, p, nom) {
     const cdp = await contexte.newCDPSession(p);
@@ -91,6 +93,18 @@ executer('Accessibilité (axe-core)', async (bilan) => {
       await auditer(c2, p2, `[${schema}] réglages : ${cas}`);
       await c2.close();
     }
+
+    // Copie installée : bouton « Mettre à jour maintenant », puis texte d'aide de la mise à jour lancée.
+    const c3 = await nouveauContexte(navigateur, { colorScheme: schema, github: versionPubliee(SUIVANTE) });
+    const p3 = bilan.surveiller(await c3.newPage(), `${schema} copie installée`);
+    await p3.goto(`${copie.page}#reglages`);
+    await p3.waitForSelector('#bandeau-maj:not([hidden]) .btn-mettre-a-jour', { timeout: 10000 });
+    await auditer(c3, p3, `[${schema}] copie installée : bouton « Mettre à jour maintenant » (bandeau et réglages)`);
+    await p3.click('#bandeau-maj .btn-mettre-a-jour');
+    await p3.waitForSelector('#etat-maj .aide-maj .lien-zip-maj');
+    await auditer(c3, p3, `[${schema}] copie installée : mise à jour lancée`);
+    await c3.close();
   }
+  copie.supprimer();
   await navigateur.close();
 });

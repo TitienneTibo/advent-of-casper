@@ -2,6 +2,10 @@ ADVENT OF CASPER — version {{VERSION}}
 Entraînement au jugement situationnel. Outil de pratique non affilié à Altus ni à Acuity Insights.
 
 DÉJÀ INSTALLÉ? METTRE À JOUR (tes réponses sont gardées)
+  Avec le bouton (version 1.6 ou plus récente déjà installée) : quand le site annonce une nouvelle
+  version, clique sur « Mettre à jour maintenant », puis accepte la demande de ton navigateur
+  (« Windows PowerShell » sur Windows, « Mettre à jour Advent of CASPer » sur Mac).
+  Avec ce zip (version installée plus ancienne que la 1.6, ou si le bouton ne fait rien) :
   Windows : clic droit sur le zip, « Extraire tout », puis double-clique sur « Mettre à jour sur Windows ».
   Mac : double-clique sur le zip, puis double-clique sur « Mettre à jour sur Mac ».
   Rien à désinstaller avant. La mise à jour remplace seulement l'application et garde le même
@@ -12,7 +16,10 @@ DÉJÀ INSTALLÉ? METTRE À JOUR (tes réponses sont gardées)
 
 NOUVELLES VERSIONS
   Quand une nouvelle version est publiée, un bandeau « Nouvelle version disponible » s'affiche en haut
-  du site, avec un bouton pour télécharger le zip. Installe-la ensuite avec « Mettre à jour » (voir plus haut).
+  du site. Si le site est installé, le bouton « Mettre à jour maintenant » lance l'outil de mise à jour
+  installé avec lui : il télécharge la nouvelle version sur GitHub, l'installe et l'ouvre.
+  Sur Windows, une fenêtre affiche la progression; à la fin, appuie sur Entrée pour la fermer.
+  Sinon, le bandeau propose de télécharger le zip : installe-le avec « Mettre à jour » (voir plus haut).
   Toutes les versions : {{PAGE_VERSIONS}}
   Sur la page d'une version, télécharge le fichier qui commence par advent-of-casper-v dans la liste
   « Assets », pas « Source code ».
@@ -41,8 +48,8 @@ Mac
 UTILISER
   Double-clique sur le raccourci « Advent of CASPer ». Le site s'ouvre dans une fenêtre de Chrome
   (ou d'Edge sur Windows si Chrome n'est pas installé).
-  Aucun serveur et aucun Node.js ne sont nécessaires. Internet sert seulement à la dictée au micro
-  et à l'avis de nouvelle version.
+  Aucun serveur et aucun Node.js ne sont nécessaires. Internet sert seulement à la dictée au micro,
+  à l'avis de nouvelle version et au bouton « Mettre à jour maintenant ».
   Sans rien installer, tu peux aussi ouvrir directement fichiers/advent-of-casper.html.
 
 QUESTION DU JOUR : ÉCRIT OU VIDÉO
@@ -84,11 +91,15 @@ TES DONNÉES
   Tout reste dans ton navigateur, sur ton ordinateur. Seul le son de la dictée, quand tu l'actives,
   passe par le service de reconnaissance vocale du navigateur. L'avis de nouvelle version demande
   seulement à GitHub le numéro de la dernière version publiée : aucune de tes données n'est envoyée.
+  Le bouton « Mettre à jour maintenant » télécharge la nouvelle version sur GitHub, sans rien envoyer.
   Pour changer d'ordinateur ou de navigateur, utilise « Sauvegarder mes données » dans Réglages.
   Les réponses faites avec les versions 1.0 à 1.2 (site ouvert à l'adresse localhost:3000)
   ne sont pas reprises automatiquement.
 
 DÉSINSTALLER
   Windows : supprime le raccourci et le dossier %LOCALAPPDATA%\AdventOfCasper.
+            Le lien du bouton de mise à jour est dans le registre, sous
+            HKEY_CURRENT_USER\Software\Classes\advent-of-casper : tu peux aussi supprimer cette clé.
   Mac : supprime l'app « Advent of CASPer » (dossier Applications de ton dossier personnel),
-        le raccourci du Bureau et le dossier ~/Library/AdventOfCasper.
+        le raccourci du Bureau et le dossier ~/Library/AdventOfCasper (qui contient aussi
+        l'outil du bouton de mise à jour).

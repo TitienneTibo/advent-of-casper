@@ -3,7 +3,7 @@
   "private": true,
   "description": "Tests de bout en bout d'Advent of CASPer (Playwright et Chromium, axe-core pour l'accessibilité).",
   "scripts": {
-    "test": "node maj.cjs && node calendrier.cjs && node fonctions.cjs && node parcours.cjs && node accessibilite.cjs"
+    "test": "node maj.cjs && node scripts.cjs && node calendrier.cjs && node fonctions.cjs && node parcours.cjs && node accessibilite.cjs"
   },
   "devDependencies": {
     "axe-core": "4.10.2"

@@ -97,6 +97,15 @@ try {
   Copy-Item -LiteralPath $source -Destination $page -Force
   if (Test-Path -LiteralPath $iconeSource) { Copy-Item -LiteralPath $iconeSource -Destination $icone -Force }
   Set-Content -LiteralPath $fichierVersion -Value $version -Encoding ASCII
+  # Bouton « Mettre à jour maintenant » de l'application : outil de mise à jour et lien advent-of-casper://.
+  # Dans son propre script : s'il échoue, l'installation continue (le zip reste possible pour mettre à jour).
+  $boutonPret = $true
+  try {
+    & (Join-Path $PSScriptRoot 'mettre-a-jour-windows.ps1') -Preparer
+  } catch {
+    $boutonPret = $false
+    Write-Host "Le bouton « Mettre à jour maintenant » ne pourra pas servir sur cet ordinateur ($($_.Exception.Message))." -ForegroundColor Yellow
+  }
   # Retire la marque « fichier téléchargé » pour éviter un avertissement à chaque ouverture.
   Get-ChildItem -LiteralPath $dossier -File | Unblock-File
 
@@ -137,7 +146,11 @@ try {
   }
   Write-Host "Si une ancienne fenêtre du site est encore ouverte, ferme-la : la nouvelle version s’ouvre maintenant."
   Write-Host "Le site est installé dans $dossier. Tu peux supprimer le dossier téléchargé."
-  Write-Host "Pour les prochaines versions, utilise « Mettre à jour sur Windows » : rien à désinstaller."
+  if ($boutonPret) {
+    Write-Host "Pour les prochaines versions, clique sur « Mettre à jour maintenant » quand l’application l’annonce : rien à désinstaller."
+  } else {
+    Write-Host "Pour les prochaines versions, utilise « Mettre à jour sur Windows » : rien à désinstaller."
+  }
 
   if ($navigateur) { Start-Process -FilePath $navigateur -ArgumentList "--app=`"$adresse`"" }
   else { Start-Process -FilePath $page }

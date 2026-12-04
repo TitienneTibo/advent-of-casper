@@ -1,8 +1,10 @@
 #!/bin/bash
 # Installateur et outil de mise à jour Mac d'Advent of CASPer.
-# Lancé par « Installer sur Mac » (mode installer) ou « Mettre à jour sur Mac » (mode mettre-a-jour).
+# Lancé par « Installer sur Mac » (mode installer) ou « Mettre à jour sur Mac » (mode mettre-a-jour),
+# ou, sans terminal, par l'outil du bouton « Mettre à jour maintenant » (mettre-a-jour-mac.sh, mode mettre-a-jour).
 # Copie le site dans ~/Library/AdventOfCasper et crée (ou met à jour) l'app « Advent of CASPer »
-# dans le dossier Applications de ton dossier personnel. Aucun mot de passe administrateur n'est nécessaire.
+# dans le dossier Applications de ton dossier personnel, ainsi que l'app cachée « Mettre à jour Advent of CASPer »
+# qui reçoit le lien advent-of-casper:// du bouton. Aucun mot de passe administrateur n'est nécessaire.
 # Tes réponses ne sont jamais touchées : elles sont gardées par le navigateur, pas dans ces dossiers.
 
 MODE="${1:-installer}"
@@ -100,9 +102,62 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 </plist>
 PLIST
 [ -f "$ICONE_SOURCE" ] && cp "$ICONE_SOURCE" "$APP/Contents/Resources/icone.icns"
+
+# Bouton « Mettre à jour maintenant » de l'application : petite app cachée qui reçoit le lien
+# advent-of-casper:// et lance l'outil de mise à jour (mettre-a-jour-mac.sh). Un échec ici n'empêche pas
+# l'installation : seul le bouton ne fonctionnerait pas (le zip reste possible pour mettre à jour).
+OUTIL_MAJ="$DOSSIER/Mettre à jour Advent of CASPer.app"
+LSREGISTER="/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister"
+preparer_bouton_maj() {
+  [ -f "$ICI/mettre-a-jour-mac.sh" ] || return 1
+  mkdir -p "$OUTIL_MAJ/Contents/MacOS" "$OUTIL_MAJ/Contents/Resources" || return 1
+  cp "$ICI/mettre-a-jour-mac.sh" "$OUTIL_MAJ/Contents/Resources/mettre-a-jour.sh" || return 1
+  cat > "$OUTIL_MAJ/Contents/MacOS/mettre-a-jour" <<'OUTIL' || return 1
+#!/bin/bash
+# Lancée par macOS quand l'application ouvre le lien advent-of-casper://mettre-a-jour.
+# La mise à jour remplace les fichiers de cette app : l'outil tourne donc depuis une copie temporaire.
+COPIE="$(mktemp "${TMPDIR:-/tmp}/advent-of-casper-maj.XXXXXX")" || exit 1
+cp "$(dirname "$0")/../Resources/mettre-a-jour.sh" "$COPIE" || exit 1
+exec /bin/bash "$COPIE" --copie-temporaire > "$HOME/Library/AdventOfCasper/mise-a-jour.log" 2>&1
+OUTIL
+  chmod +x "$OUTIL_MAJ/Contents/MacOS/mettre-a-jour" || return 1
+  cat > "$OUTIL_MAJ/Contents/Info.plist" <<PLIST || return 1
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleName</key><string>Mettre à jour Advent of CASPer</string>
+  <key>CFBundleDisplayName</key><string>Mettre à jour Advent of CASPer</string>
+  <key>CFBundleIdentifier</key><string>local.adventofcasper.miseajour</string>
+  <key>CFBundleShortVersionString</key><string>$VERSION</string>
+  <key>CFBundleVersion</key><string>$VERSION</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleExecutable</key><string>mettre-a-jour</string>
+  <key>CFBundleIconFile</key><string>icone</string>
+  <key>LSUIElement</key><true/>
+  <key>CFBundleURLTypes</key>
+  <array>
+    <dict>
+      <key>CFBundleURLName</key><string>local.adventofcasper.miseajour</string>
+      <key>CFBundleURLSchemes</key><array><string>advent-of-casper</string></array>
+    </dict>
+  </array>
+</dict>
+</plist>
+PLIST
+  if [ -f "$ICONE_SOURCE" ]; then cp "$ICONE_SOURCE" "$OUTIL_MAJ/Contents/Resources/icone.icns"; fi
+  return 0
+}
+BOUTON_PRET=0
+preparer_bouton_maj && BOUTON_PRET=1
+
 # Retire la quarantaine héritée du téléchargement, puis rafraîchit l'icône.
 xattr -cr "$APP" "$DOSSIER" 2>/dev/null
 touch "$APP"
+# Fait connaître le lien advent-of-casper:// à macOS (sans mot de passe administrateur).
+if [ "$BOUTON_PRET" = 1 ]; then
+  { [ -x "$LSREGISTER" ] && "$LSREGISTER" -f "$OUTIL_MAJ" >/dev/null 2>&1; } || BOUTON_PRET=0
+fi
 
 # Raccourci sur le Bureau : créé à l'installation, pas recréé par une mise à jour si tu l'as supprimé.
 if [ "$MISE_A_JOUR" = 0 ] && { [ -L "$RACCOURCI" ] || [ ! -e "$RACCOURCI" ]; }; then
@@ -127,6 +182,12 @@ else
   echo "Pour la caméra et la dictée, Chrome est recommandé (c'est aussi le navigateur du vrai test)."
 fi
 echo "Si une ancienne fenêtre du site est encore ouverte, ferme-la : la nouvelle version s'ouvre maintenant."
-echo "Tu peux supprimer le dossier téléchargé. Pour les prochaines versions, utilise « Mettre à jour sur Mac » : rien à désinstaller."
+echo "Tu peux supprimer le dossier téléchargé."
+if [ "$BOUTON_PRET" = 1 ]; then
+  echo "Pour les prochaines versions, clique sur « Mettre à jour maintenant » quand l'application l'annonce : rien à désinstaller."
+else
+  echo "(Le bouton « Mettre à jour maintenant » ne pourra pas servir sur ce Mac.)"
+  echo "Pour les prochaines versions, utilise « Mettre à jour sur Mac » : rien à désinstaller."
+fi
 open "$APP"
 attendre

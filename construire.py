@@ -99,10 +99,14 @@ def notes_de_version(v):
     # Texte de la page de la version sur GitHub (release).
     lignes = [f"## Nouveautés de la version {v['version']}", '']
     lignes += [f'- {c}' for c in v['changements']]
+    lignes += ['', '## Installer ou mettre à jour', '']
+    # Le bouton « Mettre à jour maintenant » existe depuis la 1.6 : il installe les versions suivantes.
+    avec_bouton = tuple(int(n) for n in v['version'].split('.')) > (1, 6)
+    if avec_bouton:
+        lignes += ['**Version 1.6 ou plus récente déjà installée?** Clique sur « Mettre à jour maintenant » dans le bandeau du site.', '']
     lignes += [
-        '', '## Installer ou mettre à jour', '',
-        f"Télécharge **advent-of-casper-v{v['version']}.zip** dans la liste « Assets » ci-dessous (pas « Source code »), puis décompresse-le.", '',
-        '- **Déjà installé?** Double-clique sur « Mettre à jour sur Windows » ou « Mettre à jour sur Mac ». '
+        f"{'Sinon, t' if avec_bouton else 'T'}élécharge **advent-of-casper-v{v['version']}.zip** dans la liste « Assets » ci-dessous (pas « Source code »), puis décompresse-le.", '',
+        '- **Version plus ancienne déjà installée?** Double-clique sur « Mettre à jour sur Windows » ou « Mettre à jour sur Mac ». '
         'Tes réponses, ta série de jours, tes brouillons et tes réglages sont gardés.',
         '- **Première fois?** Double-clique sur « Installer sur Windows » ou « Installer sur Mac ». Le guide complet est dans LISEZ-MOI.txt.',
         '', '---', '', AVERTISSEMENT, '',
@@ -186,18 +190,23 @@ def main():
     im.save(dossier / 'fichiers' / 'icone.icns')
     im.resize((256, 256), Image.LANCZOS).save(dossier / 'fichiers' / 'icone.png')
 
+    # Installateurs et outils de mise à jour (bouton « Mettre à jour maintenant »).
     inst = SRC / 'installateurs'
+    remplir = lambda texte: texte.replace('{{VERSION}}', version).replace('{{DEPOT_GITHUB}}', depot)
     for nom_bat in ['Installer sur Windows.bat', 'Mettre à jour sur Windows.bat']:
         bat = (inst / nom_bat).read_text(encoding='utf-8')
         assert bat.isascii(), f'{nom_bat} doit rester en ASCII.'
         (dossier / nom_bat).write_bytes(bat.replace('\r\n', '\n').replace('\n', '\r\n').encode('ascii'))
-    ps1 = (inst / 'installer-windows.ps1').read_text(encoding='utf-8').replace('{{VERSION}}', version)
-    verifier_powershell(ps1)
-    (dossier / 'fichiers' / 'installer-windows.ps1').write_bytes(b'\xef\xbb\xbf' + ps1.replace('\r\n', '\n').replace('\n', '\r\n').encode('utf-8'))
+    # Windows PowerShell 5.1 lit en UTF-8 seulement les scripts qui commencent par un BOM.
+    for nom_ps1 in ['installer-windows.ps1', 'mettre-a-jour-windows.ps1']:
+        ps1 = remplir((inst / nom_ps1).read_text(encoding='utf-8'))
+        verifier_powershell(ps1)
+        (dossier / 'fichiers' / nom_ps1).write_bytes(b'\xef\xbb\xbf' + ps1.replace('\r\n', '\n').replace('\n', '\r\n').encode('utf-8'))
     for source, cible in [('installer-mac.sh', Path('fichiers') / 'installer-mac.sh'),
+                          ('mettre-a-jour-mac.sh', Path('fichiers') / 'mettre-a-jour-mac.sh'),
                           ('Installer sur Mac.command', Path('Installer sur Mac.command')),
                           ('Mettre à jour sur Mac.command', Path('Mettre à jour sur Mac.command'))]:
-        texte = (inst / source).read_text(encoding='utf-8').replace('{{VERSION}}', version)
+        texte = remplir((inst / source).read_text(encoding='utf-8'))
         assert '\r' not in texte
         chemin = dossier / cible
         chemin.write_text(texte, encoding='utf-8')
