@@ -3,13 +3,15 @@
    Décoratifs (aria-hidden), masqués en mode sérieux. Le sol prend la couleur de la page.
    ========================================================================== */
 :root {
-  --ciel: linear-gradient(105deg, #1f50c4 0%, #2f6be0 48%, #6ea6f6 100%);
+  --ciel: linear-gradient(105deg, #1f50c4 0%, #2a63d9 50%, #6ea6f6 100%);
+  --ciel-bas: linear-gradient(to top, #6ea6f6 0, #2a63d9 9.5rem, #1f50c4 100%); /* paysage sous le texte */
   --d-astre: #ffe08a; --d-mont: #5f97ee; --d-loin: #a9caff; --d-milieu: #dbe8ff;
   --d-sapin: #1f7d6d; --d-sapin-o: #17614f; --d-tronc: #6b4630; --d-neige: #ffffff;
   --d-fenetre: #ffd25e; --d-etoiles: transparent;
 }
 :root[data-theme="sombre"], [data-theme="sombre"] {
   --ciel: linear-gradient(105deg, #111f5c 0%, #1b3183 48%, #3553b4 100%);
+  --ciel-bas: linear-gradient(to top, #3553b4 0, #1b3183 9.5rem, #111f5c 100%);
   --d-astre: #f7efc9; --d-mont: #2a448f; --d-loin: #24397c; --d-milieu: #1a2a61;
   --d-sapin: #1d5f66; --d-sapin-o: #15474f; --d-tronc: #3f2c24; --d-neige: #d5e2ff;
   --d-fenetre: #ffc93f; --d-etoiles: #dfe9ff;

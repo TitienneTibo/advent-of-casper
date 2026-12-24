@@ -10,6 +10,9 @@
   .mise-en-page-competences { grid-template-columns: minmax(0, 1fr) 27rem; gap: 1.8rem; }
 }
 .situation { container-type: inline-size; padding: 1.6rem; }
+@container app (max-width: 40rem) {
+  .situation { padding: 1.15rem; }
+}
 .situation-entete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem 1.5rem; margin-bottom: 1.1rem; }
 .situation-entete h2 { margin: 0; font-size: 1.6rem; }
 .situation-entete h2:focus { outline: none; }
@@ -32,7 +35,7 @@ mark.indice .renvoi { margin-left: 0.25em; }
 .puce > span {
   flex: 1; display: flex; align-items: center; gap: 0.65rem; min-height: 3.3rem; padding: 0.5rem 1.3rem 0.5rem 1rem;
   border: 2px solid var(--bordure); border-radius: 1rem; background: var(--surface); box-shadow: 0 0.2rem 0 var(--bordure);
-  font-family: var(--titres); font-size: 1.08rem; font-weight: 600; line-height: 1.2;
+  font-family: var(--titres); font-size: min(1.08rem, 7.5cqw); font-weight: 600; line-height: 1.2;
 }
 .puce:hover > span { background: var(--surface-2); }
 .puce > span::before { content: ""; flex: none; width: 1.2rem; height: 1.2rem; border: 2px solid var(--bordure-forte); border-radius: 0.35rem; }
@@ -73,7 +76,7 @@ mark.indice .renvoi { margin-left: 0.25em; }
 .bilan-competences progress::-webkit-progress-bar { background: var(--surface-3); }
 .liste-reperes { margin: 0; padding: 0; list-style: none; }
 .liste-reperes li { padding: 0.8rem 0; border-top: 2px solid var(--bordure); }
-.liste-reperes .nom-repere { display: flex; align-items: baseline; justify-content: space-between; gap: 0.8rem; margin: 0; font-family: var(--titres); font-size: 1.1rem; font-weight: 700; }
+.liste-reperes .nom-repere { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.8rem; margin: 0; font-family: var(--titres); font-size: 1.1rem; font-weight: 700; }
 .liste-reperes .score { flex: none; font-family: var(--police); font-size: 0.9rem; font-weight: 600; color: var(--attenue); }
 .liste-reperes .definition { margin: 0.1rem 0 0; font-size: 0.96rem; line-height: 1.45; color: var(--texte-2); }
 .liste-reperes .typique { margin: 0.25rem 0 0; font-size: 0.92rem; line-height: 1.45; color: var(--attenue); }

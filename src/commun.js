@@ -202,12 +202,14 @@ const FORMAT_MOIS = new Intl.DateTimeFormat('fr-CA', { month: 'long', year: 'num
 const FORMAT_DATE_HEURE = new Intl.DateTimeFormat('fr-CA', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
 const FORMAT_HEURE = new Intl.DateTimeFormat('fr-CA', { hour: 'numeric', minute: '2-digit' });
 
-const formatDateLongue = (iso) => FORMAT_DATE_LONGUE.format(dateUtc(iso));
-const formatJourSemaine = (iso) => FORMAT_JOUR_SEMAINE.format(dateUtc(iso));
-const formatDateCourte = (iso) => FORMAT_DATE_COURTE.format(dateUtc(iso));
-const formatDateSimple = (iso) => FORMAT_DATE_SIMPLE.format(dateUtc(iso));
+// Le premier du mois s'écrit « 1er » (« mardi 1er décembre »); le navigateur écrit « 1 ».
+const premierDuMois = (texte) => texte.replace(/^(\p{L}+\s)?1(?=\s\p{L})/u, (_, jour) => `${jour || ''}1er`);
+const formatDateLongue = (iso) => premierDuMois(FORMAT_DATE_LONGUE.format(dateUtc(iso)));
+const formatJourSemaine = (iso) => premierDuMois(FORMAT_JOUR_SEMAINE.format(dateUtc(iso)));
+const formatDateCourte = (iso) => premierDuMois(FORMAT_DATE_COURTE.format(dateUtc(iso)));
+const formatDateSimple = (iso) => premierDuMois(FORMAT_DATE_SIMPLE.format(dateUtc(iso)));
 const formatMois = (mois) => majuscule(FORMAT_MOIS.format(dateUtc(`${mois}-01`)));
-const formatDateHeure = (isoComplet) => FORMAT_DATE_HEURE.format(new Date(isoComplet));
+const formatDateHeure = (isoComplet) => premierDuMois(FORMAT_DATE_HEURE.format(new Date(isoComplet)));
 
 /* ---------- Numéros de version ---------- */
 

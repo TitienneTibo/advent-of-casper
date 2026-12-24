@@ -45,8 +45,12 @@ executer('Avis de nouvelle version', async (bilan) => {
   bilan.permettre(/exemple\.org/); // essai volontaire bloqué par la CSP
   const navigateur = await lancerNavigateur();
 
+  // Chaque étape a son propre contexte de navigateur : elles tournent en même temps.
+  const etapes = [];
+  const etape = (f) => etapes.push(f());
+
   /* ---------- Numéros de version et CSP ---------- */
-  {
+  etape(async () => {
     const c = await nouveauContexte(navigateur);
     const p = bilan.surveiller(await c.newPage(), 'comparaison');
     await p.goto(`${PAGE}#jour`);
@@ -75,10 +79,10 @@ executer('Avis de nouvelle version', async (bilan) => {
     const autreSite = await p.evaluate(() => fetch('https://exemple.org/').then(() => 'permise', () => 'bloquée'));
     verifier(autreSite === 'bloquée', 'CSP : une connexion vers un autre site est bloquée');
     await c.close();
-  }
+  });
 
   /* ---------- Nouvelle version publiée ---------- */
-  {
+  etape(async () => {
     const c = await nouveauContexte(navigateur, { github: versionPubliee(SUIVANTE) });
     const p = bilan.surveiller(await c.newPage(), 'nouvelle version');
     await p.goto(`${PAGE}#jour`);
@@ -145,10 +149,10 @@ executer('Avis de nouvelle version', async (bilan) => {
     verifier(await p.isVisible('#bandeau-maj') && (await texte(p, '#bandeau-maj .bandeau-maj-titre')).endsWith(` ${SURSUIVANTE}`),
       `« Vérifier maintenant » : la ${SURSUIVANTE} s’affiche même si « Plus tard » a été choisi pour la ${SUIVANTE}`);
     await c.close();
-  }
+  });
 
   /* ---------- Copie installée : bouton « Mettre à jour maintenant » ---------- */
-  {
+  etape(async () => {
     const copie = copieInstallee(); // ~/Library/AdventOfCasper, comme « Installer sur Mac »
     try {
       const c = await nouveauContexte(navigateur, { github: versionPubliee(SUIVANTE) });
@@ -218,22 +222,24 @@ executer('Avis de nouvelle version', async (bilan) => {
     } finally {
       copie.supprimer();
     }
-  }
+  });
 
   /* ---------- Déjà à jour, ou version publiée plus ancienne (version en développement) ---------- */
   for (const [cas, version] of [['version à jour', VERSION], ['version publiée plus ancienne', PRECEDENTE]]) {
-    const c = await nouveauContexte(navigateur, { github: versionPubliee(version) });
-    const p = bilan.surveiller(await c.newPage(), cas);
-    await p.goto(`${PAGE}#reglages`);
-    await attendreRequetes(p, c.github, 1);
-    const etat = await texte(p, '#etat-maj');
-    verifier(await p.isHidden('#bandeau-maj') && etat.startsWith('Tu as la version la plus récente.') && etat.includes('Dernière vérification : 4 déc. 2026'),
-      `${cas} : pas de bandeau, « ${etat} »`);
-    verifier((await p.getAttribute('#etat-maj', 'class')).includes('alerte-succes'), `${cas} : état affiché en vert`);
-    await p.click('.nav-principale >> text=Nouveautés');
-    await p.waitForSelector('#vue-nouveautes:not([hidden])');
-    verifier(await p.isHidden('#etat-maj-nouveautes'), `${cas} : aucun avis dans Nouveautés`);
-    await c.close();
+    etape(async () => {
+      const c = await nouveauContexte(navigateur, { github: versionPubliee(version) });
+      const p = bilan.surveiller(await c.newPage(), cas);
+      await p.goto(`${PAGE}#reglages`);
+      await attendreRequetes(p, c.github, 1);
+      const etat = await texte(p, '#etat-maj');
+      verifier(await p.isHidden('#bandeau-maj') && etat.startsWith('Tu as la version la plus récente.') && etat.includes('Dernière vérification : 4 déc. 2026'),
+        `${cas} : pas de bandeau, « ${etat} »`);
+      verifier((await p.getAttribute('#etat-maj', 'class')).includes('alerte-succes'), `${cas} : état affiché en vert`);
+      await p.click('.nav-principale >> text=Nouveautés');
+      await p.waitForSelector('#vue-nouveautes:not([hidden])');
+      verifier(await p.isHidden('#etat-maj-nouveautes'), `${cas} : aucun avis dans Nouveautés`);
+      await c.close();
+    });
   }
 
   /* ---------- Aucune version publiée, GitHub en erreur, réponse illisible ---------- */
@@ -242,17 +248,19 @@ executer('Avis de nouvelle version', async (bilan) => {
     ['limite de GitHub atteinte (403)', { status: 403, json: { message: 'API rate limit exceeded' } }, 'La dernière vérification n’a pas pu se faire (GitHub n’a pas répondu correctement). Nouvel essai automatique dans une heure.', 'avert'],
     ['tag illisible', versionPubliee('2.0-beta'), 'GitHub n’a pas répondu correctement', 'avert'],
   ]) {
-    const c = await nouveauContexte(navigateur, { github: reponse });
-    const p = bilan.surveiller(await c.newPage(), cas);
-    await p.goto(`${PAGE}#reglages`);
-    await attendreRequetes(p, c.github, 1);
-    const etat = await texte(p, '#etat-maj');
-    verifier(await p.isHidden('#bandeau-maj') && etat.includes(attendu) && (await p.getAttribute('#etat-maj', 'class')).includes(`alerte-${couleur}`), `${cas} : « ${etat} »`);
-    await c.close();
+    etape(async () => {
+      const c = await nouveauContexte(navigateur, { github: reponse });
+      const p = bilan.surveiller(await c.newPage(), cas);
+      await p.goto(`${PAGE}#reglages`);
+      await attendreRequetes(p, c.github, 1);
+      const etat = await texte(p, '#etat-maj');
+      verifier(await p.isHidden('#bandeau-maj') && etat.includes(attendu) && (await p.getAttribute('#etat-maj', 'class')).includes(`alerte-${couleur}`), `${cas} : « ${etat} »`);
+      await c.close();
+    });
   }
 
   /* ---------- Liens inattendus dans la réponse, version sans zip ---------- */
-  {
+  etape(async () => {
     const piege = versionPubliee(SUIVANTE, {
       html_url: 'https://exemple.invalid/version',
       assets: [{ name: `advent-of-casper-v${SUIVANTE}.zip`, browser_download_url: `https://exemple.invalid/github.com/${DEPOT}/releases/download/x.zip` }],
@@ -271,10 +279,10 @@ executer('Avis de nouvelle version', async (bilan) => {
     await p2.waitForSelector('#bandeau-maj:not([hidden])', { timeout: 10000 });
     verifier((await p2.getAttribute('#bandeau-maj .lien-telecharger-maj', 'href')) === `https://github.com/${DEPOT}/releases/tag/v${SUIVANTE}`, 'version sans zip : « Télécharger » mène à la page de la version');
     await c2.close();
-  }
+  });
 
   /* ---------- Pas d'Internet : nouvel essai une heure plus tard ---------- */
-  {
+  etape(async () => {
     const c = await nouveauContexte(navigateur, { github: 'reseau' });
     const p = bilan.surveiller(await c.newPage(), 'connexion coupée');
     await p.goto(`${PAGE}#reglages`);
@@ -292,10 +300,10 @@ executer('Avis de nouvelle version', async (bilan) => {
     await attendreRequetes(p, c.github, 2);
     verifier(await p.isVisible('#bandeau-maj') && !(await etatMaj(p)).echec, 'une heure plus tard : nouvel essai réussi, bandeau affiché');
     await c.close();
-  }
+  });
 
   /* ---------- Hors ligne : aucune requête, vérification au retour de la connexion ---------- */
-  {
+  etape(async () => {
     const c = await nouveauContexte(navigateur, { github: versionPubliee(SUIVANTE) });
     const p = bilan.surveiller(await c.newPage(), 'hors ligne');
     await c.setOffline(true);
@@ -308,10 +316,10 @@ executer('Avis de nouvelle version', async (bilan) => {
     await p.waitForSelector('#bandeau-maj:not([hidden])');
     verifier(true, 'retour de la connexion : vérification faite, bandeau affiché');
     await c.close();
-  }
+  });
 
   /* ---------- Avis désactivé ---------- */
-  {
+  etape(async () => {
     const c = await nouveauContexte(navigateur, { github: versionPubliee(SUIVANTE) });
     await c.addInitScript(({ suivante, avant }) => {
       if (localStorage.getItem('casper:v1:prefs') !== null) return;
@@ -334,10 +342,10 @@ executer('Avis de nouvelle version', async (bilan) => {
     const prefs = await p.evaluate(() => JSON.parse(localStorage.getItem('casper:v1:prefs')));
     verifier(prefs.verifierMaj === true && c.github.requetes.length === 1, 'case cochée : avis réactivé, bandeau affiché sans nouvelle requête');
     await c.close();
-  }
+  });
 
   /* ---------- Téléphone, mode sombre : le bandeau tient dans l'écran ---------- */
-  {
+  etape(async () => {
     const c = await nouveauContexte(navigateur, { github: versionPubliee(SUIVANTE), ...devices['iPhone 13'], colorScheme: 'dark' });
     const p = bilan.surveiller(await c.newPage(), 'mobile');
     await p.goto(`${PAGE}#jour`);
@@ -346,7 +354,9 @@ executer('Avis de nouvelle version', async (bilan) => {
     verifier(debord <= 0, `téléphone : bandeau sans défilement horizontal (${debord} px)`);
     await p.screenshot({ path: path.join(CAPTURES, 'maj-bandeau-mobile-sombre.png') });
     await c.close();
-  }
+  });
 
+  const fins = await Promise.allSettled(etapes);
+  for (const f of fins) if (f.status === 'rejected') verifier(false, `étape arrêtée : ${f.reason.message.split('\n')[0]}`);
   await navigateur.close();
 });

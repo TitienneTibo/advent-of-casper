@@ -330,7 +330,7 @@ textarea[readonly] { background: var(--surface-2); border-color: var(--bordure);
 .options-depart > p { margin-bottom: 0.9rem; }
 @container (max-width: 30rem) {
   .faits { grid-template-columns: minmax(0, 1fr); gap: 0.45rem; }
-  .faits li { display: flex; align-items: baseline; gap: 0.55rem; padding: 0.5rem 0.9rem; }
+  .faits li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.55rem; padding: 0.5rem 0.9rem; }
   .faits strong { margin: 0; font-size: 1.15rem; }
 }
 @container (min-width: 48rem) {

@@ -1,9 +1,9 @@
 /* ==========================================================================
    Pratique illimitée : filtres, série de 5, historique, graphique, import
    ========================================================================== */
-.filtres { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.9rem 1.2rem; align-items: end; }
-.champ { display: flex; flex-direction: column; gap: 0.35rem; }
-.interrupteurs { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 0.8rem; margin-top: 1.2rem; }
+.filtres { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); gap: 0.9rem 1.2rem; align-items: end; }
+.champ { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
+.interrupteurs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr)); gap: 0.8rem; margin-top: 1.2rem; }
 .interrupteurs .interrupteur { padding: 0.95rem 1.05rem; border-radius: var(--r2); background: var(--surface-2); }
 .interrupteurs .interrupteur:has(#filtre-personnelles:checked) { background: var(--personnelle-doux); }
 .interrupteurs #filtre-personnelles:checked { background: var(--personnelle-trait); border-color: var(--personnelle-trait); }

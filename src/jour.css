@@ -18,7 +18,7 @@
 .calendrier-entete .bouton { min-height: 2.5rem; width: 2.5rem; box-shadow: none; border-radius: 50%; }
 .calendrier-entete .bouton:active { transform: none; }
 table.grille { width: 100%; border-collapse: separate; border-spacing: 0.3rem; margin: 0 -0.3rem; width: calc(100% + 0.6rem); table-layout: fixed; }
-.grille th { padding: 0 0 0.2rem; font-size: 0.82rem; font-weight: 600; color: var(--attenue); text-align: center; }
+.grille th { padding: 0 0 0.2rem; font-size: min(0.82rem, 5cqw); font-weight: 600; color: var(--attenue); text-align: center; }
 .grille td { padding: 0; vertical-align: top; }
 .jour {
   position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.05rem;
@@ -29,7 +29,7 @@ table.grille { width: 100%; border-collapse: separate; border-spacing: 0.3rem; m
 @container (min-width: 34rem) {
   .jour { aspect-ratio: 2; }
 }
-.jour .numero { font-family: var(--titres); font-size: 1.12rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.jour .numero { font-family: var(--titres); font-size: min(1.12rem, 6.5cqw); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
 .jour .etat { display: flex; align-items: center; justify-content: center; line-height: 1; }
 .jour .etat .icone { width: 0.85rem; height: 0.85rem; stroke-width: 3; }
 .jour .etat-texte { display: none; }
@@ -107,5 +107,9 @@ table.grille { width: 100%; border-collapse: separate; border-spacing: 0.3rem; m
 @container (max-width: 27rem) {
   .seance { grid-template-columns: 6.6rem minmax(0, 1fr); row-gap: 0.1rem; }
   .seance .groupe-boutons { grid-column: 1 / -1; grid-row: auto; margin-top: 0.7rem; }
+}
+@container (max-width: 17rem) {
+  .seance { grid-template-columns: minmax(0, 1fr); }
+  .seance .reste { grid-row: auto; }
 }
 .ajout-date { display: flex; flex-wrap: wrap; align-items: end; gap: 0.7rem; padding-bottom: 0.4rem; }
