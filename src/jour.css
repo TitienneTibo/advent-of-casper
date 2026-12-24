@@ -10,6 +10,12 @@
 @container corps (min-width: 74rem) {
   .mise-en-page-jour { grid-template-columns: minmax(0, 1fr) 26rem; gap: 1.8rem; }
 }
+/* Pendant une réponse, la question prend toute la largeur si la mise en situation ne tient pas à côté des champs :
+   le calendrier passe dessous. Au-delà de 81,5rem, tout tient ensemble. */
+@container corps (min-width: 51rem) and (max-width: 81.49rem) {
+  .mise-en-page-jour:has(.exercice.en-reponse) { grid-template-columns: minmax(0, 1fr); }
+  .mise-en-page-jour:has(.exercice.en-reponse) .colonne-calendrier { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+}
 
 /* ---------- Calendrier : une porte par jour ---------- */
 .calendrier { container-type: inline-size; }
@@ -21,8 +27,8 @@ table.grille { width: 100%; border-collapse: separate; border-spacing: 0.3rem; m
 .grille th { padding: 0 0 0.2rem; font-size: min(0.82rem, 5cqw); font-weight: 600; color: var(--attenue); text-align: center; }
 .grille td { padding: 0; vertical-align: top; }
 .jour {
-  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.05rem;
-  width: 100%; aspect-ratio: 1; padding: 0.15rem;
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
+  width: 100%; aspect-ratio: 1; padding: 0;
   border: 2px solid var(--bordure-forte); border-radius: 0.7rem; background: var(--surface); color: var(--texte);
   font: inherit; cursor: pointer; transition: transform 0.12s ease;
 }
@@ -31,7 +37,7 @@ table.grille { width: 100%; border-collapse: separate; border-spacing: 0.3rem; m
 }
 .jour .numero { font-family: var(--titres); font-size: min(1.12rem, 6.5cqw); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
 .jour .etat { display: flex; align-items: center; justify-content: center; line-height: 1; }
-.jour .etat .icone { width: 0.85rem; height: 0.85rem; stroke-width: 3; }
+.jour .etat .icone { width: 0.72rem; height: 0.72rem; stroke-width: 3.4; }
 .jour .etat-texte { display: none; }
 .jour:hover { transform: translateY(-0.12rem); }
 .jour:focus-visible { border-radius: 0.7rem; }
@@ -56,7 +62,7 @@ table.grille { width: 100%; border-collapse: separate; border-spacing: 0.3rem; m
 .pastille-video { background: var(--video-trait); border-color: var(--video-trait); }
 .pastille-verrou { background: var(--surface-3); border-color: var(--surface-3); }
 .calendrier .options-format { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.calendrier .option-format span { flex-direction: column; gap: 0.35rem; padding: 0.6rem 0.25rem; font-size: 0.95rem; }
+.calendrier .option-format span { flex-direction: column; justify-content: flex-start; gap: 0.35rem; padding: 0.6rem 0.25rem; font-size: 0.95rem; }
 #message-calendrier { margin: 0.6rem 0; }
 #message-calendrier:empty { display: none; }
 .zone-exercice { scroll-margin-top: 1rem; }

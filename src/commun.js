@@ -1138,7 +1138,7 @@ class Exercice {
 
     this.q = s.questions.map((texte, i) => {
       const zone = el('textarea', {
-        id: id(`r${i}`), name: `reponse-${i + 1}`, rows: 7, spellcheck: 'true', lang: s.langue,
+        class: 'reponse', id: id(`r${i}`), name: `reponse-${i + 1}`, rows: 7, spellcheck: 'true', lang: s.langue,
         'aria-describedby': id(`c${i}`),
       });
       zone.maxLength = MAX_CARACTERES_REPONSE;
@@ -1224,14 +1224,14 @@ class Exercice {
         this.zoneVoix,
         this.zoneQuestions));
 
-    this.racine.replaceChildren(
-      el('article', { class: `exercice format-${this.format}${s.personnelle ? ' personnelle' : ''}`, 'aria-labelledby': id('titre') },
-        this.surtitre ? el('p', { class: 'surtitre' }, this.surtitre) : null,
-        badges,
-        this.titre,
-        this.corps,
-        this.annonce,
-        this.resultat));
+    this.article = el('article', { class: `exercice format-${this.format}${s.personnelle ? ' personnelle' : ''}`, 'aria-labelledby': id('titre') },
+      this.surtitre ? el('p', { class: 'surtitre' }, this.surtitre) : null,
+      badges,
+      this.titre,
+      this.corps,
+      this.annonce,
+      this.resultat);
+    this.racine.replaceChildren(this.article);
     this.mettreAJourCompteurs();
   }
 
@@ -1313,6 +1313,7 @@ class Exercice {
     this.zoneLecture.hidden = e !== 'lecture';
     this.zoneScenario.hidden = cache;
     this.corps.classList.toggle('cote-a-cote', !cache);
+    this.article.classList.toggle('en-reponse', enCours || e === 'lecture');
     this.titre.textContent = cache ? this.nomCache : titreScenario(this.scenario);
     if (cache) this.titre.removeAttribute('lang');
     else if (this.scenario.langue === 'en') this.titre.setAttribute('lang', 'en');

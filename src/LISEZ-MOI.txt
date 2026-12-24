@@ -46,8 +46,8 @@ Mac
      avec un raccourci sur ton Bureau.
 
 UTILISER
-  Double-clique sur le raccourci « Advent of CASPer ». Le site s'ouvre dans une fenêtre de Chrome
-  (ou d'Edge sur Windows si Chrome n'est pas installé).
+  Double-clique sur le raccourci « Advent of CASPer ». Le site s'ouvre dans une fenêtre de Chrome.
+  Sans Chrome : dans Edge sur Windows, ou dans ton navigateur habituel sur Mac.
   Aucun serveur et aucun Node.js ne sont nécessaires. Internet sert seulement à la dictée au micro,
   à l'avis de nouvelle version et au bouton « Mettre à jour maintenant ».
   Sans rien installer, tu peux aussi ouvrir directement fichiers/advent-of-casper.html.
@@ -57,9 +57,36 @@ QUESTION DU JOUR : ÉCRIT OU VIDÉO
   « Écrit et vidéo » pour suivre le format de chaque mise en situation, ou « Vidéo seulement ».
   La pratique illimitée propose les deux formats et des mises en situation courtes, moyennes ou longues.
 
+QUESTIONS PERSONNELLES (facultatif)
+  Dans Pratique illimitée, l'interrupteur « Questions personnelles » ajoute au tirage et aux séries de 5
+  des questions sur toi : ta motivation, tes limites, tes échecs, tes valeurs, ta façon de travailler avec
+  les autres. Éteins-le quand tu n'en veux plus. Il ne change rien à la question du jour.
+  Le texte copié pour la correction demande alors à Claude de juger une réponse sur ton vécu : un exemple
+  précis, ce que tu as fait et ce que tu en as retenu.
+
+COMPÉTENCES
+  La section « Compétences » sert seulement à reconnaître les compétences du Casper. Lis une courte
+  situation, choisis les compétences qu'elle met en jeu (il y en a deux ou trois principales), puis clique
+  sur « Vérifier ». La correction surligne les indices dans le texte et explique chaque compétence.
+  « Avec la liste » montre les dix compétences; « De mémoire » te demande de les écrire toi-même.
+  Cet exercice ne compte pas pour la flamme.
+
+DÉCOMPTE AVANT LE CASPER
+  Sous la question du jour, le décompte montre les jours qui restent avant chaque séance officielle du
+  Casper en français. Clique sur « C'est mon test » pour que le menu affiche la tienne, ou ajoute une autre
+  date. Les dates ont été vérifiées à la sortie de cette version. Certains programmes n'acceptent pas les
+  dernières séances : confirme toujours la tienne sur le site d'Acuity Insights et auprès de ton programme.
+
+AFFICHAGE : TAILLE, CLAIR OU SOMBRE
+  Tout s'agrandit ou se réduit selon ton écran et la fenêtre. Pour changer la taille :
+  Réglages > Affichage > « Petite », « Normale », « Grande » ou « Très grande ».
+  Le bouton « Mode sombre » du menu passe du clair au sombre. Dans Réglages, « Automatique » suit le
+  réglage de ton ordinateur.
+
 RÉPONDRE À VOIX HAUTE (facultatif)
-  Avant de commencer, coche « Dictée au micro », « Enregistrer ma réponse », ou les deux.
-  Dictée au micro
+  Avant de commencer, coche « Dicter mes réponses au micro », « M'enregistrer avec la caméra et le micro »,
+  ou les deux.
+  Dicter mes réponses au micro
     Ce que tu dis s'écrit dans la zone de réponse; tu peux corriger au clavier.
     Fonctionne dans Chrome et Edge, avec Internet : le son est transcrit par le service du navigateur
     (Google pour Chrome, Microsoft pour Edge).
@@ -67,7 +94,7 @@ RÉPONDRE À VOIX HAUTE (facultatif)
     pour un fichier ouvert depuis l'ordinateur), utilise la dictée de ton système dans la zone de réponse :
     Windows + H sur Windows; sur Mac, la touche Micro du clavier ou le menu Édition > Démarrer la dictée
     (le raccourci se choisit dans Réglages Système > Clavier > Dictée).
-  Enregistrer ma réponse
+  M'enregistrer avec la caméra et le micro
     La caméra et le micro enregistrent ta réponse pour que tu puisses te revoir. L'enregistrement reste
     sur ton ordinateur et disparaît quand tu changes de question ou fermes la page, sauf si tu le télécharges.
   Pour la correction, c'est le texte (tapé ou dicté) qui est copié vers Claude, pas l'audio.
@@ -77,14 +104,14 @@ RÉPONDRE À VOIX HAUTE (facultatif)
 SÉRIE DE JOURS
   La flamme s'allume chaque jour où tu réponds à au moins une question (question du jour ou pratique).
   Reviens le lendemain pour la garder allumée.
-  Pour retirer la flamme et les félicitations : Réglages > « Mode sérieux ».
+  Pour retirer la flamme, les félicitations et les paysages : Réglages > « Mode sérieux ».
 
 FAIRE CORRIGER UNE RÉPONSE
   À la fin d'une réponse, clique sur « Copier pour la correction », puis colle le texte
   (Ctrl+V sur Windows, Cmd+V sur Mac) dans une conversation avec Claude.
 
 CAMÉRA
-  Le bouton « Caméra » en haut du site affiche ton image dans un coin de l'écran, pour t'habituer
+  Le bouton « Caméra » du menu affiche ton image dans un coin de l'écran, pour t'habituer
   à te voir comme dans la section vidéo du test. Ce bouton n'enregistre rien et n'envoie rien.
 
 TES DONNÉES

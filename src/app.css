@@ -101,7 +101,8 @@ main:focus { outline: none; }
 }
 
 /* ---------- En-tête illustré de chaque vue ---------- */
-.tete { position: relative; overflow: hidden; background: var(--ciel); color: #ffffff; }
+/* Le ciel s'arrête 3px avant le bas : sous la neige, le fond de la page continue, sans filet quand la hauteur tombe entre deux pixels. */
+.tete { position: relative; overflow: hidden; background: var(--ciel) no-repeat 0 0 / 100% calc(100% - 3px); color: #ffffff; }
 .tete-texte { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 11.5rem; max-width: 90rem; margin-inline: auto; padding: 1.6rem 1.25rem 2.9rem; }
 .tete h1 { margin: 0; color: #ffffff; }
 .tete h1:focus { outline: none; }
@@ -111,11 +112,11 @@ main:focus { outline: none; }
 .tete { --focus: #ffffff; }
 /* Moins de place : le paysage passe sous le texte. */
 @container page (max-width: 57.99rem) {
-  .tete { background: var(--ciel-bas); }
+  .tete { background-image: var(--ciel-bas); }
   .tete-texte { min-height: 0; padding-bottom: 9.5rem; }
   .tete .intro { max-width: 60ch; }
   .tete .decor { inset: auto 0 0; height: 9rem; }
-  .tete .decor svg { left: auto; right: 0; width: max(100%, 58rem); }
+  .tete .decor svg { left: auto; right: -2px; width: max(100% + 2px, 58rem); }
 }
 html[data-serieux] .tete { background: var(--ciel); }
 html[data-serieux] .tete-texte { min-height: 0; padding-bottom: 1.6rem; }

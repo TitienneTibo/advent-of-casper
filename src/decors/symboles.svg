@@ -1,10 +1,14 @@
 <svg class="definitions" width="0" height="0" aria-hidden="true" focusable="false">
   <defs>
-    <g id="d-sapin">
-      <path class="d-tronc" d="M-4 0h8v12h-8z"/>
+    <!-- Sapin dont le pied est dans la neige : sans tronc, pour que rien ne dépasse au bas du paysage. -->
+    <g id="d-sapin-sol">
       <path class="d-sapin" d="M0-72 15-47H9L23-24H12L30 3H-30L-12-24H-23L-9-47H-15z"/>
       <path class="d-sapin-o" d="M0-72-15-47H-9L-23-24H-12L-30 3H0z"/>
       <path class="d-neige" d="M0-72 9-57 4-60 0-54-4-60-9-57zM9-47h6l-6-9-5 5zM12-24h11l-9-14-7 8zM-12-24h-11l9-14 5 9zM30 3H14l3-6 7-6z"/>
+    </g>
+    <g id="d-sapin">
+      <path class="d-tronc" d="M-4 0h8v12h-8z"/>
+      <use href="#d-sapin-sol"/>
     </g>
     <g id="d-maison">
       <path class="d-brique" d="M15-94h11v26H15z"/><path class="d-neige" d="M13-97h15v5H13z"/>

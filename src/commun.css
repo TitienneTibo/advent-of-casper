@@ -234,6 +234,12 @@ input[type="file"]::file-selector-button {
   background: var(--accent-doux); color: var(--accent); font-family: var(--titres); font-size: 0.98rem; font-weight: 600; cursor: pointer;
 }
 textarea { display: block; width: 100%; min-height: 9rem; padding: 0.8rem 0.95rem; line-height: 1.55; resize: vertical; }
+/* Les champs de réponse grandissent avec le texte : au départ, les deux questions tiennent à l'écran.
+   Navigateurs sans field-sizing : hauteur fixe, réglable avec la poignée. */
+@supports (field-sizing: content) {
+  .reponse { field-sizing: content; min-height: clamp(7.5rem, 19vh, 12.5rem); }
+  .reponse[readonly] { min-height: 3.4rem; }
+}
 textarea:focus-visible, input[type="text"]:focus-visible, select:focus-visible { outline-offset: 0; border-color: var(--focus); border-radius: var(--r2); }
 textarea[readonly] { background: var(--surface-2); border-color: var(--bordure); }
 .case { display: flex; align-items: flex-start; gap: 0.65rem; font-weight: 400; cursor: pointer; }
@@ -327,6 +333,7 @@ textarea[readonly] { background: var(--surface-2); border-color: var(--bordure);
 .format-video .faits strong { color: var(--video); }
 .consignes { max-width: 62ch; color: var(--texte-2); }
 .preparation .groupe-boutons { margin-top: 1.1rem; }
+.preparation.sans-depart { margin-top: 1.4rem; }
 .options-depart > p { margin-bottom: 0.9rem; }
 @container (max-width: 30rem) {
   .faits { grid-template-columns: minmax(0, 1fr); gap: 0.45rem; }

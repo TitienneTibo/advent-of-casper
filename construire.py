@@ -88,7 +88,11 @@ def logo():
 
 
 def polices():
-    regles = []
+    # La licence OFL demande que chaque copie des polices porte leur mention de droit d'auteur et la licence :
+    # le fichier installé les contient en commentaire, en tête des styles.
+    licences = lire('polices/LICENCES.txt').strip()
+    assert '*/' not in licences and '</style' not in licences.lower()
+    regles = [f'/*\n{licences}\n*/']
     for nom, fichier, graisses in POLICES:
         donnees = base64.b64encode((SRC / 'polices' / fichier).read_bytes()).decode('ascii')
         regles.append(f"@font-face {{ font-family: '{nom}'; font-style: normal; font-weight: {graisses}; font-display: block; "

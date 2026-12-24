@@ -31,6 +31,9 @@ mark.indice .renvoi { margin-left: 0.25em; }
 .puces legend { padding: 0; }
 .puces-liste { display: flex; flex-wrap: wrap; gap: 0.7rem; }
 .puce { position: relative; display: flex; flex: 1 1 auto; cursor: pointer; }
+@container (min-width: 30rem) {
+  .puces-liste::after { content: ""; flex: 1000 1 0; } /* absorbe la place libre de la dernière rangée : la dernière case ne s'étire pas */
+}
 .puce input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
 .puce > span {
   flex: 1; display: flex; align-items: center; gap: 0.65rem; min-height: 3.3rem; padding: 0.5rem 1.3rem 0.5rem 1rem;

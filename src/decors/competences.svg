@@ -1,16 +1,16 @@
 <svg viewBox="0 0 2200 320" preserveAspectRatio="xMaxYMax meet" focusable="false">
   <g class="d-etoiles"><circle cx="1290" cy="34" r="2.6"/><circle cx="1420" cy="96" r="2"/><circle cx="1530" cy="40" r="2"/><circle cx="1600" cy="86" r="2.6"/><circle cx="1700" cy="40" r="2"/><circle cx="1850" cy="56" r="2.6"/><circle cx="1950" cy="96" r="2"/><circle cx="1996" cy="30" r="2"/><circle cx="2160" cy="136" r="2"/></g><g class="d-etoiles d-larges"><circle cx="1180" cy="60" r="2"/><circle cx="1060" cy="104" r="2"/><circle cx="940" cy="46" r="2"/></g>
   <circle class="d-astre" cx="2070" cy="62" r="30"/>
-  <path class="d-mont" d="M1000 320C1140 250 1250 210 1380 206c140-4 220 34 340-4 130-42 200-90 310-80 80 7 120 40 170 60v138z"/>
-  <path class="d-loin" d="M-1400 320v-24h1400c360-12 700 2 1020-16 280-16 480-58 700-52 200 6 320-18 480-10v102z"/>
+  <path class="d-mont" d="M1000 314C1140 250 1250 210 1380 206c140-4 220 34 340-4 130-42 200-90 310-80 80 7 120 40 170 60v132z"/>
+  <path class="d-loin" d="M-1400 314v-18h1400c360-12 700 2 1020-16 280-16 480-58 700-52 200 6 320-18 480-10v96z"/>
   <use href="#d-sapin" transform="translate(1450 242) scale(.6)"/><use href="#d-sapin" transform="translate(1490 238) scale(.5)"/><use href="#d-sapin" transform="translate(1530 238) scale(.65)"/><use href="#d-sapin" transform="translate(1980 228) scale(.6)"/><use href="#d-sapin" transform="translate(2020 226) scale(.5)"/><use href="#d-sapin" transform="translate(2060 226) scale(.65)"/>
-  <path class="d-milieu" d="M-1400 320v-16h1400c420-8 780 4 1100-8 280-12 480-36 700-32 180 3 280-2 400 2v54z"/>
+  <path class="d-milieu" d="M-1400 314v-10h1400c420-8 780 4 1100-8 280-12 480-36 700-32 180 3 280-2 400 2v48z"/>
   <path class="d-sentier" d="M1470 320c70-14 172-18 176-34 3-13-54-14-50-26 2-6 14-9 26-12l4 1c-9 4-16 7-16 12 1 10 74 10 76 25 2 18-62 22-96 34zM1940 320c-20-14-96-16-94-32 2-13 62-12 66-24 2-6-6-9-14-12l4-1c14 3 26 7 25 14-2 13-46 14-44 23 3 12 100 14 137 32z"/>
-  <use href="#d-sapin" transform="translate(1340 300) scale(1.45)"/><use href="#d-sapin" transform="translate(1402 304) scale(1)"/>
+  <use href="#d-sapin-sol" transform="translate(1340 300) scale(1.45)"/><use href="#d-sapin-sol" transform="translate(1402 304) scale(1)"/>
   <path class="d-poteau" d="M1604 72h16v234h-16z"/><path class="d-ombre" d="M1604 72h6v234h-6z"/><path class="d-neige" d="M1600 72c0-12 24-12 24 0z"/>
   <g transform="translate(1640 104) rotate(-3) scale(1.08)"><use href="#d-fleche-d" class="d-s1"/><path class="d-neige" d="M-70-17H46l-8-6c-14-6-24 1-38-1s-22 3-34 0-28-3-36 7z"/><path class="d-ecriture" d="M-48 1H-6M6 1h22"/></g><g transform="translate(1582 146) rotate(2) scale(1.08)"><use href="#d-fleche-g" class="d-s2"/><path class="d-neige" d="M70-17H-46l8-6c14-6 24 1 38-1s22 3 34 0 28-3 36 7z"/><path class="d-ecriture" d="M-26 1H8M20 1h28"/></g><g transform="translate(1644 188) rotate(2) scale(1.08)"><use href="#d-fleche-d" class="d-s3"/><path class="d-neige" d="M-70-17H46l-8-6c-14-6-24 1-38-1s-22 3-34 0-28-3-36 7z"/><path class="d-ecriture" d="M-48 1H-6M6 1h22"/></g>
   <path class="d-poteau" d="M1856 104h15v202h-15z"/><path class="d-ombre" d="M1856 104h5v202h-5z"/><path class="d-neige" d="M1852 104c0-11 23-11 23 0z"/>
   <g transform="translate(1836 134) rotate(-2) scale(1.0)"><use href="#d-fleche-g" class="d-s4"/><path class="d-neige" d="M70-17H-46l8-6c14-6 24 1 38-1s22 3 34 0 28-3 36 7z"/><path class="d-ecriture" d="M-26 1H8M20 1h28"/></g><g transform="translate(1892 174) rotate(3) scale(1.0)"><use href="#d-fleche-d" class="d-s5"/><path class="d-neige" d="M-70-17H46l-8-6c-14-6-24 1-38-1s-22 3-34 0-28-3-36 7z"/><path class="d-ecriture" d="M-48 1H-6M6 1h22"/></g>
-  <use href="#d-sapin" transform="translate(2040 296) scale(1.5)"/><use href="#d-sapin" transform="translate(2108 298) scale(1.15)"/><use href="#d-sapin" transform="translate(2164 298) scale(1.4)"/>
+  <use href="#d-sapin-sol" transform="translate(2040 296) scale(1.5)"/><use href="#d-sapin" transform="translate(2108 298) scale(1.15)"/><use href="#d-sapin-sol" transform="translate(2164 298) scale(1.4)"/>
   <path class="d-sol" d="M-1400 320v-9h1400c380-10 780 2 1120-6 320-8 540-14 760-12 140 2 220-2 320 0v27z"/>
 </svg>

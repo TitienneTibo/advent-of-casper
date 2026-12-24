@@ -246,6 +246,26 @@ executer('Apparence', async (bilan) => {
     verifier(b.gaucheChamp >= b.droiteSituation - 1, 'écran 2K : la mise en situation reste affichée à côté des réponses');
     await p.screenshot({ path: path.join(CAPTURES, 'reponse-2k.png') });
     verifier(b.basDernier <= 1300, `écran 2K : les deux réponses tiennent sans défiler (bas de la dernière à ${Math.round(b.basDernier)} px sur 1300)`);
+    // Portable : le calendrier laisse sa place pendant la réponse, puis la reprend.
+    await p.setViewportSize({ width: 1470, height: 830 });
+    b = await boites();
+    const calendrier = () => p.evaluate(() => { const r = document.querySelector('.colonne-calendrier').getBoundingClientRect(); const e = document.querySelector('#zone-exercice-jour').getBoundingClientRect(); return { aCote: r.left >= e.right - 1, dessous: r.top >= e.bottom - 1 }; });
+    verifier(b.gaucheChamp >= b.droiteSituation - 1 && (await calendrier()).dessous, 'portable : la question prend toute la largeur pendant la réponse, la mise en situation reste à côté');
+    const debutQ2 = await p.evaluate((zone) => document.querySelectorAll(`${zone} textarea`)[1].getBoundingClientRect().top, Z);
+    verifier(debutQ2 < 830, `portable : les deux questions sont visibles en même temps (2e champ à ${Math.round(debutQ2)} px sur 830)`);
+    const hauteurChamp = () => p.evaluate((zone) => document.querySelector(`${zone} textarea`).offsetHeight, Z);
+    const vide = await hauteurChamp();
+    await p.fill(`${Z} textarea >> nth=0`, 'Je prendrais le temps d’écouter chaque personne avant de décider. '.repeat(14));
+    const plein = await hauteurChamp();
+    verifier(plein > vide && await p.evaluate((zone) => { const t = document.querySelector(`${zone} textarea`); return t.scrollHeight <= t.clientHeight + 2; }, Z), `le champ grandit avec le texte (${vide} px, puis ${plein} px), rien à faire défiler dedans`);
+    await p.fill(`${Z} textarea >> nth=1`, 'Je ferais un suivi.');
+    await p.click(`${Z} >> button:has-text("Terminer")`);
+    await p.waitForSelector(`${Z} .fin-exercice h3`);
+    const fin = await p.evaluate(() => { const r = document.activeElement.getBoundingClientRect(); return [document.activeElement.textContent, Math.round(r.top), window.innerHeight]; });
+    verifier((await calendrier()).aCote && fin[0].includes('Réponse enregistrée') && fin[1] >= 0 && fin[1] < fin[2], `à la fin : le calendrier revient à côté, et « ${fin[0].trim()} » est à l’écran`);
+    await p.click(`${Z} >> button:has-text("Réessayer")`);
+    await p.click(`${Z} >> text="Commencer"`);
+    await p.click(`${Z} >> text=Afficher les questions`);
     await p.setViewportSize({ width: 390, height: 844 });
     b = await boites();
     verifier(b.hautChamp >= b.basSituation - 1, 'téléphone : la mise en situation est au-dessus des réponses');

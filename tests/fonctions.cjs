@@ -159,6 +159,8 @@ executer('Fonctions principales', async (bilan) => {
   // Pratique en mode sérieux : pas de célébration, tuiles de série masquées, filtre par longueur.
   await p.click('.nav-principale >> text=Pratique illimitée');
   await p.waitForSelector('#vue-pratique:not([hidden])');
+  const dates = await p.evaluate(() => [formatDateLongue('2026-12-01'), formatDateLongue('2026-12-11'), formatDateSimple('2027-01-01'), formatDateHeure('2027-01-13T06:05:00Z')]);
+  verifier(dates.map(sansInsecables).join(' | ') === 'mardi 1er décembre 2026 | vendredi 11 décembre 2026 | 1er janvier 2027 | 13 janv. 2027, 1 h 05', `dates en français : ${dates.join(', ')}`);
   const situations = SCENARIOS.filter((s) => !s.personnelle).length;
   verifier((await p.textContent('#compte-filtre')).includes(`${situations} scénarios`), `compte, sans les questions personnelles : ${await p.textContent('#compte-filtre')}`);
   verifier(await p.isHidden('.tuile-serie >> nth=0'), 'mode sérieux : tuiles de la série masquées');

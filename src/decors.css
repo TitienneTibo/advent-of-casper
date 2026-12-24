@@ -18,7 +18,7 @@
 }
 .definitions { position: absolute; }
 .decor, .decor svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.decor svg { overflow: visible; }
+.decor svg { width: calc(100% + 2px); height: calc(100% + 2px); overflow: visible; } /* 2px de plus : pas de filet de ciel au bord de la neige quand les dimensions ne sont pas entières */
 .d-larges { display: none; }
 @container page (min-width: 80rem) { .d-larges { display: inline; } }
 .d-astre { fill: var(--d-astre); }
