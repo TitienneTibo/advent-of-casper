@@ -217,6 +217,33 @@ executer('Fonctions principales', async (bilan) => {
     await c.close();
   }
 
+  /* ---------- Réglages d'une sauvegarde : seulement ceux qui n'ont jamais été choisis ici ---------- */
+  {
+    const c = await nouveauContexte(navigateur, { colorScheme: 'light' });
+    const pr = bilan.surveiller(await c.newPage(), 'réglages restaurés');
+    const autreFichier = path.join(CAPTURES, 'sauvegarde-reglages.json');
+    const prefs = { theme: 'sombre', taille: 'grande', testCasper: '2027-02-18', modeCompetences: 'memoire', formatJour: 'video', verifierMaj: false, serieux: null };
+    fs.writeFileSync(autreFichier, JSON.stringify({ ...contenu, donnees: { historique: [], prefs } }));
+    await pr.goto(`${PAGE}#competences`);
+    await pr.waitForSelector('.puces-liste');
+    await pr.click('.nav-principale >> text=Réglages');
+    await pr.check('input[name="taille"][value="petite"]', { force: true });
+    await pr.setInputFiles('#fichier-restaurer', autreFichier);
+    await pr.waitForSelector('#resultat-sauvegarde p');
+    const obtenus = await lireStockage(pr, 'prefs');
+    verifier(obtenus.theme === 'sombre' && obtenus.taille === 'petite' && obtenus.testCasper === '2027-02-18' && !('verifierMaj' in obtenus) && !obtenus.serieux,
+      `réglages restaurés sans remplacer ceux d’ici : ${JSON.stringify({ ...obtenus, filtres: undefined })}`);
+    verifier(await pr.evaluate(() => document.documentElement.dataset.theme) === 'sombre' && await pr.isChecked('input[name="theme"][value="sombre"]') && await pr.isChecked('input[name="format-jour-reglages"][value="video"]')
+      && (await pr.textContent('#resultat-sauvegarde')).includes('Les réglages que tu n’avais pas encore choisis ici viennent de la sauvegarde.'), 'réglages restaurés appliqués tout de suite');
+    await pr.click('.nav-principale >> text=Compétences');
+    await pr.waitForSelector('#vue-competences:not([hidden])');
+    verifier(await pr.isVisible('#saisie-competences') && await pr.isVisible('text=Afficher la liste quand même'), 'section Compétences déjà ouverte : passe au mode « De mémoire » restauré');
+    await pr.click('.nav-principale >> text=Question du jour');
+    await pr.waitForSelector('#vue-jour:not([hidden])');
+    verifier((await pr.textContent('.seance.choisie')).includes('18 février 2027') && await pr.locator(`${Z} .exercice.format-video`).count() === 1, 'test choisi et format du jour restaurés');
+    await c.close();
+  }
+
   /* ---------- Ancien brouillon sans format (versions 1.3 et moins) ---------- */
   if (jourVideo) {
     const c = await nouveauContexte(navigateur);

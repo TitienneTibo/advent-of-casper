@@ -105,7 +105,7 @@ function lireCompetencesTapees(texte) {
   const reperes = $('reperes-competences');
   const annonce = $('annonce-competences');
   const MODES = ['liste', 'memoire'];
-  const etat = { situation: null, choix: new Set(), texte: '', verifiee: false, resultat: null, reperesVisibles: false };
+  const etat = { situation: null, choix: new Set(), texte: '', verifiee: false, resultat: null, reperesVisibles: false, modeAffiche: null };
 
   const mode = () => (MODES.includes(preferences.lire().modeCompetences) ? preferences.lire().modeCompetences : 'liste');
   const nombreEnLettres = (n) => ['zéro', 'une', 'deux', 'trois', 'quatre'][n] || String(n);
@@ -131,7 +131,7 @@ function lireCompetencesTapees(texte) {
   // Les compétences présentes sont numérotées dans l'ordre de leurs indices dans le texte.
   function ouvrirSituation(choisie, focaliser) {
     const situation = { ...choisie, presentes: [...choisie.presentes].sort((a, b) => choisie.texte.indexOf(a.indice) - choisie.texte.indexOf(b.indice)) };
-    Object.assign(etat, { situation, choix: new Set(), texte: '', verifiee: false, resultat: null });
+    Object.assign(etat, { situation, choix: new Set(), texte: '', verifiee: false, resultat: null, reperesVisibles: false });
     rendre();
     if (focaliser) {
       const { top } = zone.getBoundingClientRect();
@@ -376,12 +376,17 @@ function lireCompetencesTapees(texte) {
   }
 
   function rendre() {
+    etat.modeAffiche = mode();
     rendreSituation();
     rendreReperes();
   }
 
   window.addEventListener('storage', (evenement) => {
     if (evenement.key === `${PREFIXE_STOCKAGE}competences`) rendreReperes();
+  });
+  // Mode changé ailleurs : autre fenêtre, ou sauvegarde restaurée.
+  document.addEventListener('casper:preferences', () => {
+    if (etat.situation && etat.modeAffiche !== mode()) rendre();
   });
 
   VUES.competences = {

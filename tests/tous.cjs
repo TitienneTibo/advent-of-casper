@@ -4,7 +4,7 @@ const { spawn } = require('child_process');
 const os = require('os');
 const path = require('path');
 
-const SUITES = ['accessibilite', 'apparence', 'maj', 'calendrier', 'fonctions', 'competences', 'personnelles', 'parcours', 'decompte', 'scripts'];
+const SUITES = ['accessibilite', 'apparence', 'maj', 'calendrier', 'fonctions', 'competences', 'personnelles', 'parcours', 'stockage', 'decompte', 'scripts'];
 const EN_MEME_TEMPS = Math.max(2, Math.min(4, os.cpus().length));
 const complet = process.argv.includes('--complet');
 const fichier = process.argv.slice(2).filter((a) => !a.startsWith('--'));

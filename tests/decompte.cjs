@@ -2,7 +2,7 @@
 // changement d'heure), choix de son test, date ajoutée, badge du menu.
 // Usage : node tests/decompte.cjs [fichier HTML]
 const path = require('path');
-const { DATES, PAGE, CAPTURES, sansInsecables, executer, lancerNavigateur, nouveauContexte, lireStockage, textesSuspects } = require('./outils.cjs');
+const { DATES, PAGE, CAPTURES, sansInsecables, executer, lancerNavigateur, nouveauContexte, remplirStockage, lireStockage, textesSuspects } = require('./outils.cjs');
 
 const simple = (texte) => sansInsecables(texte).replace(/\s+/g, ' ').trim();
 const C = '#carte-decompte';
@@ -127,7 +127,7 @@ executer('Décompte avant le Casper', async (bilan) => {
     await contexte.close();
 
     const autre = await nouveauContexte(navigateur, { heure: quebec('2026-12-23') });
-    await autre.addInitScript(() => localStorage.setItem('casper:v1:prefs', JSON.stringify({ testCasper: 'bientôt', testAjoute: '2027-02-31' })));
+    await remplirStockage(autre, { prefs: { testCasper: 'bientôt', testAjoute: '2027-02-31' } });
     const p2 = bilan.surveiller(await autre.newPage(), 'réglages illisibles');
     await p2.goto(`${PAGE}#jour`);
     await p2.waitForSelector(`${C} .seance`);

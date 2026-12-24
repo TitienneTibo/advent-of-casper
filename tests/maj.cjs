@@ -5,7 +5,7 @@
 const path = require('path');
 const { devices } = require('playwright');
 const {
-  VERSION, VERSIONS, DEPOT, API_GITHUB, PAGE, CAPTURES, HEURE, sansInsecables, executer, lancerNavigateur, versionPubliee, nouveauContexte, copieInstallee,
+  VERSION, VERSIONS, DEPOT, API_GITHUB, PAGE, CAPTURES, HEURE, sansInsecables, executer, lancerNavigateur, versionPubliee, nouveauContexte, remplirStockage, copieInstallee,
 } = require('./outils.cjs');
 
 const UNE_HEURE = 60 * 60 * 1000;
@@ -321,11 +321,11 @@ executer('Avis de nouvelle version', async (bilan) => {
   /* ---------- Avis désactivé ---------- */
   etape(async () => {
     const c = await nouveauContexte(navigateur, { github: versionPubliee(SUIVANTE) });
-    await c.addInitScript(({ suivante, avant }) => {
-      if (localStorage.getItem('casper:v1:prefs') !== null) return;
-      localStorage.setItem('casper:v1:prefs', JSON.stringify({ verifierMaj: false }));
-      localStorage.setItem('casper:v1:maj', JSON.stringify({ essai: avant, verifie: avant, echec: null, derniere: suivante, page: null, zip: null, publiee: null }));
-    }, { suivante: SUIVANTE, avant: HEURE.getTime() - UNE_HEURE });
+    const avant = HEURE.getTime() - UNE_HEURE;
+    await remplirStockage(c, {
+      prefs: { verifierMaj: false },
+      maj: { essai: avant, verifie: avant, echec: null, derniere: SUIVANTE, page: null, zip: null, publiee: null },
+    });
     const p = bilan.surveiller(await c.newPage(), 'désactivé');
     await p.goto(`${PAGE}#reglages`);
     await p.waitForSelector('#vue-reglages:not([hidden])');

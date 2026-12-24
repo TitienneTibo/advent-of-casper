@@ -67,7 +67,7 @@ function creerBilan(titre) {
   return bilan;
 }
 
-// Lance un test : le bilan est affiché même si une étape plante.
+// Lance un test : le bilan est affiché même si une étape plante. Un navigateur resté ouvert ne bloque pas la fin.
 function executer(titre, test) {
   const bilan = creerBilan(titre);
   test(bilan)
@@ -75,7 +75,10 @@ function executer(titre, test) {
       bilan.verifier(false, `le test s’est arrêté : ${erreur.message.split('\n')[0]}`);
       console.error(erreur);
     })
-    .finally(() => bilan.afficher());
+    .finally(() => {
+      bilan.afficher();
+      setTimeout(() => process.exit(), 1000).unref();
+    });
 }
 
 const lancerNavigateur = () => chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] });
@@ -182,7 +185,32 @@ async function nouveauContexte(navigateur, { heure = HEURE, github = versionPubl
   await contexte.clock.setFixedTime(heure);
   await contexte.addInitScript(recoSimulee);
   contexte.github = await simulerGitHub(contexte, github);
+  // L'app démarre après une question au navigateur (src/apparence.js) : « page ouverte » veut dire ici « app démarrée ».
+  const nouvellePage = contexte.newPage.bind(contexte);
+  contexte.newPage = async () => {
+    const p = await nouvellePage();
+    for (const nom of ['goto', 'reload']) {
+      const action = p[nom].bind(p);
+      p[nom] = async (...arguments_) => {
+        const reponse = await action(...arguments_);
+        await p.waitForSelector('html:not([data-attente])', { state: 'attached', timeout: 8000 });
+        return reponse;
+      };
+    }
+    return p;
+  };
   return contexte;
+}
+
+// Remplit le stockage avant d'ouvrir l'app, depuis une page vide (les pages file:// partagent le même stockage).
+// Jamais avec addInitScript : Chrome perd parfois un stockage touché si tôt, c'est le défaut que src/apparence.js évite.
+async function remplirStockage(contexte, donnees) {
+  const vide = path.join(CAPTURES, 'vide.html');
+  if (!fs.existsSync(vide)) fs.writeFileSync(vide, '<!DOCTYPE html><title>Vide</title>');
+  const p = await contexte.newPage();
+  await p.goto(pathToFileURL(vide).href);
+  await p.evaluate((d) => { for (const [cle, valeur] of Object.entries(d)) localStorage.setItem(`casper:v1:${cle}`, JSON.stringify(valeur)); }, donnees);
+  await p.close();
 }
 
 async function repondre(p, racine, texte1, texte2) {
@@ -209,5 +237,5 @@ const lireStockage = (p, cle) => p.evaluate((c) => JSON.parse(localStorage.getIt
 
 module.exports = {
   RACINE, VERSIONS, VERSION, SCENARIOS, PERSONNELLES, SITUATIONS, DATES, DEPOT, API_GITHUB, FICHIER, PAGE, CAPTURES, HEURE, AUJOURDHUI, Z, P,
-  sansInsecables, executer, lancerNavigateur, versionPubliee, simulerGitHub, recoSimulee, nouveauContexte, copieInstallee, repondre, lireStockage, textesSuspects,
+  sansInsecables, executer, lancerNavigateur, versionPubliee, simulerGitHub, recoSimulee, nouveauContexte, remplirStockage, copieInstallee, repondre, lireStockage, textesSuspects,
 };

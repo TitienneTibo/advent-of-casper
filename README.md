@@ -74,7 +74,7 @@ advent-of-casper/
 │   ├── app.css, decors.css  Menu, en-têtes et paysages; jour.css, pratique.css, competences.css : une vue chacun
 │   ├── decors/              Paysages d'hiver des en-têtes (SVG)
 │   ├── polices/             Gabarito et Figtree (WOFF2) et leur licence, intégrées à la page
-│   ├── apparence.js         Thème, taille et mode sérieux, appliqués avant l'affichage de la page
+│   ├── apparence.js         Démarrage : attend que le stockage local soit prêt, puis applique thème, taille et mode sérieux
 │   ├── commun.js            Utilitaires, icônes, historique, série de jours, dictée, enregistrement, copie, exercice
 │   ├── jour.js              Calendrier, format du jour et choix déterministe de la question
 │   ├── pratique.js          Tirage, filtres, questions personnelles, série de 5, historique, import
@@ -132,6 +132,7 @@ Une suite se lance aussi toute seule, par exemple `node tests/competences.cjs`.
 | `tests/competences.cjs` | Section Compétences : situations et indices, correction, mode « De mémoire », résultats gardés |
 | `tests/personnelles.cjs` | Questions personnelles : interrupteur, tirage, série de 5, texte copié, un an de questions du jour inchangées |
 | `tests/decompte.cjs` | Décompte : jours restants, choix de la séance, date ajoutée, changement de jour, fin du cycle |
+| `tests/stockage.cjs` | Démarrage : le stockage local n'est jamais lu trop tôt, et il est retrouvé après chaque rechargement |
 | `tests/apparence.cjs` | Thème, taille, disposition, débordements de 320 à 3840 px, contraste du texte sur les paysages, mode sérieux |
 | `tests/accessibilite.cjs` | Audit axe-core (WCAG 2.2 AA) en mode clair et sombre |
 
@@ -164,5 +165,6 @@ Le bouton n'apparaît que dans la copie installée, reconnue à son emplacement.
 - Les séances de `src/dates-casper.json` viennent des pages des universités et des cégeps, notées dans le fichier avec la date de la vérification. Mets-les à jour à chaque cycle d'admission, avec au moins deux sources qui concordent.
 - Les couleurs donnent une information : écrit (turquoise), vidéo (violet), question personnelle (rose), fait (vert), en cours (ambre), temps dépassé (rouge), flamme (orange). Le mode sérieux retire la flamme, les félicitations et les paysages, pas ces couleurs.
 - Les dimensions sont en `rem` et les seuils de mise en page sont des requêtes de conteneur : tout suit la taille de l'écran et la taille choisie.
+- Rien ne touche au `localStorage` avant la promesse `stockagePret` (`src/apparence.js`). Dans Chrome et Edge, une page `file://` qui le lit trop tôt, dès l'en-tête, le voit parfois vide jusqu'à sa fermeture : l'historique semble disparu et les réponses sont perdues. Les modules démarrent donc après cette promesse (`construire.py`), et `commun.js` ne fait que définir. Dans les tests, remplis le stockage avec `remplirStockage`, jamais avec `addInitScript`.
 - Les données restent dans le `localStorage` du navigateur, sous le préfixe `casper:v1:`. Les fichiers « Mettre à jour » et le bouton « Mettre à jour maintenant » remplacent l'application sans changer de navigateur.
 - Le zip, son dossier et les arguments des installateurs ne changent pas de nom : les outils déjà installés en dépendent (voir la section sur le bouton « Mettre à jour maintenant »).

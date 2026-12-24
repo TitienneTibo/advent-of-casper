@@ -3,7 +3,7 @@
 // Usage : node tests/apparence.cjs [fichier HTML]
 const fs = require('fs');
 const path = require('path');
-const { FICHIER, PAGE, CAPTURES, Z, executer, lancerNavigateur, nouveauContexte, lireStockage, textesSuspects } = require('./outils.cjs');
+const { FICHIER, PAGE, CAPTURES, Z, executer, lancerNavigateur, nouveauContexte, remplirStockage, lireStockage, textesSuspects } = require('./outils.cjs');
 
 const VUES = ['jour', 'pratique', 'competences', 'reglages', 'nouveautes'];
 const ouvrirVue = async (p, vue) => {
@@ -32,7 +32,8 @@ const textesCoupes = (p) => p.evaluate(() => [...document.querySelectorAll('butt
 executer('Apparence', async (bilan) => {
   const { verifier } = bilan;
   const html = fs.readFileSync(FICHIER, 'utf8');
-  verifier(html.indexOf('appliquerApparence();') < html.indexOf('<style>') && html.indexOf('appliquerApparence();') > html.indexOf('<head>'), 'le thème est posé dans l’en-tête, avant les styles : pas d’éclair blanc au chargement');
+  const pose = html.search(/^poserApparence\(\);$/m);
+  verifier(pose > html.indexOf('<head>') && pose < html.indexOf('<style>'), 'le thème est posé dans l’en-tête, avant les styles : pas d’éclair blanc au chargement');
   verifier(!/<link[^>]+stylesheet|@import|src="https?:|url\((?!["']?data:|#|%23)/.test(html), 'polices, images et styles intégrés : rien à télécharger');
 
   const navigateur = await lancerNavigateur();
@@ -71,7 +72,7 @@ executer('Apparence', async (bilan) => {
 
     // Réglages de la version 1.6 : aucun thème ni taille enregistrés, le reste est gardé.
     const ancien = await nouveauContexte(navigateur, { colorScheme: 'light' });
-    await ancien.addInitScript(() => localStorage.setItem('casper:v1:prefs', JSON.stringify({ serieux: true, formatJour: 'mixte', derniereVersionVue: '1.6', theme: 'fluo', taille: 12 })));
+    await remplirStockage(ancien, { prefs: { serieux: true, formatJour: 'mixte', derniereVersionVue: '1.6', theme: 'fluo', taille: 12 } });
     const pa = bilan.surveiller(await ancien.newPage(), 'réglages 1.6');
     await ouvrirVue(pa, 'jour');
     const apres = await racine(pa);
@@ -123,7 +124,7 @@ executer('Apparence', async (bilan) => {
   for (const taille of ['petite', 'normale', 'grande', 'tres-grande']) {
     etape(async () => {
       const c = await nouveauContexte(navigateur, { colorScheme: taille === 'grande' ? 'dark' : 'light' });
-      await c.addInitScript((t) => localStorage.setItem('casper:v1:prefs', JSON.stringify({ taille: t, modeStrict: false, filtres: { personnelles: true } })), taille);
+      await remplirStockage(c, { prefs: { taille, strict: false, filtres: { personnelles: true } } });
       const p = bilan.surveiller(await c.newPage(), taille);
       p.setDefaultTimeout(8000);
       const problemes = [];

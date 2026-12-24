@@ -39,13 +39,14 @@
   }
 
   caseSerieux.addEventListener('change', () => modifierApparence({ serieux: caseSerieux.checked }));
-  document.addEventListener('casper:preferences', (evenement) => {
-    if ('serieux' in (evenement.detail || {})) rendreSerieux();
-  });
+  document.addEventListener('casper:preferences', rendreSerieux);
 
   lierChoixFormat('format-jour-reglages');
 
   /* ---------- Sauvegarde et restauration des données ---------- */
+
+  // Réglages repris d'une sauvegarde quand ils n'ont jamais été choisis ici : ceux de cet ordinateur gardent la priorité.
+  const REGLAGES_SAUVEGARDES = ['theme', 'taille', 'serieux', 'formatJour', 'strict', 'consignesCopie', 'modeCompetences', 'testCasper', 'testAjoute'];
 
   async function lireJson(fichier) {
     if (fichier.size > 5_000_000) throw new Error('Fichier trop volumineux (5 Mo au maximum).');
@@ -102,32 +103,39 @@
     const situations = resultatsCompetences.fusionner(d.competences);
     let brouillons = 0;
     for (const [cle, valeur] of Object.entries(d)) {
-      const permise = cle.startsWith('brouillon:') || cle === 'prefs' || cle === 'serie';
+      const permise = cle.startsWith('brouillon:') || cle === 'serie';
       if (permise && stockage.lire(cle, null) === null) {
         stockage.ecrire(cle, valeur);
         if (cle.startsWith('brouillon:')) brouillons += 1;
       }
     }
+    const ici = preferences.lire();
+    const reglages = Object.fromEntries(REGLAGES_SAUVEGARDES
+      .filter((nom) => (ici[nom] ?? null) === null && (d.prefs?.[nom] ?? null) !== null)
+      .map((nom) => [nom, d.prefs[nom]]));
+    preferences.modifier(reglages);
     appliquerApparence();
-    return { reponses, scenarios, situations, brouillons };
+    return { reponses, scenarios, situations, brouillons, reglages };
   }
 
   champRestaurer.addEventListener('change', async () => {
     const fichier = champRestaurer.files?.[0];
     if (!fichier) return;
     resultatSauvegarde.replaceChildren();
+    let reglages = {};
     try {
       const bilan = restaurer(await lireJson(fichier));
+      reglages = bilan.reglages;
       resultatSauvegarde.className = 'alerte alerte-succes';
       resultatSauvegarde.append(el('p', {},
-        `Sauvegarde restaurée : ${pluriel(bilan.reponses, 'réponse ajoutée', 'réponses ajoutées')}, ${pluriel(bilan.situations, 'situation de compétences ajoutée', 'situations de compétences ajoutées')}, ${pluriel(bilan.scenarios, 'scénario importé ajouté', 'scénarios importés ajoutés')}, ${pluriel(bilan.brouillons, 'brouillon ajouté', 'brouillons ajoutés')}. Rien n’a été effacé.`));
+        `Sauvegarde restaurée : ${pluriel(bilan.reponses, 'réponse ajoutée', 'réponses ajoutées')}, ${pluriel(bilan.situations, 'situation de compétences ajoutée', 'situations de compétences ajoutées')}, ${pluriel(bilan.scenarios, 'scénario importé ajouté', 'scénarios importés ajoutés')}, ${pluriel(bilan.brouillons, 'brouillon ajouté', 'brouillons ajoutés')}. Rien n’a été effacé.${Object.keys(reglages).length ? ' Les réglages que tu n’avais pas encore choisis ici viennent de la sauvegarde.' : ''}`));
     } catch (erreur) {
       resultatSauvegarde.className = 'alerte alerte-erreur';
       resultatSauvegarde.append(el('p', {}, erreur.message));
     } finally {
       champRestaurer.value = '';
       signaler('historique', { restauration: true });
-      signaler('preferences', { restauration: true });
+      signaler('preferences', { ...reglages, restauration: true });
     }
   });
 

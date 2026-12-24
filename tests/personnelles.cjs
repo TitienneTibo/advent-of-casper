@@ -2,7 +2,7 @@
 // et absence dans la question du jour.
 // Usage : node tests/personnelles.cjs [fichier HTML]
 const {
-  SCENARIOS, PERSONNELLES, PAGE, Z, P, sansInsecables, executer, lancerNavigateur, nouveauContexte, repondre, lireStockage, textesSuspects,
+  SCENARIOS, PERSONNELLES, PAGE, Z, P, sansInsecables, executer, lancerNavigateur, nouveauContexte, remplirStockage, repondre, lireStockage, textesSuspects,
 } = require('./outils.cjs');
 
 const simple = (texte) => sansInsecables(texte).replace(/\s+/g, ' ').trim();
@@ -113,7 +113,7 @@ executer('Questions personnelles', async (bilan) => {
   /* ---------- Question du jour : l'interrupteur, resté activé, n'y change rien ---------- */
   // Un an de questions : les seules qui sont personnelles sont celles des scénarios d'origine.
   const c2 = await nouveauContexte(navigateur, { heure: new Date('2027-11-30T17:00:00Z') });
-  await c2.addInitScript(() => localStorage.setItem('casper:v1:prefs', JSON.stringify({ filtres: { personnelles: true }, modeStrict: false })));
+  await remplirStockage(c2, { prefs: { filtres: { personnelles: true }, strict: false } });
   const p2 = bilan.surveiller(await c2.newPage(), 'un an');
   p2.setDefaultTimeout(8000);
   await p2.goto(`${PAGE}#pratique`);

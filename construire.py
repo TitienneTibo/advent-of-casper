@@ -234,9 +234,13 @@ def main():
         'JOURNAL_VERSIONS': versions,
         'DEPOT_GITHUB': depot,
     }
+    modules = '\n\n'.join(lire(n).rstrip() for n in ['jour.js', 'pratique.js', 'competences.js', 'decompte.js', 'reglages.js', 'maj.js', 'app.js'])
     script = '\n\n'.join([
         '\n'.join(f'const {nom} = {json_js(valeur)};' for nom, valeur in donnees.items()),
-        *(lire(n).rstrip() for n in ['commun.js', 'jour.js', 'pratique.js', 'competences.js', 'decompte.js', 'reglages.js', 'maj.js', 'app.js']),
+        lire('commun.js').rstrip(),
+        # Les modules démarrent quand le stockage local est prêt (src/apparence.js). La page est cachée jusque-là, puis montrée
+        # même si une erreur survient.
+        f"stockagePret.then(() => {{\n{modules}\n}}).finally(() => document.documentElement.removeAttribute('data-attente'));",
     ])
     apparence = lire('apparence.js').rstrip()
     assert '</script' not in (script + apparence).lower()

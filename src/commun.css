@@ -138,6 +138,10 @@ html[data-taille="petite"] { --echelle: 0.9; }
 html[data-taille="grande"] { --echelle: 1.15; }
 html[data-taille="tres-grande"] { --echelle: 1.3; }
 
+/* Avant le démarrage (src/apparence.js) : le fond seulement, aux couleurs de l'ordinateur. */
+html[data-attente] { background: var(--fond); }
+html[data-attente] body { visibility: hidden; }
+
 body {
   margin: 0;
   font-family: var(--police);

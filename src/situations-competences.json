@@ -355,7 +355,7 @@
   },
   {
     "id": "c31",
-    "texte": "Tu fais du bénévolat dans un musée. On t’avait promis d’animer des visites, mais depuis un mois tu classes des boîtes au sous-sol. Personne ne vérifie ton travail. Un samedi, tes amis t’invitent à la montagne : tu pourrais dire que tu es malade.",
+    "texte": "Tu fais du bénévolat dans un musée. On t’avait promis que tu animerais des visites, mais depuis un mois tu classes des boîtes au sous-sol. Personne ne vérifie ton travail. Un samedi, tes amis t’invitent à la montagne : tu pourrais dire que tu es malade.",
     "presentes": [
       { "competence": "motivation", "indice": "depuis un mois tu classes des boîtes au sous-sol", "pourquoi": "La tâche n’est pas celle que tu espérais. Qu’est-ce qui te donne une raison de la faire, et de bien la faire?" },
       { "competence": "professionnalisme", "indice": "Personne ne vérifie ton travail", "pourquoi": "Un engagement tient même quand il est bénévole et sans surveillance." }

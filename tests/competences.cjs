@@ -91,19 +91,20 @@ executer('Compétences', async (bilan) => {
   await p.check(`${S} input[name="mode-competences"][value="memoire"]`);
   verifier(await p.locator(`${S} .puce`).count() === 0 && await p.isVisible('#saisie-competences'), 'de mémoire : la liste fait place à un champ');
   verifier(await p.locator(`${R} .liste-reperes`).count() === 0, 'de mémoire : les définitions sont cachées');
-  const lues = await p.evaluate(() => {
-    const lire = (texte) => {
-      const { reconnues, inconnues } = lireCompetencesTapees(texte);
-      return [[...reconnues.keys()].join('+'), inconnues.join('+')];
-    };
-    return [
-      'empathie, équité et éthique', 'EMPATIE; colaboration', 'résolution de problème', 'la conscience de soi, professionalisme', 'travail d’équipe', 'honnêteté et justice',
-      'courage, patience', '', 'empathie, empathie', 'resilience.', 'Résolution de problèmes / motivation',
-    ].map(lire);
-  });
+  const lues = [];
+  for (const texte of [
+    'empathie, équité et éthique', 'EMPATIE; colaboration', 'résolution de problème', 'la conscience de soi, professionalisme', 'travail d’équipe', 'honnêteté et justice',
+    'courage, patience', ' ', 'empathie, empathie', 'resilience.', 'Résolution de problèmes / motivation', '',
+  ]) {
+    await p.fill('#saisie-competences', texte);
+    lues.push(await p.$eval('.reconnues', (zone) => {
+      const lire = (choix) => [...zone.querySelectorAll(choix)].map((e) => e.textContent.replace(/\s+:\s+pas dans la grille$/, '').toLowerCase()).join('+');
+      return [lire('.badge:not(.inconnue)'), lire('.badge.inconnue')];
+    }));
+  }
   const attendues = [
     ['empathie+équité+éthique', ''], ['empathie+collaboration', ''], ['résolution de problèmes', ''], ['conscience de soi+professionnalisme', ''], ['collaboration', ''], ['éthique+équité', ''],
-    ['', 'courage+patience'], ['', ''], ['empathie', ''], ['résilience', ''], ['résolution de problèmes+motivation', ''],
+    ['', 'courage+patience'], ['', ''], ['empathie', ''], ['résilience', ''], ['résolution de problèmes+motivation', ''], ['', ''],
   ];
   verifier(JSON.stringify(lues) === JSON.stringify(attendues), `noms tapés : accents, fautes de frappe, articles et synonymes compris${JSON.stringify(lues) === JSON.stringify(attendues) ? '' : ` (${JSON.stringify(lues)})`}`);
   await p.press('#saisie-competences', 'Enter');
@@ -120,6 +121,8 @@ executer('Compétences', async (bilan) => {
   verifier(await p.isVisible('#saisie-competences'), 'le mode « De mémoire » est gardé pour la suite');
   await p.click('text=Afficher la liste quand même');
   verifier((await p.locator(`${R} .liste-reperes li`).count()) === 10, '« Afficher la liste quand même » montre les définitions');
+  await p.click('#zone-situation >> text=Passer');
+  verifier((await p.locator(`${R} .liste-reperes li`).count()) === 0 && await p.isVisible('text=Afficher la liste quand même'), 'situation suivante : la liste se cache de nouveau');
   verifier((await textesSuspects(p)).length === 0, `aucun texte « null » ou « undefined » ${JSON.stringify(await textesSuspects(p))}`);
 
   // La situation en cours et la réponse restent quand on change de vue.
@@ -162,13 +165,15 @@ executer('Compétences', async (bilan) => {
   verifier(Object.keys(fusion).length === SITUATIONS.length && fusion.c01.oubliees.length === 1 && sansInsecables(await p2.textContent('#resultat-sauvegarde')).includes(`${SITUATIONS.length - 1} situations de compétences ajoutées`),
     'restauration : résultats fusionnés, le plus récent est gardé');
   await p2.click('.nav-principale >> text=Compétences');
+  await p2.waitForSelector('#saisie-competences');
+  verifier(await p2.isChecked('input[name="mode-competences"][value="memoire"]'), 'restauration : le mode « De mémoire » suit la sauvegarde');
   p2.on('dialog', (d) => d.accept());
   await p2.click('text=Effacer mes résultats');
   verifier((await lireStockage(p2, 'competences')) === null && await p2.locator(`${R} .bilan-competences`).count() === 0, '« Effacer mes résultats » remet le progrès à zéro');
   // Données abîmées : la vue s'ouvre quand même.
   await p2.evaluate(() => localStorage.setItem('casper:v1:competences', JSON.stringify({ c01: 'x', inconnu: { trouvees: [], oubliees: [] }, c02: { trouvees: 1 } })));
   await p2.reload();
-  await p2.waitForSelector(`${S} .puce`);
+  await p2.waitForSelector('#saisie-competences');
   verifier(await p2.locator(`${R} .bilan-competences`).count() === 0, 'données illisibles ignorées sans erreur');
   await c2.close();
   await contexte.close();

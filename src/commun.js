@@ -3,7 +3,8 @@
 /* ==========================================================================
    Advent of CASPer : code commun
    Les données (DONNEES_SCENARIOS, DONNEES_PERSONNELLES, SITUATIONS_COMPETENCES, DATES_CASPER, JOURNAL_VERSIONS)
-   sont injectées à la construction (construire.py). appliquerApparence() vient de apparence.js, dans l'en-tête.
+   sont injectées à la construction (construire.py). Ce fichier définit sans rien lire : les modules (jour.js, pratique.js…) démarrent
+   ensuite, quand le stockage local est prêt (stockagePret, dans apparence.js, comme appliquerApparence()).
    Tout le contenu dynamique est inséré avec textContent : aucun innerHTML.
    ========================================================================== */
 
