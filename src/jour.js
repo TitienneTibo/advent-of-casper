@@ -104,7 +104,6 @@
     if (futur) {
       classes.push('verrouille');
       texteEtat = 'Verrouillée';
-      nomIcone = 'cadenas';
       libelle.push('verrouillée');
     } else if (faite) {
       classes.push('fait');
@@ -138,7 +137,7 @@
       'aria-current': iso === aujourdhui ? 'date' : null,
     },
     el('span', { class: 'numero' }, String(Number(iso.slice(8)))),
-    el('span', { class: 'etat' }, nomIcone ? icone(nomIcone, 14) : null, el('span', { class: 'etat-texte' }, texteEtat)));
+    el('span', { class: 'etat', hidden: !nomIcone }, nomIcone ? icone(nomIcone, 14) : null, el('span', { class: 'etat-texte' }, texteEtat)));
   }
 
   function rendreCalendrier() {

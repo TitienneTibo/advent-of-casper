@@ -1,0 +1,42 @@
+<svg class="definitions" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="d-sapin">
+      <path class="d-tronc" d="M-4 0h8v12h-8z"/>
+      <path class="d-sapin" d="M0-72 15-47H9L23-24H12L30 3H-30L-12-24H-23L-9-47H-15z"/>
+      <path class="d-sapin-o" d="M0-72-15-47H-9L-23-24H-12L-30 3H0z"/>
+      <path class="d-neige" d="M0-72 9-57 4-60 0-54-4-60-9-57zM9-47h6l-6-9-5 5zM12-24h11l-9-14-7 8zM-12-24h-11l9-14 5 9zM30 3H14l3-6 7-6z"/>
+    </g>
+    <g id="d-maison">
+      <path class="d-brique" d="M15-94h11v26H15z"/><path class="d-neige" d="M13-97h15v5H13z"/>
+      <path class="d-mur" d="M-34-42h68V0h-68z"/><path class="d-ombre" d="M-34-42h16V0h-16z"/>
+      <path class="d-toit" d="M-46-38C-37-43-31-55-25-80H25C31-55 37-43 46-38z"/>
+      <path class="d-ombre" d="M-46-38C-37-43-31-55-25-80h12c-5 24-9 36-15 42z"/>
+      <path class="d-neige" d="M-28-70-25-82H25l3 12c-6 7-11-2-17 3s-12-4-18 1-15-3-21 0z"/>
+      <path class="d-mur" d="M-20-58h14v14h-14zM6-58h14v14H6z"/><path class="d-toit" d="M-23-57l10-10 10 10zM3-57l10-10 10 10z"/>
+      <path class="d-fenetre" d="M-16-55h6v9h-6zM10-55h6v9h-6z"/>
+      <path class="d-porte" d="M-6-27H6V0H-6z"/><circle class="d-fenetre" cx="3" cy="-13" r="1.3"/>
+      <path class="d-fenetre" d="M-28-30h14v15h-14zM14-30h14v15H14z"/>
+      <path class="d-trait" d="M-21-30v15M-28-22.500h14M21-30v15M14-22.500h14"/>
+    </g>
+    <g id="d-eglise">
+      <path class="d-mur" d="M-32 0v-48L0-76l32 28V0z"/><path class="d-ombre" d="M-32 0v-48l14-12V0z"/>
+      <path class="d-toit" d="M-38-45 0-80l38 35-5 5L0-70-33-40z"/><path class="d-neige" d="M-38-47 0-83l38 36-6-1L0-76l-32 28z"/>
+      <path class="d-mur" d="M-11-108h22v40h-22z"/><path class="d-ombre" d="M-11-108h7v40h-7z"/>
+      <path class="d-clocher" d="M-15-107C-7-113-3-140 0-160c3 20 7 47 15 53z"/><path class="d-ombre" d="M-15-107C-7-113-3-140 0-160v53z"/>
+      <path class="d-croix" d="M0-172v14"/><circle class="d-clocher" cx="0" cy="-173" r="3.500"/>
+      <path class="d-fenetre" d="M-4-86v-9a4 4 0 0 1 8 0v9z"/><circle class="d-fenetre" cx="0" cy="-52" r="6"/>
+      <path class="d-porte" d="M-8 0v-20a8 8 0 0 1 16 0V0z"/>
+      <path class="d-fenetre" d="M-25-12v-14a4 4 0 0 1 8 0v14zM17-12v-14a4 4 0 0 1 8 0v14z"/>
+    </g>
+    <g id="d-porte-ski">
+      <path class="d-piquet" d="M-30-58h4V6h-4zM26-58h4V6h-4z"/><path class="d-fanion" d="M-26-56h52v24h-52z"/><path class="d-ombre" d="M-26-56h16v24h-16z"/>
+    </g>
+    <g id="d-cadeau">
+      <path class="d-boite" d="M-34-52h68V0h-68z"/><path class="d-ombre" d="M-34-52h18V0h-18z"/>
+      <path class="d-boite" d="M-40-66h80v18h-80z"/><path class="d-ombre" d="M-40-50h80v4h-80zM-40-66h22v18h-22z"/>
+      <path class="d-ruban" d="M-7-66H7V0H-7z"/><path class="d-ruban" d="M0-66c-10-22-34-24-32-8 1 10 20 11 32 8zM0-66c10-22 34-24 32-8-1 10-20 11-32 8z"/><circle class="d-ruban" cx="0" cy="-67" r="6"/>
+    </g>
+    <path id="d-fleche-d" d="M-70-17H46L68 0 46 17H-70z"/>
+    <path id="d-fleche-g" d="M70-17H-46L-68 0l22 17H70z"/>
+  </defs>
+</svg>

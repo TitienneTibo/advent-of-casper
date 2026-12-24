@@ -159,11 +159,12 @@ executer('Fonctions principales', async (bilan) => {
   // Pratique en mode sérieux : pas de célébration, tuiles de série masquées, filtre par longueur.
   await p.click('.nav-principale >> text=Pratique illimitée');
   await p.waitForSelector('#vue-pratique:not([hidden])');
-  verifier((await p.textContent('#compte-filtre')).includes(`${SCENARIOS.length} scénarios`), `compte : ${await p.textContent('#compte-filtre')}`);
+  const situations = SCENARIOS.filter((s) => !s.personnelle).length;
+  verifier((await p.textContent('#compte-filtre')).includes(`${situations} scénarios`), `compte, sans les questions personnelles : ${await p.textContent('#compte-filtre')}`);
   verifier(await p.isHidden('.tuile-serie >> nth=0'), 'mode sérieux : tuiles de la série masquées');
   await p.selectOption('#filtre-longueur', 'courte');
   const compteCourtes = await p.textContent('#compte-filtre');
-  verifier(/\b\d+ scénarios?\b/.test(compteCourtes) && !compteCourtes.includes(`${SCENARIOS.length} `), `filtre longueur courte : ${compteCourtes}`);
+  verifier(/\b\d+ scénarios?\b/.test(compteCourtes) && !compteCourtes.includes(`${situations} `), `filtre longueur courte : ${compteCourtes}`);
   await p.click('#btn-tirer');
   await p.waitForSelector(`${P} .exercice`);
   verifier((await p.textContent(`${P} .badge-longueur`)).includes('courte'), 'scénario tiré : mise en situation courte');
@@ -258,7 +259,7 @@ executer('Fonctions principales', async (bilan) => {
   {
     const c = await nouveauContexte(navigateur, { ...devices['iPhone 13'], colorScheme: 'dark' });
     const pm = bilan.surveiller(await c.newPage(), 'mobile');
-    for (const vue of ['jour', 'pratique', 'reglages', 'nouveautes']) {
+    for (const vue of ['jour', 'pratique', 'competences', 'reglages', 'nouveautes']) {
       await pm.goto(`${PAGE}#${vue}`);
       await pm.waitForSelector(`#vue-${vue}:not([hidden])`);
       const debord = await pm.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

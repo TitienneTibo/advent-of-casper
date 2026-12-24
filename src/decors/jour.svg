@@ -1,0 +1,23 @@
+<svg viewBox="0 0 2200 320" preserveAspectRatio="xMaxYMax meet" focusable="false">
+  <circle class="d-astre" cx="2090" cy="66" r="32"/>
+  <g class="d-etoiles"><circle cx="1290" cy="34" r="2.6"/><circle cx="1420" cy="96" r="2"/><circle cx="1530" cy="40" r="2"/><circle cx="1600" cy="86" r="2.6"/><circle cx="1700" cy="40" r="2"/><circle cx="1850" cy="56" r="2.6"/><circle cx="1950" cy="96" r="2"/><circle cx="1996" cy="30" r="2"/><circle cx="2160" cy="136" r="2"/></g><g class="d-etoiles d-larges"><circle cx="1180" cy="60" r="2"/><circle cx="1060" cy="104" r="2"/><circle cx="940" cy="46" r="2"/></g>
+  <path class="d-mont" d="M980 320C1120 262 1270 176 1420 168c110-6 170 46 270 30 110-18 170-76 290-72 90 3 150 40 220 50v144z"/>
+  <path class="d-loin" d="M-1400 320v-26h1400c320-12 640 4 960-14 280-16 460-64 680-56 220 8 380-24 560-12v108z"/>
+  <use href="#d-sapin" transform="translate(1470 246) scale(.55)"/><use href="#d-sapin" transform="translate(1504 244) scale(.45)"/>
+  <use href="#d-sapin" transform="translate(1700 236) scale(.5)"/><use href="#d-sapin" transform="translate(1984 226) scale(.55)"/><use href="#d-sapin" transform="translate(2016 226) scale(.45)"/>
+  <path class="d-milieu" d="M-1400 320v-18h1400c400-8 760 4 1080-10 280-12 480-40 720-36 180 3 300-6 400-2v66z"/>
+  <path class="d-fumee" d="M1509 128c-8-14 10-20 2-34s10-22 4-36M1661 146c-7-12 9-18 2-30s9-18 3-29"/>
+  <use href="#d-maison" class="d-c1" transform="translate(1480 288) scale(1.42)"/>
+  <use href="#d-sapin" transform="translate(1562 290) scale(1.05)"/>
+  <use href="#d-maison" class="d-c2" transform="translate(1642 286) scale(1.25)"/>
+  <use href="#d-eglise" class="d-c5" transform="translate(1764 286) scale(1.22)"/>
+  <use href="#d-sapin" transform="translate(1836 288) scale(.95)"/>
+  <use href="#d-maison" class="d-c3" transform="translate(1910 286) scale(1.3)"/>
+  <use href="#d-maison" class="d-c4" transform="translate(2034 288) scale(1.42)"/>
+  <use href="#d-sapin" transform="translate(2126 292) scale(1.2)"/><use href="#d-sapin" transform="translate(2172 294) scale(.95)"/>
+  <use href="#d-sapin" transform="translate(1352 298) scale(1.75)"/>
+  <path class="d-etoile" d="M1352 158l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/>
+  <g class="d-lumieres"><circle class="d-l1" cx="1342" cy="204" r="4.500"/><circle class="d-l2" cx="1364" cy="222" r="4.500"/><circle class="d-l3" cx="1336" cy="238" r="4.500"/><circle class="d-l1" cx="1376" cy="254" r="4.500"/><circle class="d-l2" cx="1326" cy="272" r="4.500"/><circle class="d-l3" cx="1358" cy="264" r="4.500"/><circle class="d-l1" cx="1386" cy="286" r="4.500"/></g>
+  <use href="#d-sapin" transform="translate(1290 302) scale(.9)"/>
+  <path class="d-sol" d="M-1400 320v-10h1400c360-10 700 4 1040-6 320-9 560-22 820-18 160 3 260-2 340 2v32z"/>
+</svg>

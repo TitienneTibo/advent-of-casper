@@ -2,7 +2,8 @@
 
 /* ==========================================================================
    Advent of CASPer : code commun
-   DONNEES_SCENARIOS et JOURNAL_VERSIONS sont injectées à la construction (construire.py).
+   Les données (DONNEES_SCENARIOS, DONNEES_PERSONNELLES, SITUATIONS_COMPETENCES, DATES_CASPER, JOURNAL_VERSIONS)
+   sont injectées à la construction (construire.py). appliquerApparence() vient de apparence.js, dans l'en-tête.
    Tout le contenu dynamique est inséré avec textContent : aucun innerHTML.
    ========================================================================== */
 
@@ -26,7 +27,7 @@ const FUSEAU = 'America/Toronto'; // heure de l'Est : la question du jour change
 const PREFIXE_STOCKAGE = 'casper:v1:';
 const MAX_HISTORIQUE = 200;
 const LIMITES_SCENARIO = { titre: 120, role: 300, description: 4000, question: 600, competences: 5 };
-const VUES = {}; // vues de l'application, enregistrées par chaque module (jour, pratique, reglages)
+const VUES = {}; // vues de l'application, enregistrées par chaque module (jour, pratique, competences, reglages)
 const LIBELLES_FORMAT = { ecrit: 'Écrit', video: 'Vidéo simulée' };
 const FORMATS_JOUR = ['ecrit', 'mixte', 'video']; // question du jour : écrit seulement (par défaut), mélangé ou vidéo seulement
 const LONGUEURS = { courte: 'courte', moyenne: 'moyenne', longue: 'longue' };
@@ -86,12 +87,16 @@ const preferences = {
   },
 };
 
-// Mode sérieux : aucun élément de jeu (flamme, série de jours, célébrations).
+// Mode sérieux : aucun élément de jeu (flamme, série de jours, célébrations, paysages).
 const modeSerieux = () => preferences.lire().serieux === true;
-function appliquerModeSerieux() {
-  document.documentElement.toggleAttribute('data-serieux', modeSerieux());
+const themeSombre = () => document.documentElement.dataset.theme === 'sombre';
+
+// Modifie un réglage d'affichage (theme, taille ou serieux), l'applique et prévient les autres modules.
+function modifierApparence(changements) {
+  preferences.modifier(changements);
+  appliquerApparence();
+  signaler('preferences', changements);
 }
-appliquerModeSerieux();
 
 function formatJour() {
   const f = preferences.lire().formatJour;
@@ -257,6 +262,11 @@ function el(balise, proprietes = {}, ...enfants) {
   return noeud;
 }
 
+// Remplace le contenu d'un nœud. Ignore null, undefined et false, que replaceChildren écrirait tels quels (« null »).
+function remplir(noeud, ...enfants) {
+  noeud.replaceChildren(...enfants.flat(Infinity).filter((enfant) => enfant !== null && enfant !== undefined && enfant !== false));
+}
+
 const $ = (id) => document.getElementById(id);
 
 const NS_SVG = 'http://www.w3.org/2000/svg';
@@ -279,6 +289,15 @@ const TRACES_ICONES = {
   pause: ['M9 5v14', 'M15 5v14'],
   lecture: ['M7 4.5v15l12-7.5z'],
   enregistrer: ['M12 5.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13z'],
+  calendrier: ['M4 6h16v14H4z', 'M4 10.5h16', 'M8.5 3.5V8', 'M15.5 3.5V8'],
+  hasard: ['M3 7h3.5c5 0 6 10 11 10H21', 'M18 14l3 3-3 3', 'M3 17h3.5c1.8 0 3-1.2 4-2.8', 'M13.4 9.8c1-1.6 2.3-2.8 4.1-2.8H21', 'M18 4l3 3-3 3'],
+  etiquette: ['M3.5 4.5h8l9 9-7.5 7.5-9.5-9.5z', 'M8 9h.01'],
+  reglages: ['M4 7h8', 'M18 7h2', 'M15 4.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5z', 'M4 17h2', 'M12 17h8', 'M9 14.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5z'],
+  cloche: ['M6 17v-6a6 6 0 0 1 12 0v6l1.5 1.5h-15z', 'M10 21.5h4', 'M12 3v2'],
+  lune: ['M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z'],
+  personne: ['M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8z', 'M4.5 20.5c.8-4 3.8-6 7.5-6s6.7 2 7.5 6'],
+  drapeau: ['M5 21V4', 'M5 5h13l-3 4 3 4H5'],
+  moins: ['M5.5 12h13'],
 };
 
 // Flamme de la série de jours : deux formes pleines (extérieur et cœur), colorées par la feuille de style.
@@ -287,10 +306,17 @@ const TRACES_FLAMME = [
   ['flamme-int', 'M12.1 11.6c.5 1.8 2.8 3 2.8 5.5 0 1.9-1.3 3.2-2.9 3.2s-2.9-1.3-2.9-3.2c0-1.7 1.2-2.6 1.9-3.8.2.6.5 1 .9 1.2-.1-1-.1-2 .2-2.9z'],
 ];
 
+// Taille en rem (16 = 1 rem) : les icônes grossissent avec le reste de l'interface.
+function dimensionner(svg, taille) {
+  svg.style.width = `${taille / 16}rem`;
+  svg.style.height = `${taille / 16}rem`;
+}
+
 function flamme(etat = 'allumee', taille = 24) {
   const svg = document.createElementNS(NS_SVG, 'svg');
   const attributs = { viewBox: '0 0 24 24', width: taille, height: taille, 'aria-hidden': 'true', focusable: 'false', class: `flamme flamme-${etat}` };
   for (const [cle, valeur] of Object.entries(attributs)) svg.setAttribute(cle, String(valeur));
+  dimensionner(svg, taille);
   for (const [classe, trace] of TRACES_FLAMME) {
     const chemin = document.createElementNS(NS_SVG, 'path');
     chemin.setAttribute('class', classe);
@@ -329,6 +355,7 @@ function icone(nom, taille = 18) {
     'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true', focusable: 'false', class: 'icone',
   };
   for (const [cle, valeur] of Object.entries(attributs)) svg.setAttribute(cle, String(valeur));
+  dimensionner(svg, taille);
   for (const trace of TRACES_ICONES[nom] || []) {
     const chemin = document.createElementNS(NS_SVG, 'path');
     chemin.setAttribute('d', trace);
@@ -368,8 +395,10 @@ function validerScenario(brut) {
   if (!langue) return { erreur: 'langue invalide (fr par défaut)' };
   const type = normaliserType(brut.type);
   if (!type) return { erreur: 'type manquant ou invalide (vidéo ou écrit)' };
+  // Question personnelle : porte sur le vécu de la personne, sans rôle à jouer ni dilemme à analyser.
+  const personnelle = brut.personnelle === true;
   const role = texte(brut.role ?? brut['rôle']);
-  if (!role) return { erreur: 'rôle manquant' };
+  if (!role && !personnelle) return { erreur: 'rôle manquant' };
   if (role.length > LIMITES_SCENARIO.role) return { erreur: `rôle trop long (${LIMITES_SCENARIO.role} caractères au maximum)` };
   const description = texte(brut.description);
   if (!description) return { erreur: 'description manquante' };
@@ -389,7 +418,7 @@ function validerScenario(brut) {
   const id = typeof brut.id === 'string' && /^[\p{L}\p{N}_-]{1,80}$/u.test(brut.id) ? brut.id : null;
   // Mois (AAAA-MM) à partir duquel un scénario officiel peut être tiré comme question du jour.
   const depuis = typeof brut.depuis === 'string' && /^\d{4}-\d{2}$/.test(brut.depuis) ? brut.depuis : null;
-  return { scenario: { id, titre: titre || null, langue, type, role, description, questions, competences, depuis } };
+  return { scenario: { id, titre: titre || null, langue, type, role, description, questions, competences, depuis, personnelle } };
 }
 
 const titreScenario = (s) => s.titre || `${s.description.split(/\s+/).slice(0, 7).join(' ')}…`;
@@ -416,6 +445,20 @@ function scenariosOfficiels() {
   return cacheScenarios;
 }
 
+let cachePersonnelles = null;
+
+// Questions personnelles de la pratique (interrupteur « Questions personnelles ») : jamais dans la question du jour.
+function questionsPersonnelles() {
+  if (!cachePersonnelles) {
+    cachePersonnelles = DONNEES_PERSONNELLES
+      .map((brut) => validerScenario({ ...brut, personnelle: true }).scenario)
+      .filter((s) => s && s.id)
+      .map((s) => ({ ...s, source: 'original', origine: 'officiel' }));
+  }
+  return cachePersonnelles;
+}
+
+// Scénarios importés par la personne qui utilise le site.
 function scenariosPersonnels() {
   const liste = stockage.lire('scenarios-perso', []);
   if (!Array.isArray(liste)) return [];
@@ -430,6 +473,7 @@ function scenariosPersonnels() {
 const instantaneScenario = (s) => ({
   id: s.id, titre: s.titre, langue: s.langue, type: s.type, role: s.role,
   description: s.description, questions: s.questions, competences: s.competences, origine: s.origine,
+  ...(s.personnelle ? { personnelle: true } : {}),
 });
 
 /* ---------- Historique des réponses ---------- */
@@ -553,18 +597,22 @@ const CONSIGNES_CORRECTION = [
   '6. les pièges évités ou présents.',
 ].join('\n');
 
+const CONSIGNES_PERSONNELLES = 'Attention aux questions personnelles (indiquées ci-dessous) : elles portent sur mon vécu, pas sur un dilemme à résoudre. Évalue plutôt si je donne un exemple précis et crédible, si j’explique mon rôle et mes gestes concrets, si je porte un regard honnête sur moi-même, y compris sur mes torts, et si je dis ce que j’en ai appris et comment je l’applique aujourd’hui.';
+
 const estDictee = (t) => Array.isArray(t?.dictee) && t.dictee.some(Boolean);
 
 function blocScenarioTexte(s, type, numero = null, dictee = false) {
   const maniere = dictee ? 'j’ai répondu à voix haute et ma réponse a été transcrite automatiquement' : 'j’ai tapé ce que je dirais à l’oral';
+  const nature = s.personnelle ? 'QUESTION PERSONNELLE' : 'MISE EN SITUATION';
   const lignes = [
-    numero ? `=== MISE EN SITUATION ${numero} ===` : '=== MISE EN SITUATION ===',
+    `=== ${nature}${numero ? ` ${numero}` : ''} ===`,
     `Format : ${type === 'video'
       ? `réponse vidéo simulée (2 questions, une à la fois, 1 minute par réponse; ${maniere})`
       : `réponse écrite (2 questions affichées ensemble, 3 min 30 pour les deux réponses${dictee ? '; réponse dictée au micro et transcrite automatiquement' : ''})`}`,
   ];
   if (s.titre) lignes.push(`Titre : ${s.titre}`);
-  lignes.push(`Rôle : ${s.role}`, `Description : ${s.description}`);
+  if (s.role) lignes.push(`Rôle : ${s.role}`);
+  lignes.push(`${s.personnelle ? 'Mise en contexte' : 'Description'} : ${s.description}`);
   if (s.competences?.length) lignes.push(`Compétences ciblées : ${s.competences.join(', ')}`);
   return lignes.join('\n');
 }
@@ -584,6 +632,7 @@ function texteCorrection(tentatives, { consignes = true, mode = 'une' } = {}) {
   const parties = [];
   if (consignes) {
     parties.push(CONSIGNES_CORRECTION);
+    if (tentatives.some((x) => x.scenario?.personnelle)) parties.push(CONSIGNES_PERSONNELLES);
     if (tentatives.some(estDictee)) {
       parties.push('Certaines réponses ont été dictées au micro et transcrites automatiquement : ne tiens pas compte des erreurs de transcription ni de la ponctuation, et évalue les idées comme pour une réponse orale.');
     }
@@ -1068,7 +1117,7 @@ class Exercice {
       preferences.modifier({ strict: this.strict });
     });
 
-    this.btnCommencer = el('button', { type: 'button', class: 'bouton bouton-principal', onclick: () => this.commencer() }, 'Commencer');
+    this.btnCommencer = el('button', { type: 'button', class: 'bouton bouton-principal bouton-grand', onclick: () => this.commencer() }, 'Commencer');
     this.zoneDepart = el('div', { class: 'groupe-boutons' }, this.btnCommencer);
     this.btnQuestions = el('button', { type: 'button', class: 'bouton bouton-principal', onclick: () => this.demarrer() }, 'Afficher les questions maintenant');
     this.reflexionTemps = el('span', { class: 'temps' }, formatMinuteur(DUREE_REFLEXION));
@@ -1126,38 +1175,59 @@ class Exercice {
     const longueur = longueurScenario(s);
     const badges = el('ul', { class: 'badges', 'aria-label': 'Caractéristiques du scénario' },
       badgeFormat(this.format, 'li'),
-      el('li', { class: `badge badge-longueur longueur-${longueur}` }, el('span', { class: 'jauge-longueur', 'aria-hidden': 'true' }, el('span'), el('span'), el('span')),
-        `Mise en situation ${LONGUEURS[longueur]}`),
+      s.personnelle
+        ? el('li', { class: 'badge badge-personnelle' }, icone('personne', 14), 'Question personnelle')
+        : el('li', { class: `badge badge-longueur longueur-${longueur}` }, el('span', { class: 'jauge-longueur', 'aria-hidden': 'true' }, el('span'), el('span'), el('span')),
+          `Mise en situation ${LONGUEURS[longueur]}`),
       s.langue === 'en' ? el('li', { class: 'badge' }, 'Anglais') : null,
       s.competences.map((c) => el('li', { class: 'badge' }, majuscule(c))),
-      s.origine === 'personnel' ? el('li', { class: 'badge' }, 'Scénario personnel') : null);
+      s.origine === 'personnel' ? el('li', { class: 'badge' }, 'Scénario importé') : null);
 
-    const consignes = this.video
-      ? 'Deux questions, une à la fois, avec 1 minute par réponse. Réponds à voix haute avec la dictée, ou tape l’essentiel de ce que tu dirais devant la caméra.'
-      : 'Deux questions affichées ensemble, avec 3 min 30 pour les deux réponses.';
-    const deroulement = 'La mise en situation reste cachée jusqu’à ce que tu cliques sur Commencer. Tu as ensuite 30 secondes de réflexion facultative, puis les questions et le minuteur s’affichent automatiquement, comme dans le test. À la fin, un bouton copie ta réponse pour que tu la fasses corriger par Claude.';
-    this.titre = el('h2', { id: id('titre'), tabindex: '-1' }, 'Mise en situation');
+    // Avant de commencer : l'essentiel du déroulement et le bouton d'abord, les options à côté ou dessous.
+    this.nomCache = s.personnelle ? 'Question personnelle' : 'Mise en situation';
+    const faits = [
+      ['2 questions', this.video ? 'une à la fois' : 'affichées ensemble'],
+      this.video ? ['1 minute', 'par réponse'] : ['3 min 30', 'pour les deux réponses'],
+      ['30 s', 'de réflexion avant, si tu veux'],
+    ];
+    const consignes = [
+      s.personnelle
+        ? 'Pars d’un exemple vécu et précis : ce qui s’est passé, ce que tu as fait et ce que tu en retiens.'
+        : 'La mise en situation reste cachée jusqu’à ce que tu cliques sur Commencer, comme dans le test.',
+      this.video ? 'Réponds à voix haute avec la dictée, ou tape l’essentiel de ce que tu dirais devant la caméra.' : null,
+      'À la fin, un bouton copie ta réponse pour la faire corriger par Claude.',
+    ].filter(Boolean).join(' ');
+    this.titre = el('h2', { id: id('titre'), tabindex: '-1' }, this.nomCache);
     this.zoneScenario = el('div', { class: 'zone-scenario', hidden: true },
-      el('p', { class: 'role', lang }, el('span', { lang: 'fr' }, 'Ton rôle : '), s.role),
+      s.role ? el('p', { class: 'role', lang }, el('span', { lang: 'fr' }, 'Ton rôle : '), s.role) : null,
       el('div', { class: 'scenario-texte', lang },
-        s.type === 'video' ? el('p', { class: 'etiquette-video', lang: 'fr' }, icone('video'), 'Vidéo à imaginer (1 à 2 minutes)') : null,
+        s.type === 'video' && !s.personnelle ? el('p', { class: 'etiquette-video', lang: 'fr' }, icone('video'), 'Vidéo à imaginer (1 à 2 minutes)') : null,
         paragraphes(s.description)));
+    this.depart = el('div', { class: 'depart' },
+      el('ul', { class: 'faits', 'aria-label': 'Déroulement' }, faits.map(([chiffre, detail]) => el('li', {}, el('strong', {}, chiffre), ' ', detail))),
+      el('p', { class: 'consignes' }, consignes),
+      this.zoneDepart);
+    this.preparation = el('div', { class: 'preparation' },
+      this.depart,
+      el('div', { class: 'options-depart' },
+        el('p', {}, el('label', { class: 'case', for: id('strict') }, this.caseStrict,
+          el('span', {}, el('strong', {}, 'Mode strict. '), 'Comme dans le test, la saisie se verrouille à la fin du temps et le copier-coller est désactivé.'))),
+        this.optionsVoixZone));
+    this.corps = el('div', { class: 'ex-corps' },
+      this.zoneScenario,
+      el('div', { class: 'ex-action' },
+        this.infoBrouillon,
+        this.zoneLecture,
+        this.preparation,
+        this.zoneVoix,
+        this.zoneQuestions));
 
     this.racine.replaceChildren(
-      el('article', { class: `exercice format-${this.format}`, 'aria-labelledby': id('titre') },
+      el('article', { class: `exercice format-${this.format}${s.personnelle ? ' personnelle' : ''}`, 'aria-labelledby': id('titre') },
         this.surtitre ? el('p', { class: 'surtitre' }, this.surtitre) : null,
         badges,
         this.titre,
-        this.zoneScenario,
-        el('p', { class: 'consignes' }, consignes, ' ', deroulement),
-        el('p', {}, el('label', { class: 'case', for: id('strict') }, this.caseStrict,
-          el('span', {}, 'Mode strict : comme dans le test, la saisie se verrouille quand le temps est écoulé et le copier-coller est désactivé.'))),
-        this.optionsVoixZone,
-        this.zoneDepart,
-        this.zoneLecture,
-        this.zoneVoix,
-        this.infoBrouillon,
-        this.zoneQuestions,
+        this.corps,
         this.annonce,
         this.resultat));
     this.mettreAJourCompteurs();
@@ -1190,13 +1260,13 @@ class Exercice {
       el('legend', {}, icone('micro', 18), 'Répondre à voix haute (facultatif)'),
       el('div', { class: 'option-voix' },
         el('label', { class: 'case', for: id('dictee') }, this.caseDictee,
-          el('span', {}, el('strong', {}, 'Dicter mes réponses au micro. '), 'Ce que tu dis s’écrit dans la zone de réponse; c’est ce texte que tu copieras pour Claude.')),
+          el('span', {}, el('strong', {}, 'Dicter mes réponses au micro. '), 'Ce que tu dis s’écrit dans la zone de réponse.')),
         el('div', { class: 'groupe-boutons' }, this.btnTesterDictee),
         this.etatTest,
         this.provisoireTest),
       el('div', { class: 'option-voix' },
         el('label', { class: 'case', for: id('enregistrement') }, this.caseEnregistrement,
-          el('span', {}, el('strong', {}, 'M’enregistrer avec la caméra et le micro. '), 'Tu te revois à la fin, comme si tu repassais ta réponse vidéo.'))),
+          el('span', {}, el('strong', {}, 'M’enregistrer avec la caméra et le micro. '), 'Tu te revois à la fin.'))),
       el('details', { class: 'details-voix' },
         el('summary', {}, 'À savoir avant d’utiliser le micro'),
         el('ul', {},
@@ -1235,15 +1305,17 @@ class Exercice {
     const e = this.etat;
     const enCours = e === 'en_cours';
     const cache = e === 'pret';
-    this.zoneDepart.hidden = e !== 'pret';
+    this.preparation.hidden = e !== 'pret' && e !== 'lecture';
+    this.preparation.classList.toggle('sans-depart', e !== 'pret');
+    this.depart.hidden = e !== 'pret';
     this.zoneLecture.hidden = e !== 'lecture';
     this.zoneScenario.hidden = cache;
-    this.titre.textContent = cache ? 'Mise en situation' : titreScenario(this.scenario);
+    this.corps.classList.toggle('cote-a-cote', !cache);
+    this.titre.textContent = cache ? this.nomCache : titreScenario(this.scenario);
     if (cache) this.titre.removeAttribute('lang');
     else if (this.scenario.langue === 'en') this.titre.setAttribute('lang', 'en');
     this.zoneQuestions.hidden = e === 'pret' || e === 'lecture';
     this.caseStrict.disabled = e !== 'pret' && e !== 'lecture';
-    this.optionsVoixZone.hidden = e !== 'pret' && e !== 'lecture';
     this.minuteur.classList.toggle('actif', enCours);
     this.q[1].bloc.hidden = this.video && this.phase === 0;
     this.q.forEach((q, i) => {
@@ -1261,6 +1333,12 @@ class Exercice {
   zoneActive() {
     if (this.etat !== 'en_cours') return null;
     return this.video ? this.q[this.phase].zone : this.q.find((q) => !q.zone.value.trim())?.zone || this.q[0].zone;
+  }
+
+  // Ramène l'exercice en haut de l'écran quand la mise en situation ou les questions apparaissent.
+  montrer() {
+    const { top } = this.racine.getBoundingClientRect();
+    if (top < 0 || top > window.innerHeight * 0.25) this.racine.scrollIntoView({ block: 'start' });
   }
 
   annoncer(texte) {
@@ -1378,7 +1456,8 @@ class Exercice {
     }
     this.etat = 'lecture';
     this.rafraichir();
-    this.titre.focus();
+    this.montrer();
+    this.titre.focus({ preventScroll: true });
     this.annoncer('Mise en situation affichée. Tu as 30 secondes de réflexion avant l’affichage des questions.');
     this.preparerVoix();
     const debut = performance.now();
@@ -1412,6 +1491,7 @@ class Exercice {
     this.masquerErreur();
     this.rafraichir();
     this.demarrerChrono();
+    this.montrer();
     this.zoneActive()?.focus();
     this.lancerVoix();
     const reprise = this.ecoule[this.phase] > 0;
@@ -1463,7 +1543,7 @@ class Exercice {
       this.zoneSuite = el('div', { class: 'groupe-boutons zone-suite' },
         el('button', { type: 'button', class: 'bouton bouton-principal', onclick: () => this.reessayer() }, icone('recommencer'), 'Réessayer cette question'));
       this.zoneEnregistrements = this.enregistreur ? el('section', { class: 'zone-enregistrements', 'aria-label': 'Enregistrement de ta réponse' }, el('p', { class: 'aide' }, 'Préparation de ton enregistrement…')) : null;
-      this.resultat.replaceChildren(el('section', { class: 'fin-exercice', 'aria-labelledby': idTitre },
+      remplir(this.resultat, el('section', { class: 'fin-exercice', 'aria-labelledby': idTitre },
         el('h3', { id: idTitre, tabindex: '-1' }, automatique ? 'Temps écoulé' : 'Exercice terminé'),
         el('p', {}, this.enregistreur
           ? 'Tu n’as rien écrit : rien n’a été ajouté à ton historique. Tu peux quand même revoir ton enregistrement ci-dessous.'
@@ -1563,7 +1643,7 @@ class Exercice {
       ? el('section', { class: 'zone-enregistrements', 'aria-label': 'Enregistrement de ta réponse' }, el('p', { class: 'aide' }, 'Préparation de ton enregistrement…'))
       : null;
     const dictee = estDictee(tentative);
-    this.resultat.replaceChildren(
+    remplir(this.resultat,
       el('section', { class: `fin-exercice${ancienne ? '' : ' reussie'}`, 'aria-labelledby': idTitre },
         el('h3', { id: idTitre, tabindex: '-1' }, ancienne ? null : icone('coche', 20), titre),
         celebration,

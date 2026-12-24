@@ -11,6 +11,9 @@ const lireJson = (...chemin) => JSON.parse(fs.readFileSync(path.join(RACINE, ...
 const VERSIONS = lireJson('src', 'versions.json');
 const VERSION = VERSIONS[0].version;
 const SCENARIOS = lireJson('src', 'scenarios.json');
+const PERSONNELLES = lireJson('src', 'questions-personnelles.json');
+const SITUATIONS = lireJson('src', 'situations-competences.json');
+const DATES = lireJson('src', 'dates-casper.json');
 const DEPOT = lireJson('src', 'publication.json').depot_github;
 const API_GITHUB = `https://api.github.com/repos/${DEPOT}/releases/latest`;
 
@@ -158,6 +161,18 @@ function recoSimulee() {
   window.__silence = () => window.__recoActive?.fin();
 }
 
+// Textes visibles qui trahissent une valeur oubliée (« null », « undefined », « NaN », « [object Object] »).
+const textesSuspects = (p) => p.evaluate(() => {
+  const trouves = [];
+  const parcours = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let noeud = parcours.nextNode(); noeud; noeud = parcours.nextNode()) {
+    const parent = noeud.parentElement;
+    if (!parent || ['SCRIPT', 'STYLE'].includes(parent.tagName) || !parent.checkVisibility()) continue;
+    if (/\b(?:null|undefined|NaN)\b|\[object /.test(noeud.textContent)) trouves.push(noeud.textContent.trim().slice(0, 60));
+  }
+  return trouves;
+});
+
 // Contexte de navigateur : heure fixe (4 décembre 2026), fuseau du Québec, caméra et micro simulés, GitHub simulé.
 async function nouveauContexte(navigateur, { heure = HEURE, github = versionPubliee(VERSION), ...options } = {}) {
   const contexte = await navigateur.newContext({
@@ -193,6 +208,6 @@ function copieInstallee() {
 const lireStockage = (p, cle) => p.evaluate((c) => JSON.parse(localStorage.getItem(`casper:v1:${c}`)), cle);
 
 module.exports = {
-  RACINE, VERSIONS, VERSION, SCENARIOS, DEPOT, API_GITHUB, FICHIER, PAGE, CAPTURES, HEURE, AUJOURDHUI, Z, P,
-  sansInsecables, executer, lancerNavigateur, versionPubliee, simulerGitHub, recoSimulee, nouveauContexte, copieInstallee, repondre, lireStockage,
+  RACINE, VERSIONS, VERSION, SCENARIOS, PERSONNELLES, SITUATIONS, DATES, DEPOT, API_GITHUB, FICHIER, PAGE, CAPTURES, HEURE, AUJOURDHUI, Z, P,
+  sansInsecables, executer, lancerNavigateur, versionPubliee, simulerGitHub, recoSimulee, nouveauContexte, copieInstallee, repondre, lireStockage, textesSuspects,
 };

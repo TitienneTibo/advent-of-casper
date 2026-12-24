@@ -1,0 +1,14 @@
+<svg viewBox="0 0 2200 320" preserveAspectRatio="xMaxYMax meet" focusable="false">
+  <g class="d-etoiles"><circle cx="1290" cy="34" r="2.6"/><circle cx="1420" cy="96" r="2"/><circle cx="1530" cy="40" r="2"/><circle cx="1600" cy="86" r="2.6"/><circle cx="1700" cy="40" r="2"/><circle cx="1850" cy="56" r="2.6"/><circle cx="1950" cy="96" r="2"/><circle cx="1996" cy="30" r="2"/><circle cx="2160" cy="136" r="2"/></g><g class="d-etoiles d-larges"><circle cx="1180" cy="60" r="2"/><circle cx="1060" cy="104" r="2"/><circle cx="940" cy="46" r="2"/></g>
+  <circle class="d-astre" cx="2100" cy="60" r="30"/>
+  <path class="d-mont" d="M1000 320C1140 262 1290 190 1440 182c120-6 180 40 290 22 130-22 190-70 300-64 80 4 120 30 170 46v134z"/>
+  <path class="d-loin" d="M-1400 320v-24h1400c360-12 700 2 1020-16 280-16 480-52 700-46 200 5 320-18 480-10v96z"/>
+  <use href="#d-sapin" transform="translate(1380 250) scale(.6)"/><use href="#d-sapin" transform="translate(1418 246) scale(.5)"/><use href="#d-sapin" transform="translate(2110 228) scale(.6)"/><use href="#d-sapin" transform="translate(2150 226) scale(.7)"/>
+  <path class="d-milieu" d="M-1400 320v-16h1400c420-8 780 4 1100-8 280-12 480-34 700-30 180 3 280-2 400 2v52z"/>
+  <use href="#d-sapin" transform="translate(1780 300) scale(2.500)"/>
+  <path class="d-etoile" d="M1780 98l7 16 17 2-13 11 4 17-15-9-15 9 4-17-13-11 17-2z"/>
+  <g><circle class="d-l1" cx="1766" cy="166" r="6"/><circle class="d-l2" cx="1798" cy="186" r="6"/><circle class="d-l3" cx="1758" cy="208" r="6"/><circle class="d-l1" cx="1812" cy="226" r="6"/><circle class="d-l2" cx="1742" cy="246" r="6"/><circle class="d-l3" cx="1788" cy="244" r="6"/><circle class="d-l1" cx="1826" cy="270" r="6"/><circle class="d-l2" cx="1764" cy="278" r="6"/></g>
+  <use href="#d-cadeau" class="d-g1" transform="translate(1640 300) scale(1.25)"/><use href="#d-cadeau" class="d-g2" transform="translate(1720 306) scale(.85)"/>
+  <use href="#d-cadeau" class="d-g3" transform="translate(1900 300) scale(1.4)"/><use href="#d-cadeau" class="d-g4" transform="translate(1990 304) scale(.95)"/>
+  <path class="d-sol" d="M-1400 320v-9h1400c380-10 780 2 1120-6 320-8 540-12 760-10 140 1 220-2 320 0v25z"/>
+</svg>

@@ -1,0 +1,79 @@
+/* ==========================================================================
+   Compétences : nommer les compétences d'une courte situation
+   ========================================================================== */
+.mise-en-page-competences { display: grid; gap: 1.4rem; align-items: start; }
+.mise-en-page-competences .carte + .carte { margin-top: 0; }
+@container corps (min-width: 51rem) {
+  .mise-en-page-competences { grid-template-columns: minmax(0, 1fr) 21.5rem; }
+}
+@container corps (min-width: 74rem) {
+  .mise-en-page-competences { grid-template-columns: minmax(0, 1fr) 27rem; gap: 1.8rem; }
+}
+.situation { container-type: inline-size; padding: 1.6rem; }
+.situation-entete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem 1.5rem; margin-bottom: 1.1rem; }
+.situation-entete h2 { margin: 0; font-size: 1.6rem; }
+.situation-entete h2:focus { outline: none; }
+.choix-mode { flex: 0 1 24rem; margin: 0; }
+.choix-mode .options-format { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.situation-texte { margin: 0 0 1.4rem; padding: 1.25rem 1.4rem; border-radius: 1rem; background: var(--surface-2); font-size: 1.2rem; line-height: 1.65; }
+.situation-texte p { max-width: 66ch; margin: 0; }
+mark.indice { padding: 0.05em 0.2em; border-radius: 0.3em; background: var(--marque-indice); color: var(--marque-texte); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+mark.indice .renvoi { margin-left: 0.25em; }
+.renvoi {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 1.5em; height: 1.5em; padding: 0 0.3em; border-radius: 999px;
+  background: var(--marque-texte); color: #ffffff; font-family: var(--titres); font-size: 0.72em; font-weight: 700; line-height: 1; vertical-align: 0.12em;
+}
+.consigne-situation { margin: 0 0 0.9rem; font-family: var(--titres); font-size: 1.22rem; font-weight: 600; line-height: 1.35; }
+.puces { margin: 0; padding: 0; border: 0; min-width: 0; }
+.puces legend { padding: 0; }
+.puces-liste { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+.puce { position: relative; display: flex; flex: 1 1 auto; cursor: pointer; }
+.puce input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.puce > span {
+  flex: 1; display: flex; align-items: center; gap: 0.65rem; min-height: 3.3rem; padding: 0.5rem 1.3rem 0.5rem 1rem;
+  border: 2px solid var(--bordure); border-radius: 1rem; background: var(--surface); box-shadow: 0 0.2rem 0 var(--bordure);
+  font-family: var(--titres); font-size: 1.08rem; font-weight: 600; line-height: 1.2;
+}
+.puce:hover > span { background: var(--surface-2); }
+.puce > span::before { content: ""; flex: none; width: 1.2rem; height: 1.2rem; border: 2px solid var(--bordure-forte); border-radius: 0.35rem; }
+.puce input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+.puce input:checked + span { border-color: var(--plein); background: var(--accent-doux); box-shadow: 0 0.2rem 0 var(--plein); color: var(--accent); }
+.puce input:checked + span::before {
+  border-color: var(--plein);
+  background: var(--plein) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 92% no-repeat;
+}
+.saisie-memoire { display: grid; gap: 0.5rem; }
+.saisie-memoire label { font-family: var(--titres); font-size: 1.22rem; font-weight: 600; line-height: 1.35; }
+.saisie-memoire input { width: 100%; min-height: 3.3rem; font-size: 1.12rem; }
+.reconnues { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; min-height: 2rem; margin: 0; }
+.reconnues .inconnue { background: none; box-shadow: inset 0 0 0 2px var(--bordure); color: var(--attenue); }
+.consigne-nombre { margin: 0.9rem 0 0; }
+.situation .alerte { margin: 0.9rem 0 0; }
+.situation .groupe-boutons { margin-top: 1.3rem; }
+
+.correction { margin-top: 0.3rem; }
+.correction h3 { font-size: 1.6rem; }
+.correction h3:focus { outline: none; }
+.correction h4 { margin: 1.5rem 0 0.7rem; font-size: 1.15rem; }
+.correction-liste { display: grid; gap: 0.7rem; margin: 0; padding: 0; list-style: none; }
+.correction-liste li { padding: 0.95rem 1.1rem; border-radius: 1rem; background: var(--surface-2); }
+.correction-liste .ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.6rem; margin: 0 0 0.25rem; font-family: var(--titres); font-size: 1.15rem; font-weight: 700; }
+.correction-liste .renvoi { font-size: 0.9rem; background: var(--marque-indice); color: var(--marque-texte); }
+.correction-liste p:last-child { max-width: 70ch; margin: 0; color: var(--texte-2); }
+.correction-liste .trouvee { background: var(--succes-doux); }
+.correction-liste .oubliee { background: var(--avert-doux); }
+.verdict { display: inline-flex; align-items: center; gap: 0.3rem; font-family: var(--police); font-size: 0.93rem; font-weight: 600; color: var(--texte-2); }
+.trouvee .verdict { color: var(--succes); }
+.oubliee .verdict { color: var(--avert); }
+
+.reperes h2 { margin-bottom: 0.7rem; }
+.bilan-competences { margin: 0 0 1.1rem; }
+.bilan-competences p { margin: 0.55rem 0 0; }
+.bilan-competences progress { width: 100%; background: var(--surface-3); }
+.bilan-competences progress::-webkit-progress-bar { background: var(--surface-3); }
+.liste-reperes { margin: 0; padding: 0; list-style: none; }
+.liste-reperes li { padding: 0.8rem 0; border-top: 2px solid var(--bordure); }
+.liste-reperes .nom-repere { display: flex; align-items: baseline; justify-content: space-between; gap: 0.8rem; margin: 0; font-family: var(--titres); font-size: 1.1rem; font-weight: 700; }
+.liste-reperes .score { flex: none; font-family: var(--police); font-size: 0.9rem; font-weight: 600; color: var(--attenue); }
+.liste-reperes .definition { margin: 0.1rem 0 0; font-size: 0.96rem; line-height: 1.45; color: var(--texte-2); }
+.liste-reperes .typique { margin: 0.25rem 0 0; font-size: 0.92rem; line-height: 1.45; color: var(--attenue); }

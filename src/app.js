@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Application : navigation, série de jours (flamme), aperçu de la caméra, nouveautés
+   Application : navigation, thème, série de jours (flamme), aperçu de la caméra, nouveautés
    ========================================================================== */
 (() => {
   /* ---------- Version et nouveautés ---------- */
@@ -25,8 +25,8 @@
 
   /* ---------- Navigation entre les vues (une seule page, sans serveur) ---------- */
 
-  const NOMS_VUES = ['jour', 'pratique', 'reglages', 'nouveautes'];
-  const TITRES = { jour: 'Question du jour', pratique: 'Pratique illimitée', reglages: 'Réglages', nouveautes: 'Nouveautés' };
+  const NOMS_VUES = ['jour', 'pratique', 'competences', 'reglages', 'nouveautes'];
+  const TITRES = { jour: 'Question du jour', pratique: 'Pratique illimitée', competences: 'Compétences', reglages: 'Réglages', nouveautes: 'Nouveautés' };
   let vueActive = null;
 
   function lireAdresse() {
@@ -47,12 +47,37 @@
     vueActive = vue;
     VUES[vue]?.entrer?.(param);
     if (vue === 'nouveautes') bandeau.hidden = true;
-    if (focaliser) $(`titre-vue-${vue}`)?.focus();
+    if (focaliser) {
+      window.scrollTo(0, 0);
+      $(`titre-vue-${vue}`)?.focus({ preventScroll: true });
+    }
   }
 
   window.addEventListener('hashchange', () => afficherVue(lireAdresse(), true));
 
-  /* ---------- Série de jours : flamme dans l'en-tête et carte du calendrier ---------- */
+  /* ---------- Thème : bouton du menu (les trois choix sont dans Réglages) ---------- */
+
+  const btnTheme = $('btn-theme');
+  const majTheme = () => btnTheme.setAttribute('aria-pressed', themeSombre() ? 'true' : 'false');
+  btnTheme.addEventListener('click', () => modifierApparence({ theme: themeSombre() ? 'clair' : 'sombre' }));
+  document.addEventListener('casper:apparence', majTheme);
+  majTheme();
+  // Réglage changé dans une autre fenêtre.
+  window.addEventListener('storage', (evenement) => {
+    if (evenement.key !== `${PREFIXE_STOCKAGE}prefs`) return;
+    appliquerApparence();
+    signaler('preferences', { autreFenetre: true });
+  });
+
+  /* ---------- Date du jour (heure du Québec) ---------- */
+
+  const rendreDate = () => {
+    $('date-jour').textContent = majuscule(formatDateLongue(dateDuJour()));
+  };
+  rendreDate();
+  document.addEventListener('casper:nouveau-jour', rendreDate);
+
+  /* ---------- Série de jours : flamme dans le menu et carte du calendrier ---------- */
 
   const lienSerie = $('lien-serie');
   const carteSerie = $('carte-serie');
@@ -62,15 +87,15 @@
     const serie = serieJours.calculer();
     const etatTexte = { allumee: 'flamme allumée aujourd’hui', attente: 'flamme pas encore allumée aujourd’hui', eteinte: 'flamme éteinte' }[serie.etat];
     lienSerie.className = `badge-serie ludique serie-${serie.etat}`;
-    lienSerie.replaceChildren(flamme(serie.etat, 20), el('span', { class: 'nombre-serie' }, formatNombre(serie.actuelle)),
+    lienSerie.replaceChildren(flamme(serie.etat, 24), el('strong', { class: 'nombre-serie' }, formatNombre(serie.actuelle)),
+      el('span', { class: 'detail', 'aria-hidden': 'true' }, serie.actuelle >= 2 ? 'jours de suite' : 'jour de suite'),
       el('span', { class: 'visuellement-cache' }, ` : série de ${libelleSerie(serie.actuelle)}, ${etatTexte}. Voir le calendrier.`));
-    lienSerie.title = `${majuscule(libelleSerie(serie.actuelle))} · ${etatTexte}`;
 
     const semaine = Array.from({ length: 7 }, (_, i) => decalerJour(serie.aujourdhui, i - 6));
     carteSerie.className = `carte carte-serie ludique serie-${serie.etat}`;
     carteSerie.replaceChildren(
       el('div', { class: 'serie-entete' },
-        flamme(serie.etat, 52),
+        flamme(serie.etat, 56),
         el('div', {},
           el('h2', { id: 'titre-serie-jours' }, serie.actuelle ? libelleSerie(serie.actuelle) : 'Aucune série en cours'),
           el('p', { class: 'serie-etat' }, texteEtatSerie(serie)))),
@@ -87,11 +112,9 @@
         type: 'button',
         class: 'bouton-lien',
         onclick: () => {
-          preferences.modifier({ serieux: true });
-          appliquerModeSerieux();
-          signaler('preferences', { serieux: true });
+          modifierApparence({ serieux: true });
           $('titre-vue-jour')?.focus();
-          annoncerGlobal('Mode sérieux activé : la flamme est masquée. Tu peux la réafficher dans Réglages.');
+          annoncerGlobal('Mode sérieux activé : la flamme et les paysages sont masqués. Tu peux les réafficher dans Réglages.');
         },
       }, 'Masquer la flamme (mode sérieux)'));
   }

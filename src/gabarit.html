@@ -5,243 +5,328 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="{{CSP}}">
-<meta name="description" content="Advent of CASPer : une mise en situation par jour, une pratique illimitée, la dictée au micro et un bouton pour copier tes réponses vers Claude. Outil non affilié à Altus ni à Acuity Insights.">
+<meta name="description" content="Advent of CASPer : une mise en situation par jour, une pratique illimitée, un exercice pour nommer les compétences, un décompte avant le test et un bouton pour copier tes réponses vers Claude. Outil non affilié à Altus ni à Acuity Insights.">
 <title>Advent of CASPer</title>
 <link rel="icon" href="{{FAVICON}}">
+<script>
+/*APPARENCE*/
+</script>
 <style>
 /*STYLE*/
 </style>
 </head>
 <body>
 <a class="lien-evitement" href="#contenu">Aller au contenu</a>
-<header class="entete">
-  <div class="conteneur">
-    <div class="marque">
-      <span class="logo" aria-hidden="true">{{LOGO}}</span>
-      <p class="marque-texte"><span class="nom-app">Advent of CASPer</span> <a class="badge-version" href="#nouveautes"><span data-version>v{{VERSION}}</span><span class="visuellement-cache">, voir les nouveautés</span></a><span class="slogan">Entraînement au jugement situationnel</span></p>
-    </div>
-    <div class="navigation">
-      <nav class="nav-principale" aria-label="Navigation principale">
-        <ul>
-          <li><a href="#jour" data-vue="jour">Question du jour</a></li>
-          <li><a href="#pratique" data-vue="pratique">Pratique illimitée</a></li>
-          <li><a href="#reglages" data-vue="reglages">Réglages</a></li>
-          <li><a href="#nouveautes" data-vue="nouveautes">Nouveautés</a></li>
-        </ul>
-      </nav>
-      <a id="lien-serie" class="badge-serie ludique" href="#jour"></a>
-      <button type="button" class="bouton bouton-camera" id="btn-camera" aria-pressed="false" aria-controls="camera">
-        <svg class="icone" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><path d="M12 10a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7z"/></svg><span id="btn-camera-texte">Caméra</span>
-      </button>
-    </div>
+{{DECOR:symboles}}
+<div class="app"><div class="cadre">
+
+<header class="barre">
+  <div class="marque">
+    <span class="logo" aria-hidden="true">{{LOGO}}</span>
+    <p class="marque-texte"><span class="nom-app">Advent of CASPer</span> <a class="badge-version" href="#nouveautes"><span data-version>v{{VERSION}}</span><span class="visuellement-cache">, voir les nouveautés</span></a><span class="slogan">Entraînement au jugement situationnel</span></p>
+  </div>
+  <nav class="nav-principale" aria-label="Navigation principale">
+    <ul>
+      <li><a href="#jour" data-vue="jour">{{ICONE:calendrier}}<span class="long">Question du jour</span><span class="court" aria-hidden="true">Jour</span></a></li>
+      <li><a href="#pratique" data-vue="pratique">{{ICONE:hasard}}<span class="long">Pratique illimitée</span><span class="court" aria-hidden="true">Pratique</span></a></li>
+      <li><a href="#competences" data-vue="competences">{{ICONE:etiquette}}<span>Compétences</span></a></li>
+      <li><a href="#reglages" data-vue="reglages">{{ICONE:reglages}}<span>Réglages</span></a></li>
+      <li><a href="#nouveautes" data-vue="nouveautes">{{ICONE:cloche}}<span>Nouveautés</span></a></li>
+    </ul>
+  </nav>
+  <div class="barre-outils">
+    <a id="lien-serie" class="badge-serie ludique" href="#jour"></a>
+    <a id="lien-decompte" class="badge-decompte" href="#jour" hidden></a>
+    <button type="button" class="outil bouton-camera" id="btn-camera" aria-pressed="false" aria-controls="camera" aria-labelledby="btn-camera-texte">{{ICONE:camera}}<span id="btn-camera-texte">Caméra</span></button>
+    <button type="button" class="outil" id="btn-theme" aria-pressed="false" aria-label="Mode sombre">{{ICONE:lune}}<span aria-hidden="true">Mode sombre</span></button>
   </div>
 </header>
 
+<div class="page">
 <div id="bandeau-version" class="bandeau-version" hidden>
   <div class="conteneur">
     <p role="status"><span id="texte-bandeau-version"></span> <a href="#nouveautes">Voir les nouveautés</a></p>
-    <button type="button" class="bouton bouton-icone" id="fermer-bandeau-version" aria-label="Fermer ce message">
-      <svg class="icone" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>
-    </button>
+    <button type="button" class="bouton bouton-icone bouton-petit" id="fermer-bandeau-version" aria-label="Fermer ce message">{{ICONE:fermer}}</button>
   </div>
 </div>
 
 <section id="bandeau-maj" class="bandeau-maj" aria-label="Nouvelle version disponible" hidden></section>
 
-<main id="contenu" class="conteneur" tabindex="-1">
+<main id="contenu" tabindex="-1">
 
   <section id="vue-jour" class="vue" aria-labelledby="titre-vue-jour">
-    <h1 id="titre-vue-jour" tabindex="-1">Question du jour</h1>
-    <p class="intro">Chaque jour débloque une nouvelle mise en situation, la même pour tout le monde. Tu y réponds à l’écrit, à moins de choisir la vidéo simulée ou un mélange des deux sous le calendrier. Les jours passés restent accessibles en archive; les jours à venir sont verrouillés jusqu’à minuit, heure du Québec. Il n’y a pas de bonne réponse unique : vise une réponse nuancée, concrète et bien justifiée.</p>
-    <div class="mise-en-page-jour">
-      <div class="colonne-calendrier">
-      <section id="carte-serie" class="carte carte-serie ludique" aria-labelledby="titre-serie-jours"></section>
-      <section class="carte calendrier" aria-labelledby="titre-mois">
-        <div class="calendrier-entete">
-          <button type="button" class="bouton bouton-icone" id="mois-precedent" aria-label="Mois précédent">
-            <svg class="icone" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>
-          </button>
-          <h2 id="titre-mois" aria-live="polite">Calendrier</h2>
-          <button type="button" class="bouton bouton-icone" id="mois-suivant" aria-label="Mois suivant">
-            <svg class="icone" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
-          </button>
-        </div>
-        <table class="grille" aria-labelledby="titre-mois" aria-describedby="aide-calendrier">
-          <thead>
-            <tr>
-              <th scope="col" abbr="dimanche">dim.</th>
-              <th scope="col" abbr="lundi">lun.</th>
-              <th scope="col" abbr="mardi">mar.</th>
-              <th scope="col" abbr="mercredi">mer.</th>
-              <th scope="col" abbr="jeudi">jeu.</th>
-              <th scope="col" abbr="vendredi">ven.</th>
-              <th scope="col" abbr="samedi">sam.</th>
-            </tr>
-          </thead>
-          <tbody id="corps-grille"></tbody>
-        </table>
-        <ul class="legende" aria-label="Légende du calendrier">
-          <li><span class="pastille pastille-aujourdhui" aria-hidden="true"></span>Aujourd’hui</li>
-          <li><span class="pastille pastille-fait" aria-hidden="true"></span>Faite</li>
-          <li><span class="pastille pastille-en-cours" aria-hidden="true"></span>En cours</li>
-          <li><span class="pastille pastille-verrou" aria-hidden="true"></span>Verrouillée</li>
-          <li data-mixte hidden><span class="pastille pastille-ecrit" aria-hidden="true"></span>Format écrit</li>
-          <li data-mixte hidden><span class="pastille pastille-video" aria-hidden="true"></span>Format vidéo</li>
-        </ul>
-        <p id="aide-calendrier" class="aide">Au clavier : flèches pour changer de jour, Page précédente et Page suivante pour changer de mois.</p>
-        <p id="message-calendrier" class="alerte alerte-info" role="status"></p>
-        <fieldset class="choix-format">
-          <legend>Format de tes réponses</legend>
-          <div class="options-format">
-            <label class="option-format"><input type="radio" name="format-jour" value="ecrit"><span>Écrit seulement</span></label>
-            <label class="option-format"><input type="radio" name="format-jour" value="mixte"><span>Écrit et vidéo</span></label>
-            <label class="option-format"><input type="radio" name="format-jour" value="video"><span>Vidéo seulement</span></label>
-          </div>
-          <p class="aide">La mise en situation du jour reste la même pour tout le monde : seul ton format de réponse change. « Écrit et vidéo » suit le format prévu pour chaque scénario.</p>
-        </fieldset>
-      </section>
+    <div class="tete">
+      <div class="decor ludique" aria-hidden="true">{{DECOR:jour}}</div>
+      <div class="tete-texte">
+        <p class="tete-date" id="date-jour"></p>
+        <h1 id="titre-vue-jour" tabindex="-1">Question du jour</h1>
+        <p class="intro">Une mise en situation par jour, la même pour tout le monde. Il n’y a pas de bonne réponse unique : vise une réponse nuancée, concrète et bien justifiée.</p>
       </div>
-      <section id="zone-exercice-jour" class="zone-exercice" aria-label="Question sélectionnée"></section>
+    </div>
+    <div class="corps">
+      <div class="mise-en-page-jour">
+        <div class="colonne-principale">
+          <section id="zone-exercice-jour" class="zone-exercice" aria-label="Question sélectionnée"></section>
+          <section id="carte-decompte" class="carte carte-decompte" aria-labelledby="titre-decompte"></section>
+        </div>
+        <div class="colonne-calendrier">
+          <section class="carte calendrier" aria-labelledby="titre-mois">
+            <div class="calendrier-entete">
+              <button type="button" class="bouton bouton-icone" id="mois-precedent" aria-label="Mois précédent">{{ICONE:gauche}}</button>
+              <h2 id="titre-mois" aria-live="polite">Calendrier</h2>
+              <button type="button" class="bouton bouton-icone" id="mois-suivant" aria-label="Mois suivant">{{ICONE:droite}}</button>
+            </div>
+            <table class="grille" aria-labelledby="titre-mois" aria-describedby="aide-calendrier">
+              <thead>
+                <tr>
+                  <th scope="col" abbr="dimanche">dim.</th>
+                  <th scope="col" abbr="lundi">lun.</th>
+                  <th scope="col" abbr="mardi">mar.</th>
+                  <th scope="col" abbr="mercredi">mer.</th>
+                  <th scope="col" abbr="jeudi">jeu.</th>
+                  <th scope="col" abbr="vendredi">ven.</th>
+                  <th scope="col" abbr="samedi">sam.</th>
+                </tr>
+              </thead>
+              <tbody id="corps-grille"></tbody>
+            </table>
+            <ul class="legende" aria-label="Légende du calendrier">
+              <li><span class="pastille pastille-aujourdhui" aria-hidden="true"></span>Aujourd’hui</li>
+              <li><span class="pastille pastille-fait" aria-hidden="true"></span>Faite</li>
+              <li><span class="pastille pastille-en-cours" aria-hidden="true"></span>En cours</li>
+              <li><span class="pastille pastille-verrou" aria-hidden="true"></span>Verrouillée</li>
+              <li data-mixte hidden><span class="pastille pastille-ecrit" aria-hidden="true"></span>Format écrit</li>
+              <li data-mixte hidden><span class="pastille pastille-video" aria-hidden="true"></span>Format vidéo</li>
+            </ul>
+            <p id="message-calendrier" class="alerte alerte-info" role="status"></p>
+            <p id="aide-calendrier" class="aide">Les jours passés restent ouverts; les prochains s’ouvrent à minuit, heure du Québec. Au clavier : flèches pour changer de jour, Page précédente et Page suivante pour changer de mois.</p>
+            <fieldset class="choix-format">
+              <legend>Format de tes réponses</legend>
+              <div class="options-format">
+                <label class="option-format"><input type="radio" name="format-jour" value="ecrit"><span>Écrit seulement</span></label>
+                <label class="option-format"><input type="radio" name="format-jour" value="mixte"><span>Écrit et vidéo</span></label>
+                <label class="option-format"><input type="radio" name="format-jour" value="video"><span>Vidéo seulement</span></label>
+              </div>
+              <p class="aide">La mise en situation ne change pas, seulement ta façon d’y répondre. « Écrit et vidéo » suit le format prévu pour chaque scénario.</p>
+            </fieldset>
+          </section>
+          <section id="carte-serie" class="carte carte-serie ludique" aria-labelledby="titre-serie-jours"></section>
+        </div>
+      </div>
     </div>
   </section>
 
   <section id="vue-pratique" class="vue" aria-labelledby="titre-vue-pratique" hidden>
-    <h1 id="titre-vue-pratique" tabindex="-1">Pratique illimitée</h1>
-    <p class="intro">Tire un scénario au hasard ou lance une série de 5 pour une journée d’entraînement. À la fin de chaque réponse, copie-la pour la faire corriger par Claude, puis réessaie pour comparer deux versions.</p>
-    <div id="annonce-pratique" class="visuellement-cache" aria-live="polite"></div>
+    <div class="tete">
+      <div class="decor ludique" aria-hidden="true">{{DECOR:pratique}}</div>
+      <div class="tete-texte">
+        <h1 id="titre-vue-pratique" tabindex="-1">Pratique illimitée</h1>
+        <p class="intro">Tire un scénario au hasard ou lance une série de 5. À la fin, copie ta réponse pour la faire corriger par Claude, puis réessaie pour comparer deux versions.</p>
+      </div>
+    </div>
+    <div class="corps">
+      <div id="annonce-pratique" class="visuellement-cache" aria-live="polite"></div>
 
-    <section class="carte" aria-labelledby="titre-tirage">
-      <h2 id="titre-tirage">Choisir un scénario</h2>
-      <div class="filtres">
+      <section class="carte" aria-labelledby="titre-tirage">
+        <h2 id="titre-tirage">Choisir un scénario</h2>
+        <div class="filtres">
+          <div class="champ">
+            <label for="filtre-competence">Compétence</label>
+            <select id="filtre-competence">
+              <option value="">Toutes les compétences</option>
+            </select>
+          </div>
+          <div class="champ">
+            <label for="filtre-type">Format</label>
+            <select id="filtre-type">
+              <option value="">Tous les formats</option>
+              <option value="video">Vidéo simulée</option>
+              <option value="ecrit">Écrit</option>
+            </select>
+          </div>
+          <div class="champ">
+            <label for="filtre-longueur">Longueur</label>
+            <select id="filtre-longueur">
+              <option value="">Toutes les longueurs</option>
+              <option value="courte">Courte</option>
+              <option value="moyenne">Moyenne</option>
+              <option value="longue">Longue</option>
+            </select>
+          </div>
+        </div>
+        <div class="interrupteurs">
+          <label class="interrupteur" for="filtre-personnelles">
+            <input type="checkbox" role="switch" id="filtre-personnelles" aria-describedby="aide-personnelles">
+            <span><strong>Questions personnelles</strong><span class="aide" id="aide-personnelles">Ajoute des questions sur toi et sur les compétences du Casper : ta motivation, tes limites, ta façon de réagir à un échec…</span></span>
+          </label>
+          <label class="interrupteur" for="filtre-perso">
+            <input type="checkbox" role="switch" id="filtre-perso" aria-describedby="aide-perso" checked>
+            <span><strong>Mes scénarios importés</strong><span class="aide" id="aide-perso">Inclut les scénarios que tu as ajoutés au bas de cette page.</span></span>
+          </label>
+        </div>
+        <p id="compte-filtre" class="aide" aria-live="polite"></p>
+        <div class="groupe-boutons">
+          <button type="button" id="btn-tirer" class="bouton bouton-principal bouton-grand">{{ICONE:hasard}}Tirer un scénario</button>
+          <button type="button" id="btn-serie" class="bouton bouton-grand">Commencer une série de&nbsp;5</button>
+        </div>
+      </section>
+
+      <section id="zone-serie" class="bandeau-serie" aria-label="Série en cours" hidden></section>
+
+      <section id="zone-exercice-pratique" class="zone-exercice" aria-label="Scénario en cours"></section>
+
+      <section class="carte section-espacee" aria-labelledby="titre-progres">
+        <h2 id="titre-progres">Historique</h2>
+        <p class="aide">Tes réponses restent dans ce navigateur. Ouvre une réponse pour la relire ou la copier de nouveau pour la correction. Pour les sauvegarder, va dans <a href="#reglages">Réglages</a>.</p>
+        <div id="zone-progres"></div>
+        <div class="groupe-boutons">
+          <button type="button" id="btn-effacer-historique" class="bouton bouton-danger">Effacer l’historique</button>
+        </div>
+      </section>
+
+      <section class="carte" aria-labelledby="titre-import">
+        <h2 id="titre-import">Mes scénarios importés</h2>
+        <p>Ajoute tes propres mises en situation à partir d’un fichier JSON : une liste d’objets avec un type (vidéo ou écrit), un rôle, une description, exactement deux questions et, au besoin, un titre et des compétences de la grille. Ils restent dans ce navigateur et n’entrent jamais dans la question du jour.</p>
         <div class="champ">
-          <label for="filtre-competence">Compétence</label>
-          <select id="filtre-competence">
-            <option value="">Toutes les compétences</option>
-          </select>
+          <label for="fichier-import">Importer un fichier JSON</label>
+          <input type="file" id="fichier-import" accept=".json,application/json" aria-describedby="compte-perso">
         </div>
-        <div class="champ">
-          <label for="filtre-type">Format</label>
-          <select id="filtre-type">
-            <option value="">Tous les formats</option>
-            <option value="video">Vidéo simulée</option>
-            <option value="ecrit">Écrit</option>
-          </select>
+        <div id="resultat-import" role="status"></div>
+        <p id="compte-perso" class="aide"></p>
+        <div class="groupe-boutons">
+          <button type="button" id="btn-modele" class="bouton">Télécharger un modèle</button>
+          <button type="button" id="btn-supprimer-perso" class="bouton bouton-danger">Supprimer mes scénarios importés</button>
         </div>
-        <div class="champ">
-          <label for="filtre-longueur">Longueur</label>
-          <select id="filtre-longueur">
-            <option value="">Toutes les longueurs</option>
-            <option value="courte">Courte</option>
-            <option value="moyenne">Moyenne</option>
-            <option value="longue">Longue</option>
-          </select>
-        </div>
-        <div class="champ-case">
-          <label class="case" for="filtre-perso"><input type="checkbox" id="filtre-perso" checked> <span>Inclure mes scénarios importés</span></label>
-        </div>
-      </div>
-      <p id="compte-filtre" class="aide" aria-live="polite"></p>
-      <div class="groupe-boutons">
-        <button type="button" id="btn-tirer" class="bouton bouton-principal">Tirer un scénario</button>
-        <button type="button" id="btn-serie" class="bouton">Commencer une série de 5</button>
-      </div>
-    </section>
+        <details class="section-espacee">
+          <summary>Voir le format attendu</summary>
+          <pre class="modele"><code id="modele-import"></code></pre>
+          <p class="aide">Ajoute <code>"personnelle": true</code> à une question sur ton vécu : le rôle devient facultatif, et la question suit l’interrupteur « Questions personnelles ».</p>
+        </details>
+      </section>
+    </div>
+  </section>
 
-    <section id="zone-serie" class="bandeau-serie" aria-label="Série en cours" hidden></section>
-
-    <section id="zone-exercice-pratique" class="zone-exercice" aria-label="Scénario en cours"></section>
-
-    <section class="carte section-espacee" aria-labelledby="titre-progres">
-      <h2 id="titre-progres">Historique</h2>
-      <p class="aide">Tes réponses restent dans ce navigateur (stockage local). Ouvre une réponse pour la relire ou la copier de nouveau pour la correction. Pour les sauvegarder, va dans <a href="#reglages">Réglages</a>.</p>
-      <div id="zone-progres"></div>
-      <div class="groupe-boutons">
-        <button type="button" id="btn-effacer-historique" class="bouton bouton-danger">Effacer l’historique</button>
+  <section id="vue-competences" class="vue" aria-labelledby="titre-vue-competences" hidden>
+    <div class="tete">
+      <div class="decor ludique" aria-hidden="true">{{DECOR:competences}}</div>
+      <div class="tete-texte">
+        <h1 id="titre-vue-competences" tabindex="-1">Compétences</h1>
+        <p class="intro">Lis une courte situation et nomme les compétences du Casper qu’elle met en jeu. La correction montre les indices dans le texte et explique pourquoi.</p>
       </div>
-    </section>
-
-    <section class="carte" aria-labelledby="titre-import">
-      <h2 id="titre-import">Mes scénarios (usage personnel)</h2>
-      <p>Ajoute tes propres mises en situation à partir d’un fichier JSON : une liste d’objets avec un type (vidéo ou écrit), un rôle, une description, exactement deux questions et, au besoin, un titre et des compétences de la grille. Ils restent dans ce navigateur et n’entrent jamais dans la question du jour.</p>
-      <div class="champ">
-        <label for="fichier-import">Importer un fichier JSON</label>
-        <input type="file" id="fichier-import" accept=".json,application/json" aria-describedby="compte-perso">
+    </div>
+    <div class="corps">
+      <div class="mise-en-page-competences">
+        <section id="zone-situation" class="carte situation" aria-labelledby="titre-situation"></section>
+        <aside id="reperes-competences" class="carte reperes" aria-labelledby="titre-reperes"></aside>
       </div>
-      <div id="resultat-import" role="status"></div>
-      <p id="compte-perso" class="aide"></p>
-      <div class="groupe-boutons">
-        <button type="button" id="btn-modele" class="bouton">Télécharger un modèle</button>
-        <button type="button" id="btn-supprimer-perso" class="bouton bouton-danger">Supprimer mes scénarios importés</button>
-      </div>
-      <details class="section-espacee">
-        <summary>Voir le format attendu</summary>
-        <pre class="modele"><code id="modele-import"></code></pre>
-      </details>
-    </section>
-
+      <div id="annonce-competences" class="visuellement-cache" aria-live="polite"></div>
+    </div>
   </section>
 
   <section id="vue-reglages" class="vue" aria-labelledby="titre-vue-reglages" hidden>
-    <h1 id="titre-vue-reglages" tabindex="-1">Réglages</h1>
-    <p class="intro">Tes réglages restent dans ce navigateur, comme tes réponses.</p>
-
-    <section class="carte" aria-labelledby="titre-affichage">
-      <h2 id="titre-affichage">Affichage</h2>
-      <p><label class="case" for="case-serieux"><input type="checkbox" id="case-serieux"> <span><strong>Mode sérieux.</strong> Masque la flamme, la série de jours et les messages d’encouragement, pour un entraînement sans aucun élément de jeu. Les couleurs qui donnent une information (format, minuteur, jours faits) restent affichées.</span></label></p>
-      <p id="etat-serieux" class="aide" role="status"></p>
-    </section>
-
-    <section class="carte" aria-labelledby="titre-format-reglages">
-      <h2 id="titre-format-reglages">Questions du jour</h2>
-      <fieldset class="choix-format">
-        <legend>Format de tes réponses</legend>
-        <div class="options-format">
-          <label class="option-format"><input type="radio" name="format-jour-reglages" value="ecrit"><span>Écrit seulement</span></label>
-          <label class="option-format"><input type="radio" name="format-jour-reglages" value="mixte"><span>Écrit et vidéo</span></label>
-          <label class="option-format"><input type="radio" name="format-jour-reglages" value="video"><span>Vidéo seulement</span></label>
+    <div class="tete">
+      <div class="decor ludique" aria-hidden="true">{{DECOR:reglages}}</div>
+      <div class="tete-texte">
+        <h1 id="titre-vue-reglages" tabindex="-1">Réglages</h1>
+        <p class="intro">Tes réglages restent dans ce navigateur, comme tes réponses.</p>
+      </div>
+    </div>
+    <div class="corps">
+      <div class="reglages">
+        <div class="reglages-colonne">
+        <section class="carte" aria-labelledby="titre-affichage">
+          <h2 id="titre-affichage">Affichage</h2>
+          <fieldset class="choix-format">
+            <legend>Thème</legend>
+            <div class="options-format">
+              <label class="option-format"><input type="radio" name="theme" value="auto"><span>Automatique</span></label>
+              <label class="option-format"><input type="radio" name="theme" value="clair"><span>Clair</span></label>
+              <label class="option-format"><input type="radio" name="theme" value="sombre"><span>Sombre</span></label>
+            </div>
+            <p class="aide">« Automatique » suit le réglage de ton ordinateur.</p>
+          </fieldset>
+          <fieldset class="choix-format">
+            <legend>Taille de l’affichage</legend>
+            <div class="options-format">
+              <label class="option-format"><input type="radio" name="taille" value="petite"><span>Petite</span></label>
+              <label class="option-format"><input type="radio" name="taille" value="normale"><span>Normale</span></label>
+              <label class="option-format"><input type="radio" name="taille" value="grande"><span>Grande</span></label>
+              <label class="option-format"><input type="radio" name="taille" value="tres-grande"><span>Très grande</span></label>
+            </div>
+            <p class="aide">Dans tous les cas, la taille s’ajuste à ton écran et à la fenêtre.</p>
+          </fieldset>
+          <label class="interrupteur" for="case-serieux">
+            <input type="checkbox" role="switch" id="case-serieux" aria-describedby="aide-serieux">
+            <span><strong>Mode sérieux</strong><span class="aide" id="aide-serieux">Masque la flamme, la série de jours, les messages d’encouragement et les paysages. Les couleurs qui donnent une information (format, minuteur, jours faits) restent affichées.</span></span>
+          </label>
+          <p id="etat-serieux" class="visuellement-cache" role="status"></p>
+        </section>
         </div>
-        <p class="aide">Par défaut, les questions du jour se font à l’écrit. « Écrit et vidéo » suit le format prévu pour chaque scénario, comme dans le test.</p>
-      </fieldset>
-    </section>
+        <div class="reglages-colonne">
+        <section class="carte" aria-labelledby="titre-format-reglages">
+          <h2 id="titre-format-reglages">Questions du jour</h2>
+          <fieldset class="choix-format">
+            <legend>Format de tes réponses</legend>
+            <div class="options-format">
+              <label class="option-format"><input type="radio" name="format-jour-reglages" value="ecrit"><span>Écrit seulement</span></label>
+              <label class="option-format"><input type="radio" name="format-jour-reglages" value="mixte"><span>Écrit et vidéo</span></label>
+              <label class="option-format"><input type="radio" name="format-jour-reglages" value="video"><span>Vidéo seulement</span></label>
+            </div>
+            <p class="aide">Par défaut, les questions du jour se font à l’écrit. « Écrit et vidéo » suit le format prévu pour chaque scénario, comme dans le test.</p>
+          </fieldset>
+        </section>
 
-    <section class="carte section-donnees" aria-labelledby="titre-donnees">
-      <h2 id="titre-donnees">Sauvegarder mes données</h2>
-      <p>Tes réponses, tes brouillons et tes scénarios personnels restent dans le navigateur que tu utilises. Télécharge une sauvegarde pour les garder en lieu sûr ou pour les retrouver sur un autre ordinateur. La restauration ajoute les données de la sauvegarde sans rien effacer.</p>
-      <div class="groupe-boutons">
-        <button type="button" id="btn-sauvegarder" class="bouton">Télécharger une sauvegarde</button>
-      </div>
-      <div class="champ section-espacee">
-        <label for="fichier-restaurer">Restaurer une sauvegarde</label>
-        <input type="file" id="fichier-restaurer" accept=".json,application/json">
-      </div>
-      <div id="resultat-sauvegarde" role="status"></div>
-    </section>
+        <section class="carte section-donnees" aria-labelledby="titre-donnees">
+          <h2 id="titre-donnees">Sauvegarder mes données</h2>
+          <p>Tes réponses, tes brouillons, tes résultats et tes scénarios importés restent dans le navigateur que tu utilises. Télécharge une sauvegarde pour les garder en lieu sûr ou pour les retrouver sur un autre ordinateur. La restauration ajoute les données de la sauvegarde sans rien effacer.</p>
+          <div class="groupe-boutons">
+            <button type="button" id="btn-sauvegarder" class="bouton">{{ICONE:telecharger}}Télécharger une sauvegarde</button>
+          </div>
+          <div class="champ section-espacee">
+            <label for="fichier-restaurer">Restaurer une sauvegarde</label>
+            <input type="file" id="fichier-restaurer" accept=".json,application/json">
+          </div>
+          <div id="resultat-sauvegarde" role="status"></div>
+        </section>
+        </div>
 
-    <section class="carte section-maj" aria-labelledby="titre-maj">
-      <h2 id="titre-maj">Mises à jour</h2>
-      <p>Tu utilises la version <strong data-version>v{{VERSION}}</strong>. <a href="#nouveautes">Voir ses nouveautés</a></p>
-      <div id="etat-maj" class="alerte alerte-info etat-maj" role="status"></div>
-      <p><label class="case" for="case-verifier-maj"><input type="checkbox" id="case-verifier-maj" checked> <span><strong>M’avertir des nouvelles versions.</strong> Une fois par jour, si l’ordinateur est connecté à Internet, Advent of CASPer demande à GitHub le numéro de la dernière version publiée. Rien d’autre n’est envoyé : ni tes réponses, ni tes réglages.</span></label></p>
-      <div class="groupe-boutons">
-        <button type="button" id="btn-verifier-maj" class="bouton">Vérifier maintenant</button>
-        <a href="{{PAGE_VERSIONS}}" target="_blank" rel="noopener noreferrer">Toutes les versions sur GitHub<span class="visuellement-cache"> (s’ouvre dans une nouvelle fenêtre)</span></a>
+        <section class="carte section-maj" aria-labelledby="titre-maj">
+          <h2 id="titre-maj">Mises à jour</h2>
+          <p>Tu utilises la version <strong data-version>v{{VERSION}}</strong>. <a href="#nouveautes">Voir ses nouveautés</a></p>
+          <div id="etat-maj" class="alerte alerte-info etat-maj" role="status"></div>
+          <label class="interrupteur" for="case-verifier-maj">
+            <input type="checkbox" role="switch" id="case-verifier-maj" aria-describedby="aide-verifier-maj" checked>
+            <span><strong>M’avertir des nouvelles versions</strong><span class="aide" id="aide-verifier-maj">Une fois par jour, si l’ordinateur est connecté à Internet, Advent of CASPer demande à GitHub le numéro de la dernière version publiée. Rien d’autre n’est envoyé : ni tes réponses, ni tes réglages.</span></span>
+          </label>
+          <div class="groupe-boutons">
+            <button type="button" id="btn-verifier-maj" class="bouton">Vérifier maintenant</button>
+            <a href="{{PAGE_VERSIONS}}" target="_blank" rel="noopener noreferrer">Toutes les versions sur GitHub<span class="visuellement-cache"> (s’ouvre dans une nouvelle fenêtre)</span></a>
+          </div>
+          <h3>Installer une nouvelle version</h3>
+          <p>Si Advent of CASPer est installé avec « Installer sur Windows » ou « Installer sur Mac », le bouton « Mettre à jour maintenant » fait tout pour toi quand une nouvelle version est annoncée : ton navigateur demande seulement la permission d’ouvrir l’outil de mise à jour. Sinon, ou si le bouton ne fait rien :</p>
+          <ol class="etapes-maj">
+            <li>Télécharge le fichier zip de la nouvelle version : bouton « Télécharger », ou, sur la page GitHub d’une version, le fichier qui commence par advent-of-casper-v dans la liste « Assets » (pas « Source code »).</li>
+            <li>Décompresse-le : sur Windows, clic droit puis « Extraire tout »; sur Mac, double-clic.</li>
+            <li>Dans le dossier obtenu, double-clique sur « Mettre à jour sur Windows » ou « Mettre à jour sur Mac ».</li>
+          </ol>
+          <p class="aide">Rien à désinstaller avant : tes réponses, ta série de jours, tes brouillons et tes réglages restent dans ton navigateur.</p>
+        </section>
       </div>
-      <h3>Installer une nouvelle version</h3>
-      <p>Si Advent of CASPer est installé avec « Installer sur Windows » ou « Installer sur Mac », le bouton « Mettre à jour maintenant » fait tout pour toi quand une nouvelle version est annoncée : ton navigateur demande seulement la permission d’ouvrir l’outil de mise à jour. Sinon, ou si le bouton ne fait rien :</p>
-      <ol class="etapes-maj">
-        <li>Télécharge le fichier zip de la nouvelle version : bouton « Télécharger », ou, sur la page GitHub d’une version, le fichier qui commence par advent-of-casper-v dans la liste « Assets » (pas « Source code »).</li>
-        <li>Décompresse-le : sur Windows, clic droit puis « Extraire tout »; sur Mac, double-clic.</li>
-        <li>Dans le dossier obtenu, double-clique sur « Mettre à jour sur Windows » ou « Mettre à jour sur Mac ».</li>
-      </ol>
-      <p class="aide">Rien à désinstaller avant : tes réponses, ta série de jours, tes brouillons et tes réglages restent dans ton navigateur.</p>
-    </section>
+    </div>
   </section>
 
   <section id="vue-nouveautes" class="vue" aria-labelledby="titre-vue-nouveautes" hidden>
-    <h1 id="titre-vue-nouveautes" tabindex="-1">Nouveautés</h1>
-    <p class="intro">Tu utilises la version <strong data-version>v{{VERSION}}</strong> d’Advent of CASPer. Quand une nouvelle version est annoncée, clique sur « Mettre à jour maintenant » si Advent of CASPer est installé; sinon, télécharge la nouvelle archive et double-clique sur « Mettre à jour sur Windows » ou « Mettre à jour sur Mac ». Tes réponses, ta série et tes brouillons restent dans ton navigateur. <a href="{{PAGE_VERSIONS}}" target="_blank" rel="noopener noreferrer">Toutes les versions sur GitHub<span class="visuellement-cache"> (s’ouvre dans une nouvelle fenêtre)</span></a></p>
-    <div id="etat-maj-nouveautes" class="alerte alerte-info etat-maj" role="status"></div>
-    <div id="journal-versions" class="journal-versions"></div>
+    <div class="tete">
+      <div class="decor ludique" aria-hidden="true">{{DECOR:nouveautes}}</div>
+      <div class="tete-texte">
+        <h1 id="titre-vue-nouveautes" tabindex="-1">Nouveautés</h1>
+        <p class="intro">Tu utilises la version <strong data-version>v{{VERSION}}</strong>. Quand une nouvelle version est annoncée, clique sur « Mettre à jour maintenant » si Advent of CASPer est installé; sinon, télécharge-la. Tes données restent dans ton navigateur. <a href="{{PAGE_VERSIONS}}" target="_blank" rel="noopener noreferrer">Toutes les versions sur GitHub<span class="visuellement-cache"> (s’ouvre dans une nouvelle fenêtre)</span></a></p>
+      </div>
+    </div>
+    <div class="corps">
+      <div id="etat-maj-nouveautes" class="alerte alerte-info etat-maj" role="status"></div>
+      <div id="journal-versions" class="journal-versions"></div>
+    </div>
   </section>
 
 </main>
@@ -253,18 +338,17 @@
     <p>Version <span data-version>v{{VERSION}}</span> · <a href="#nouveautes">Nouveautés</a></p>
   </div>
 </footer>
+</div>
+
+</div></div>
 
 <aside id="camera" class="camera coin-bas-droite" aria-label="Aperçu de ta caméra" hidden>
   <video id="camera-video" muted playsinline autoplay aria-label="Aperçu en miroir de ta caméra"></video>
   <p id="camera-message" class="camera-message" role="status"></p>
   <div class="camera-barre">
     <span class="camera-note">Aperçu seulement : rien n’est enregistré.</span>
-    <button type="button" class="bouton-camera-outil" id="camera-coin" aria-label="Déplacer l’aperçu dans un autre coin">
-      <svg class="icone" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9V4h5"/><path d="M20 15v5h-5"/><path d="M4 4l6 6"/><path d="M20 20l-6-6"/></svg>
-    </button>
-    <button type="button" class="bouton-camera-outil" id="camera-fermer" aria-label="Fermer la caméra">
-      <svg class="icone" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>
-    </button>
+    <button type="button" class="bouton-camera-outil" id="camera-coin" aria-label="Déplacer l’aperçu dans un autre coin">{{ICONE:coin}}</button>
+    <button type="button" class="bouton-camera-outil" id="camera-fermer" aria-label="Fermer la caméra">{{ICONE:fermer}}</button>
   </div>
 </aside>
 

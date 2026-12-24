@@ -10,6 +10,9 @@ const REFERENCE = path.join(__dirname, 'calendrier.json');
 const reference = fs.existsSync(REFERENCE) ? JSON.parse(fs.readFileSync(REFERENCE, 'utf8')) : {};
 const ajout = process.argv.slice(2).find((a) => a.startsWith('--ajouter='))?.slice('--ajouter='.length);
 
+// Le titre est comparé sans tenir compte de la typographie (apostrophe courbe, espaces insécables).
+const titreSimple = (texte) => sansInsecables(texte).replace(/’/g, "'");
+
 function joursDuMois(mois) {
   const [annee, numero] = mois.split('-').map(Number);
   return new Date(Date.UTC(annee, numero, 0)).getUTCDate();
@@ -26,7 +29,7 @@ async function titresDuMois(navigateur, mois, bilan) {
   for (let jour = 1; jour <= nombre; jour += 1) {
     await p.click(`.jour[data-date="${mois}-${String(jour).padStart(2, '0')}"]`);
     await p.click(`${Z} >> text="Commencer"`);
-    titres.push(sansInsecables(await p.textContent(`${Z} .exercice h2`)));
+    titres.push(titreSimple(await p.textContent(`${Z} .exercice h2`)));
   }
   await contexte.close();
   return titres;

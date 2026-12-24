@@ -1,0 +1,78 @@
+/* ==========================================================================
+   Paysages d'hiver des en-têtes : jour en thème clair, nuit en thème sombre.
+   Décoratifs (aria-hidden), masqués en mode sérieux. Le sol prend la couleur de la page.
+   ========================================================================== */
+:root {
+  --ciel: linear-gradient(105deg, #1f50c4 0%, #2f6be0 48%, #6ea6f6 100%);
+  --d-astre: #ffe08a; --d-mont: #5f97ee; --d-loin: #a9caff; --d-milieu: #dbe8ff;
+  --d-sapin: #1f7d6d; --d-sapin-o: #17614f; --d-tronc: #6b4630; --d-neige: #ffffff;
+  --d-fenetre: #ffd25e; --d-etoiles: transparent;
+}
+:root[data-theme="sombre"], [data-theme="sombre"] {
+  --ciel: linear-gradient(105deg, #111f5c 0%, #1b3183 48%, #3553b4 100%);
+  --d-astre: #f7efc9; --d-mont: #2a448f; --d-loin: #24397c; --d-milieu: #1a2a61;
+  --d-sapin: #1d5f66; --d-sapin-o: #15474f; --d-tronc: #3f2c24; --d-neige: #d5e2ff;
+  --d-fenetre: #ffc93f; --d-etoiles: #dfe9ff;
+}
+.definitions { position: absolute; }
+.decor, .decor svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.decor svg { overflow: visible; }
+.d-larges { display: none; }
+@container page (min-width: 80rem) { .d-larges { display: inline; } }
+.d-astre { fill: var(--d-astre); }
+.d-etoiles { fill: var(--d-etoiles); }
+.d-mont { fill: var(--d-mont); }
+.d-loin { fill: var(--d-loin); }
+.d-milieu { fill: var(--d-milieu); }
+.d-sol { fill: var(--fond); }
+.d-sapin { fill: var(--d-sapin); }
+.d-sapin-o { fill: var(--d-sapin-o); }
+.d-tronc { fill: var(--d-tronc); }
+.d-neige { fill: var(--d-neige); }
+.d-fenetre { fill: var(--d-fenetre); }
+.d-mur { fill: var(--mur, #fff4e2); }
+.d-toit { fill: var(--toit, #2c4a9a); }
+.d-porte { fill: var(--porte, #8a3324); }
+.d-brique { fill: #a8493a; }
+.d-clocher { fill: #b9c8e6; }
+.d-croix { fill: none; stroke: #8797bd; stroke-width: 2.5; stroke-linecap: round; }
+.d-ombre { fill: #0c1a4a; opacity: 0.13; }
+.d-trait { fill: none; stroke: var(--mur, #fff4e2); stroke-width: 2; }
+.d-fumee { fill: none; stroke: #ffffff; stroke-width: 7; stroke-linecap: round; opacity: 0.4; }
+.d-etoile { fill: #ffd25e; }
+.d-l1 { fill: #ffd25e; } .d-l2 { fill: #ff7a5c; } .d-l3 { fill: #8fd0ff; }
+.d-c1 { --mur: #e4553f; --toit: #33437a; --porte: #fff1dc; }
+.d-c2 { --mur: #fff1dc; --toit: #2f6fd6; --porte: #b23a2a; }
+.d-c3 { --mur: #ffc24a; --toit: #a83a2c; --porte: #33437a; }
+.d-c4 { --mur: #4f8bea; --toit: #2b3767; --porte: #ffd98a; }
+.d-c5 { --mur: #fff6e8; --toit: #6b7fb0; --porte: #8a3324; }
+[data-theme="sombre"] .d-c1 { --mur: #a63a33; --toit: #1d2856; }
+[data-theme="sombre"] .d-c2 { --mur: #b9b6cf; --toit: #274b9c; }
+[data-theme="sombre"] .d-c3 { --mur: #bd8a3e; --toit: #6e2a2c; }
+[data-theme="sombre"] .d-c4 { --mur: #335fae; --toit: #182149; }
+[data-theme="sombre"] .d-c5 { --mur: #bdbcd8; --toit: #44558d; }
+[data-theme="sombre"] .d-clocher { fill: #8296c9; }
+[data-theme="sombre"] .d-fumee { opacity: 0.18; }
+.d-c3 { --d-fenetre: #fff6d6; }
+[data-theme="sombre"] .d-c3 { --d-fenetre: #ffe08a; }
+.d-piquet { fill: #33437a; } .d-fanion { fill: var(--fanion); }
+.d-f1 { --fanion: #f0513c; } .d-f2 { --fanion: #2459d3; }
+.d-trace { fill: none; stroke: #b9d0f7; stroke-width: 4; stroke-linecap: round; }
+.d-cable { fill: none; stroke: #33437a; stroke-width: 2; opacity: 0.55; }
+.d-telesiege path { fill: none; stroke: #33437a; stroke-width: 3.5; stroke-linejoin: round; }
+.d-pylone { fill: #4a5c93; }
+.d-poteau { fill: #8a5a3b; }
+.d-s1 { fill: #0f8f7b; } .d-s2 { fill: #7446c4; } .d-s3 { fill: #f2620f; } .d-s4 { fill: #d63a55; } .d-s5 { fill: #2459d3; }
+.d-ecriture { fill: none; stroke: #ffffff; stroke-width: 5; stroke-linecap: round; opacity: 0.9; }
+.d-sentier { fill: #ffffff; }
+.d-engin { fill: #f0513c; } .d-toit-engin { fill: #b93223; } .d-vitre { fill: #cfe4ff; } .d-chenille { fill: #26315c; }
+.d-roue { fill: #8fa3d6; } .d-lame { fill: #5a6ca5; } .d-bras { fill: #33437a; } .d-gyro, .d-phare { fill: #ffd25e; }
+.d-faisceau { display: none; } .d-cordes { fill: none; stroke: #b9d0f7; stroke-width: 2.5; }
+.d-boite { fill: var(--boite); } .d-ruban { fill: var(--ruban); }
+.d-g1 { --boite: #d63a55; --ruban: #ffe08a; } .d-g2 { --boite: #0f8f7b; --ruban: #ffffff; }
+.d-g3 { --boite: #2459d3; --ruban: #ffb84d; } .d-g4 { --boite: #7446c4; --ruban: #ffd9f0; }
+[data-theme="sombre"] .d-trace, [data-theme="sombre"] .d-cordes { stroke: #2f4690; }
+[data-theme="sombre"] .d-sentier { fill: #2b3f8a; }
+[data-theme="sombre"] .d-cable, [data-theme="sombre"] .d-telesiege path { stroke: #8ea6e6; }
+[data-theme="sombre"] .d-piquet, [data-theme="sombre"] .d-pylone { fill: #8296c9; }
+[data-theme="sombre"] .d-faisceau { display: inline; }

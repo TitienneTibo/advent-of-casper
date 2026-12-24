@@ -6,7 +6,8 @@
   const filtreCompetence = $('filtre-competence');
   const filtreType = $('filtre-type');
   const filtreLongueur = $('filtre-longueur');
-  const filtrePerso = $('filtre-perso');
+  const filtrePersonnelles = $('filtre-personnelles'); // questions personnelles : sur soi, en plus des mises en situation
+  const filtrePerso = $('filtre-perso'); // scénarios importés
   const compteFiltre = $('compte-filtre');
   const btnTirer = $('btn-tirer');
   const btnSerie = $('btn-serie');
@@ -60,13 +61,16 @@
     return copie;
   };
 
-  const trouverScenario = (id) => etat.officiels.find((s) => s.id === id) || scenariosPersonnels().find((s) => s.id === id) || null;
+  const trouverScenario = (id) => [...etat.officiels, ...questionsPersonnelles(), ...scenariosPersonnels()].find((s) => s.id === id) || null;
   const estTentative = (valeur) => typeof valeur === 'string' && valeur.startsWith('t-');
 
   /* ---------- Filtres et tirage ---------- */
 
   function lireFiltres() {
-    return { competence: filtreCompetence.value, type: filtreType.value, longueur: filtreLongueur.value, perso: filtrePerso.checked };
+    return {
+      competence: filtreCompetence.value, type: filtreType.value, longueur: filtreLongueur.value,
+      personnelles: filtrePersonnelles.checked, perso: filtrePerso.checked,
+    };
   }
 
   function restaurerFiltres() {
@@ -74,23 +78,30 @@
     if (COMPETENCES.includes(f.competence)) filtreCompetence.value = f.competence;
     if (['video', 'ecrit'].includes(f.type)) filtreType.value = f.type;
     if (Object.hasOwn(LONGUEURS, f.longueur || '')) filtreLongueur.value = f.longueur;
+    filtrePersonnelles.checked = f.personnelles === true;
     filtrePerso.checked = f.perso !== false;
   }
 
+  // Sans l'interrupteur « Questions personnelles », aucune question personnelle n'est tirée, d'où qu'elle vienne.
   function bassin() {
     const f = lireFiltres();
-    const perso = f.perso ? scenariosPersonnels() : [];
-    return [...etat.officiels, ...perso].filter((s) =>
+    return [...etat.officiels, ...questionsPersonnelles(), ...(f.perso ? scenariosPersonnels() : [])].filter((s) =>
+      (f.personnelles || !s.personnelle) &&
       (!f.competence || s.competences.includes(f.competence)) && (!f.type || s.type === f.type) &&
       (!f.longueur || longueurScenario(s) === f.longueur));
   }
 
   function mettreAJourCompte() {
     const liste = bassin();
-    const perso = liste.filter((s) => s.origine === 'personnel').length;
+    const personnelles = liste.filter((s) => s.personnelle).length;
+    const importes = liste.filter((s) => s.origine === 'personnel').length;
+    const details = [
+      personnelles ? pluriel(personnelles, 'question personnelle', 'questions personnelles') : null,
+      importes ? pluriel(importes, 'importé', 'importés') : null,
+    ].filter(Boolean).join(' et ');
     compteFiltre.textContent = liste.length === 0
       ? 'Aucun scénario ne correspond à ces filtres.'
-      : `${pluriel(liste.length, 'scénario correspond', 'scénarios correspondent')} à tes filtres${perso ? ` (dont ${pluriel(perso, 'personnel', 'personnels')})` : ''}.`;
+      : `${pluriel(liste.length, 'scénario correspond', 'scénarios correspondent')} à tes filtres${details ? `, dont ${details}` : ''}.`;
     btnTirer.disabled = liste.length === 0;
     btnSerie.disabled = liste.length === 0;
     preferences.modifier({ filtres: lireFiltres() });
@@ -166,14 +177,23 @@
   }
 
   // Sans filtre de format, la série mélange 2 scénarios vidéo et 3 écrits, comme le format de référence.
+  // Avec les questions personnelles activées, elle en contient une ou deux : le reste est fait de mises en situation.
   function choisirSerie() {
+    const { type } = lireFiltres();
     const liste = bassin();
-    if (lireFiltres().type) return melanger(liste).slice(0, TAILLE_SERIE);
-    const choix = [
-      ...melanger(liste.filter((s) => s.type === 'video')).slice(0, 2),
-      ...melanger(liste.filter((s) => s.type === 'ecrit')).slice(0, 3),
-    ];
-    if (choix.length < TAILLE_SERIE) choix.push(...melanger(liste.filter((s) => !choix.includes(s))).slice(0, TAILLE_SERIE - choix.length));
+    const choix = [];
+    const ajouter = (candidats, nombre) => {
+      choix.push(...melanger(candidats.filter((s) => !choix.includes(s))).slice(0, Math.max(0, nombre)));
+    };
+    const manque = (format, nombre) => nombre - choix.filter((s) => s.type === format).length;
+    ajouter(liste.filter((s) => s.personnelle), 1 + Math.round(Math.random()));
+    const situations = liste.filter((s) => !s.personnelle);
+    if (!type) {
+      ajouter(situations.filter((s) => s.type === 'video'), manque('video', 2));
+      ajouter(situations.filter((s) => s.type === 'ecrit'), manque('ecrit', 3));
+    }
+    ajouter(situations, TAILLE_SERIE - choix.length);
+    ajouter(liste, TAILLE_SERIE - choix.length);
     return melanger(choix);
   }
 
@@ -486,7 +506,7 @@
             },
           }, icone('fleche', 16), `S’exercer en ${s.nom}`))))
         : el('p', { class: 'aide' }, 'Aucune réponse pour le moment. Commence par la question du jour ou tire un scénario.'));
-    zoneProgres.replaceChildren(
+    remplir(zoneProgres,
       tuiles,
       blocSuggestions,
       liste.length ? graphiquePratique(stats) : null,
@@ -499,10 +519,10 @@
   function rendreImport() {
     const perso = scenariosPersonnels();
     comptePerso.textContent = perso.length
-      ? `${pluriel(perso.length, 'scénario personnel importé', 'scénarios personnels importés')} dans ce navigateur.`
-      : 'Aucun scénario personnel importé pour le moment.';
+      ? `${pluriel(perso.length, 'scénario importé', 'scénarios importés')} dans ce navigateur.`
+      : 'Aucun scénario importé pour le moment.';
     btnSupprimerPerso.disabled = perso.length === 0;
-    filtrePerso.disabled = perso.length === 0;
+    filtrePerso.closest('label').hidden = perso.length === 0; // rien à inclure tant que rien n'est importé
   }
 
   async function lireJson(fichier) {
@@ -582,7 +602,7 @@
     if (!window.confirm('Supprimer tous tes scénarios importés de ce navigateur? Tes réponses restent dans l’historique.')) return;
     stockage.supprimer('scenarios-perso');
     resultatImport.className = 'alerte alerte-info';
-    resultatImport.replaceChildren(el('p', {}, 'Scénarios personnels supprimés.'));
+    resultatImport.replaceChildren(el('p', {}, 'Scénarios importés supprimés.'));
     rendreImport();
     mettreAJourCompte();
   });
@@ -595,7 +615,7 @@
     annoncer('Historique effacé.');
   });
 
-  [filtreCompetence, filtreType, filtreLongueur, filtrePerso].forEach((champ) => champ.addEventListener('change', mettreAJourCompte));
+  [filtreCompetence, filtreType, filtreLongueur, filtrePersonnelles, filtrePerso].forEach((champ) => champ.addEventListener('change', mettreAJourCompte));
   document.addEventListener('casper:historique', () => {
     rendreProgres();
     rendreImport();

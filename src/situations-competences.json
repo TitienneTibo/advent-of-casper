@@ -1,0 +1,595 @@
+[
+  {
+    "id": "c01",
+    "texte": "Ton équipe de quatre doit remettre un rapport vendredi. Depuis deux semaines, Inès fait presque tout : elle rédige la nuit, réécrit le travail des autres et refuse l’aide qu’on lui offre, parce que « ce sera plus vite fait ». Les deux autres ont cessé de proposer des idées. Hier, Inès t’a écrit à 2 h du matin qu’elle n’en pouvait plus.",
+    "presentes": [
+      { "competence": "collaboration", "indice": "refuse l’aide qu’on lui offre", "pourquoi": "Le travail n’est plus partagé et les autres se retirent. L’enjeu est de redonner une place à chacun, pas seulement de finir le rapport." },
+      { "competence": "empathie", "indice": "elle n’en pouvait plus", "pourquoi": "Inès est à bout. Avant de parler de tâches, il faut reconnaître ce qu’elle vit." }
+    ],
+    "defendables": [
+      { "competence": "communication", "pourquoi": "Il faudra une conversation franche avec Inès, puis avec toute l’équipe." },
+      { "competence": "résolution de problèmes", "pourquoi": "Il reste peu de temps pour redistribuer le travail." }
+    ]
+  },
+  {
+    "id": "c02",
+    "texte": "Tu gères l’horaire de la patinoire extérieure de ton quartier. Un groupe d’adultes y joue au hockey tous les soirs et occupe toute la glace. Des parents te disent que leurs enfants n’ont plus nulle part où apprendre à patiner. Les joueurs répondent qu’ils étaient là les premiers et qu’ils déneigent la glace eux-mêmes.",
+    "presentes": [
+      { "competence": "équité", "indice": "leurs enfants n’ont plus nulle part où apprendre à patiner", "pourquoi": "Un groupe profite d’un bien commun pendant qu’un autre en est exclu. Une décision juste tient compte des besoins de tous, pas seulement de qui est arrivé en premier." },
+      { "competence": "résolution de problèmes", "indice": "occupe toute la glace", "pourquoi": "Une seule glace et des besoins incompatibles au même moment : il faut chercher un partage réaliste des heures ou de l’espace." }
+    ],
+    "defendables": [
+      { "competence": "communication", "pourquoi": "Tu devras expliquer ta décision aux deux groupes." },
+      { "competence": "collaboration", "pourquoi": "Les joueurs entretiennent la glace : la solution gagne à être construite avec eux." }
+    ]
+  },
+  {
+    "id": "c03",
+    "texte": "Une lettre t’annonce que ta candidature au programme que tu vises depuis trois ans est refusée. Tes notes étaient bonnes, mais ton entrevue a mal tourné. Ta conseillère te propose de réessayer l’an prochain, après des entrevues de pratique. Tu hésites : tu te demandes si tu tiens vraiment à ce métier ou si tu voulais surtout réussir.",
+    "presentes": [
+      { "competence": "résilience", "indice": "ta candidature au programme que tu vises depuis trois ans est refusée", "pourquoi": "C’est un échec réel. On s’intéresse à la façon de l’encaisser, d’en tirer quelque chose et de repartir." },
+      { "competence": "motivation", "indice": "si tu tiens vraiment à ce métier ou si tu voulais surtout réussir", "pourquoi": "Tu examines ce qui te pousse : l’intérêt pour le métier ou le besoin de réussir. C’est ce qui dira si une autre année d’efforts en vaut la peine." }
+    ],
+    "defendables": [
+      { "competence": "conscience de soi", "pourquoi": "Comprendre pourquoi l’entrevue a mal tourné demande un regard honnête sur toi." }
+    ]
+  },
+  {
+    "id": "c04",
+    "texte": "En révisant ta copie d’examen, tu vois que la chargée de cours a compté deux fois la même section. Sans ces points, tu passes sous la note exigée pour garder ta bourse. Personne d’autre n’a vu l’erreur. C’est sa première session comme enseignante, et elle t’a déjà confié qu’elle craint de ne pas être réengagée.",
+    "presentes": [
+      { "competence": "éthique", "indice": "Personne d’autre n’a vu l’erreur", "pourquoi": "Rien ne t’oblige à parler, et ton silence t’avantage. C’est sans témoin que l’honnêteté se mesure." },
+      { "competence": "empathie", "indice": "elle craint de ne pas être réengagée", "pourquoi": "La façon de signaler l’erreur compte : tu peux tenir compte de son inquiétude et lui en parler directement, plutôt que de l’exposer." }
+    ],
+    "defendables": [
+      { "competence": "communication", "pourquoi": "Il faut trouver les mots pour signaler l’erreur sans l’accuser." },
+      { "competence": "résilience", "pourquoi": "Perdre la bourse serait un coup dur à surmonter." }
+    ]
+  },
+  {
+    "id": "c05",
+    "texte": "Tu commences un emploi à l’accueil d’un hôtel. Un soir tranquille, une collègue plus ancienne t’explique qu’elle laisse sonner le téléphone « quand le patron n’est pas là » et te fait signe de venir regarder une série avec elle. Un client attend au comptoir. Tu ne veux pas te la mettre à dos dès ta première semaine.",
+    "presentes": [
+      { "competence": "professionnalisme", "indice": "quand le patron n’est pas là", "pourquoi": "Un travail bien fait ne dépend pas de la surveillance. Servir le client et répondre au téléphone, c’est le rôle même de l’accueil." },
+      { "competence": "communication", "indice": "Tu ne veux pas te la mettre à dos", "pourquoi": "Il faut dire non et retourner au client sans faire la morale à ta collègue. Le ton et les mots choisis comptent." }
+    ],
+    "defendables": [
+      { "competence": "éthique", "pourquoi": "Recevoir une paie sans faire son travail pose aussi une question d’honnêteté." }
+    ]
+  },
+  {
+    "id": "c06",
+    "texte": "En réunion, Malik présente son plan. Tu l’interromps trois fois pour corriger des détails, et il finit par se taire. Plus tard, une collègue te dit que tu as parlé d’un ton cassant. Ta première réaction est de te défendre. Puis tu réalises que ta mauvaise humeur venait d’ailleurs : tu aurais voulu présenter le plan toi-même.",
+    "presentes": [
+      { "competence": "conscience de soi", "indice": "ta mauvaise humeur venait d’ailleurs", "pourquoi": "Tu reconnais l’émotion qui a dicté ta conduite, une pointe de jalousie, et son effet sur un collègue. C’est le cœur de la conscience de soi." },
+      { "competence": "communication", "indice": "tu as parlé d’un ton cassant", "pourquoi": "Le problème n’est pas ce que tu as dit, mais la façon de le dire. Il reste à réparer l’échange avec Malik." }
+    ],
+    "defendables": [
+      { "competence": "collaboration", "pourquoi": "Malik s’est tu : l’équipe perd ses idées." },
+      { "competence": "professionnalisme", "pourquoi": "Interrompre un collègue en réunion touche aussi la conduite attendue au travail." }
+    ]
+  },
+  {
+    "id": "c07",
+    "texte": "Ta troupe de théâtre amateur monte une pièce. Les décisions se prennent après les répétitions, dans un bar où Yasmina, qui a deux jeunes enfants, ne peut jamais aller. Elle apprend par hasard que sa scène a été coupée. Le metteur en scène soupire : « On n’allait quand même pas attendre après elle. » La troupe a besoin de tout le monde pour la première.",
+    "presentes": [
+      { "competence": "équité", "indice": "dans un bar où Yasmina, qui a deux jeunes enfants, ne peut jamais aller", "pourquoi": "La façon de décider exclut toujours la même personne, même si ce n’est pas voulu. C’est le processus qui est injuste, pas seulement le résultat." },
+      { "competence": "communication", "indice": "Elle apprend par hasard que sa scène a été coupée", "pourquoi": "Une décision qui la touche ne lui a pas été annoncée. L’information circule mal." },
+      { "competence": "collaboration", "indice": "La troupe a besoin de tout le monde pour la première", "pourquoi": "Le but est commun : sans la participation et la confiance de chacun, le projet en souffre." }
+    ],
+    "defendables": [
+      { "competence": "empathie", "pourquoi": "On peut imaginer ce que Yasmina ressent en l’apprenant de cette façon." }
+    ]
+  },
+  {
+    "id": "c08",
+    "texte": "Tu corriges des examens comme auxiliaire d’enseignement. Dans la pile, tu tombes sur la copie de ton coloc, à un point de la note de passage. Le guide de correction laisse une marge d’interprétation. Les consignes demandent de signaler tout lien avec une personne inscrite au cours, mais la professeure, débordée, ne veut plus de questions avant lundi.",
+    "presentes": [
+      { "competence": "éthique", "indice": "la copie de ton coloc, à un point de la note de passage", "pourquoi": "Tu es en conflit d’intérêts : même avec de bonnes intentions, ton jugement pourrait favoriser un proche." },
+      { "competence": "professionnalisme", "indice": "Les consignes demandent de signaler tout lien", "pourquoi": "Ton rôle vient avec une règle claire. La suivre, même quand c’est malcommode, protège la crédibilité de la correction." }
+    ],
+    "defendables": [
+      { "competence": "équité", "pourquoi": "Un coup de pouce à ton coloc serait injuste envers les autres copies." },
+      { "competence": "conscience de soi", "pourquoi": "Admettre que ton jugement peut être biaisé demande de la lucidité." }
+    ]
+  },
+  {
+    "id": "c09",
+    "texte": "Tu joues du violon depuis l’âge de six ans et tu prépares un concours national. Depuis quelques mois, tu pratiques sans plaisir, surtout pour ne pas décevoir tes parents. Un ami te demande ce qui se passerait si tu arrêtais. Tu ne sais pas quoi répondre, et c’est ce qui te dérange le plus.",
+    "presentes": [
+      { "competence": "motivation", "indice": "surtout pour ne pas décevoir tes parents", "pourquoi": "La source de l’effort a changé : tu ne joues plus pour toi. Il faut retrouver ce qui te donne envie de continuer, ou d’arrêter." },
+      { "competence": "conscience de soi", "indice": "Tu ne sais pas quoi répondre, et c’est ce qui te dérange le plus", "pourquoi": "Tu remarques un malaise et tu cherches à le comprendre. Nommer ce que tu ressens est la première étape." }
+    ],
+    "defendables": [
+      { "competence": "communication", "pourquoi": "Une conversation honnête avec tes parents pourrait suivre." },
+      { "competence": "résilience", "pourquoi": "Traverser une perte d’élan juste avant un concours demande de s’ajuster." }
+    ]
+  },
+  {
+    "id": "c10",
+    "texte": "Tu organises le transport de trente élèves vers une compétition de robotique. À 6 h, la compagnie t’appelle : l’autobus est en panne et aucun autre n’est libre avant midi. La compétition commence à 9 h, à une heure de route. Dans le stationnement, des parents posent des questions et les rumeurs circulent déjà.",
+    "presentes": [
+      { "competence": "résolution de problèmes", "indice": "l’autobus est en panne et aucun autre n’est libre avant midi", "pourquoi": "Un imprévu, peu de temps, plusieurs contraintes : il faut établir les priorités et comparer des options réalistes." },
+      { "competence": "communication", "indice": "les rumeurs circulent déjà", "pourquoi": "Des parents et des élèves attendent une information claire. Se taire laisserait l’inquiétude grandir." }
+    ],
+    "defendables": [
+      { "competence": "collaboration", "pourquoi": "Des parents qui ont une voiture pourraient faire partie de la solution." },
+      { "competence": "professionnalisme", "pourquoi": "Tu as la charge d’un groupe : garder ton calme fait partie du rôle." }
+    ]
+  },
+  {
+    "id": "c11",
+    "texte": "Ta grand-mère vient d’emménager dans une résidence. Au téléphone, elle dit que tout va bien, mais elle répond par des mots courts et ne sort presque pas de sa chambre. Ta mère te demande de lui dire de faire un effort pour rencontrer des gens. Quand tu arrives, elle regarde des photos de son ancienne maison.",
+    "presentes": [
+      { "competence": "empathie", "indice": "elle regarde des photos de son ancienne maison", "pourquoi": "Elle vit un deuil : celui de sa maison et de ses habitudes. Il faut le voir et l’accueillir avant de proposer des solutions." },
+      { "competence": "communication", "indice": "elle dit que tout va bien, mais elle répond par des mots courts", "pourquoi": "Ses mots et son attitude ne disent pas la même chose. Écouter, poser des questions ouvertes et choisir le bon moment comptent plus que les conseils." }
+    ],
+    "defendables": [
+      { "competence": "résilience", "pourquoi": "Ta grand-mère doit s’adapter à un grand changement." }
+    ]
+  },
+  {
+    "id": "c12",
+    "texte": "À ton premier stage, ta superviseure te remet une évaluation sévère : tu vas trop vite, tu n’écoutes pas assez et tu n’admets pas tes erreurs. Tu passes la soirée à la trouver injuste. Le lendemain, en relisant ses notes, tu reconnais deux situations précises. Il te reste cinq semaines de stage.",
+    "presentes": [
+      { "competence": "conscience de soi", "indice": "tu reconnais deux situations précises", "pourquoi": "Tu passes de la défensive à un regard honnête sur tes comportements." },
+      { "competence": "résilience", "indice": "Il te reste cinq semaines de stage", "pourquoi": "La critique fait mal, mais il faut continuer. On regarde comment tu te relèves et ce que tu changes." }
+    ],
+    "defendables": [
+      { "competence": "professionnalisme", "pourquoi": "Accueillir la rétroaction et s’ajuster fait partie des attentes en stage." },
+      { "competence": "communication", "pourquoi": "On te reproche justement de ne pas assez écouter." }
+    ]
+  },
+  {
+    "id": "c13",
+    "texte": "Tu fais partie du comité qui attribue les logements d’une coopérative d’habitation. La liste d’attente compte quarante familles. Le président propose de faire passer son neveu en premier : « C’est un bon gars, il va s’impliquer. » Il ajoute qu’il vaut mieux ne pas l’écrire au procès-verbal.",
+    "presentes": [
+      { "competence": "équité", "indice": "La liste d’attente compte quarante familles", "pourquoi": "Quarante familles attendent leur tour selon les mêmes règles. Un passe-droit les désavantage toutes." },
+      { "competence": "éthique", "indice": "il vaut mieux ne pas l’écrire au procès-verbal", "pourquoi": "Vouloir cacher la décision montre qu’elle ne tient pas debout. Il y a conflit d’intérêts et manque de transparence." }
+    ],
+    "defendables": [
+      { "competence": "professionnalisme", "pourquoi": "Siéger à un comité vient avec des devoirs envers toute la coopérative." },
+      { "competence": "communication", "pourquoi": "S’opposer au président devant le comité demande du tact." }
+    ]
+  },
+  {
+    "id": "c14",
+    "texte": "Trois organismes du quartier veulent organiser une fête de Noël pour les familles. Chacun a réservé une salle, un traiteur et une date différente. Séparément, ils manquent de bénévoles. Ensemble, ils en auraient assez, mais chacun tient à sa formule. On te demande d’animer la rencontre de ce soir.",
+    "presentes": [
+      { "competence": "collaboration", "indice": "Ensemble, ils en auraient assez", "pourquoi": "Aucun groupe n’y arrive seul. Il faut amener chacun à céder un peu pour un but commun." },
+      { "competence": "résolution de problèmes", "indice": "Chacun a réservé une salle, un traiteur et une date différente", "pourquoi": "Il faut démêler les contraintes, trier ce qui peut bouger et bâtir un seul plan." }
+    ],
+    "defendables": [
+      { "competence": "communication", "pourquoi": "Ton rôle est d’animer : faire parler, reformuler, conclure." }
+    ]
+  },
+  {
+    "id": "c15",
+    "texte": "Tu travailles de nuit dans un centre pour jeunes. Un adolescent que tu aides depuis des mois t’envoie une demande d’ami sur ton compte personnel, puis t’écrit qu’il n’a confiance qu’en toi. Le code de conduite interdit les contacts privés. Tu remarques que tu penses à ses problèmes même pendant tes congés.",
+    "presentes": [
+      { "competence": "professionnalisme", "indice": "Le code de conduite interdit les contacts privés", "pourquoi": "Ton rôle a des limites qui protègent le jeune autant que toi. Les respecter, c’est aussi l’aider." },
+      { "competence": "conscience de soi", "indice": "tu penses à ses problèmes même pendant tes congés", "pourquoi": "Tu vois que la situation te touche plus que prévu. Le reconnaître te permet de demander de l’aide à temps." }
+    ],
+    "defendables": [
+      { "competence": "empathie", "pourquoi": "Il faut refuser sans qu’il se sente rejeté." },
+      { "competence": "éthique", "pourquoi": "Le lien de confiance avec un mineur impose une responsabilité particulière." }
+    ]
+  },
+  {
+    "id": "c16",
+    "texte": "Tu coordonnes un club de course pour débutants. En septembre, vous étiez vingt. En novembre, il fait noir à 17 h, il pleut, et vous êtes six. Les personnes qui restent disent venir surtout pour le groupe. Deux d’entre elles te demandent à quoi bon continuer jusqu’au printemps.",
+    "presentes": [
+      { "competence": "motivation", "indice": "à quoi bon continuer jusqu’au printemps", "pourquoi": "L’élan du début est passé. Il faut retrouver un but assez fort pour tenir pendant les mois difficiles." },
+      { "competence": "collaboration", "indice": "Les personnes qui restent disent venir surtout pour le groupe", "pourquoi": "C’est l’engagement des uns envers les autres qui fait tenir le projet. S’appuyer dessus est la meilleure piste." }
+    ],
+    "defendables": [
+      { "competence": "résilience", "pourquoi": "Le groupe traverse une période difficile et doit s’adapter." },
+      { "competence": "résolution de problèmes", "pourquoi": "Changer l’heure, le lieu ou l’objectif réglerait une partie du problème." }
+    ]
+  },
+  {
+    "id": "c17",
+    "texte": "Ta meilleure amie t’annonce, radieuse, qu’elle emménage avec son amoureux dans un mois. La veille, par hasard, tu as vu celui-ci embrasser quelqu’un d’autre. Il t’a demandé de ne rien dire et t’a promis que c’était terminé. Ton amie te demande ce que tu penses de son projet.",
+    "presentes": [
+      { "competence": "empathie", "indice": "radieuse", "pourquoi": "Ce que tu vas dire peut la blesser. Il faut se mettre à sa place avant de choisir comment l’aborder." },
+      { "competence": "éthique", "indice": "Il t’a demandé de ne rien dire", "pourquoi": "Tu dois choisir entre garder un secret et dire une vérité qui la concerne. Se taire est aussi un choix, avec des conséquences." },
+      { "competence": "communication", "indice": "Ton amie te demande ce que tu penses de son projet", "pourquoi": "La question est directe. Le moment, les mots et ce que tu sais vraiment comptent autant que la décision de parler." }
+    ],
+    "defendables": [
+      { "competence": "conscience de soi", "pourquoi": "Ce que tu penses déjà de lui pourrait teinter ton jugement." }
+    ]
+  },
+  {
+    "id": "c18",
+    "texte": "Tu vends des gâteaux faits maison. Deux jours avant ta plus grosse fin de semaine, un dégât d’eau détruit ta cuisine. L’assurance mettra des semaines à répondre. Il te reste douze commandes payées, le four de ta sœur et une cuisine communautaire ouverte seulement le samedi. Tu as pleuré ce matin, puis tu as sorti un carnet.",
+    "presentes": [
+      { "competence": "résolution de problèmes", "indice": "le four de ta sœur et une cuisine communautaire ouverte seulement le samedi", "pourquoi": "Les ressources sont limitées. Il faut trier les commandes, comparer les options et choisir un plan qui tient." },
+      { "competence": "résilience", "indice": "Tu as pleuré ce matin, puis tu as sorti un carnet", "pourquoi": "Tu encaisses le coup, puis tu te remets en action. C’est exactement ce que décrit la résilience." }
+    ],
+    "defendables": [
+      { "competence": "communication", "pourquoi": "Les clients qui ont payé doivent savoir à quoi s’attendre." },
+      { "competence": "professionnalisme", "pourquoi": "Tu as pris des engagements envers douze clients." }
+    ]
+  },
+  {
+    "id": "c19",
+    "texte": "Au service de garde où tu travailles, les parents paient dix dollars pour chaque retard. M. Diallo arrive en retard presque tous les jeudis : son quart à l’usine finit à l’heure de la fermeture. Il paie sans rien dire, mais tu l’as vu compter sa monnaie. Une collègue trouve que « les règles sont les règles ».",
+    "presentes": [
+      { "competence": "équité", "indice": "les règles sont les règles", "pourquoi": "La même règle ne pèse pas également sur tout le monde. L’équité demande parfois de l’ajuster, sans créer de passe-droit." },
+      { "competence": "empathie", "indice": "tu l’as vu compter sa monnaie", "pourquoi": "Il ne se plaint pas. Remarquer sa gêne et comprendre sa situation, c’est déjà de l’empathie." }
+    ],
+    "defendables": [
+      { "competence": "résolution de problèmes", "pourquoi": "Une entente pour le jeudi réglerait le problème à la source." },
+      { "competence": "professionnalisme", "pourquoi": "Tu ne peux pas changer la règle de ton propre chef : il faut en parler à la responsable." }
+    ]
+  },
+  {
+    "id": "c20",
+    "texte": "Tu es responsable de la sécurité dans un centre d’escalade. Dix minutes avant l’arrivée d’un groupe scolaire, tu vois que la date d’inspection de trois cordes est dépassée. Le propriétaire te dit de les utiliser quand même, parce qu’elles ont l’air neuves et que les autres sont au lavage. Vingt-cinq élèves enfilent déjà leur harnais.",
+    "presentes": [
+      { "competence": "professionnalisme", "indice": "la date d’inspection de trois cordes est dépassée", "pourquoi": "Tu as la charge de la sécurité. Appliquer les règles d’inspection, même sous pression, fait partie de ton travail." },
+      { "competence": "éthique", "indice": "Le propriétaire te dit de les utiliser quand même", "pourquoi": "On te demande de faire passer la commodité avant la sécurité d’élèves qui ne connaissent pas le risque." },
+      { "competence": "résolution de problèmes", "indice": "les autres sont au lavage", "pourquoi": "Il faut trouver tout de suite une activité sûre avec ce qui reste : moins de voies, des groupes plus petits ou un autre atelier." }
+    ],
+    "defendables": [
+      { "competence": "communication", "pourquoi": "Il faudra expliquer le changement à l’école et tenir tête au propriétaire." }
+    ]
+  },
+  {
+    "id": "c21",
+    "texte": "Ton frère t’appelle pour te raconter sa rupture. Tu sors d’une journée de douze heures et tu l’écoutes en faisant la vaisselle. Après dix minutes, tu lui dis : « Au moins, vous n’aviez pas d’enfants. » Un long silence suit. Tu te rends compte que tu voulais surtout que l’appel finisse.",
+    "presentes": [
+      { "competence": "empathie", "indice": "Au moins, vous n’aviez pas d’enfants", "pourquoi": "La phrase minimise sa peine. L’empathie demande d’accueillir ce qu’il ressent, pas de le consoler trop vite." },
+      { "competence": "conscience de soi", "indice": "tu voulais surtout que l’appel finisse", "pourquoi": "Tu remarques que ta fatigue a parlé à ta place. Le reconnaître permet de t’excuser, ou de proposer un meilleur moment." }
+    ],
+    "defendables": [
+      { "competence": "communication", "pourquoi": "Le message est mal passé : il faut revenir dessus." }
+    ]
+  },
+  {
+    "id": "c22",
+    "texte": "Tu apprends le français depuis un an pour t’inscrire en soins infirmiers. Tu viens d’échouer pour la deuxième fois au test de langue, à deux points près. Tu travailles le soir et tu étudies dans l’autobus. Sur ton frigo, tu as collé la photo de l’infirmière qui s’est occupée de ton père.",
+    "presentes": [
+      { "competence": "résilience", "indice": "Tu viens d’échouer pour la deuxième fois au test de langue", "pourquoi": "L’échec se répète. La question est de savoir comment tu ajustes ta préparation et comment tu repars." },
+      { "competence": "motivation", "indice": "tu as collé la photo de l’infirmière qui s’est occupée de ton père", "pourquoi": "Tu gardes sous les yeux la raison de tes efforts. C’est elle qui te fait avancer sans récompense immédiate." }
+    ],
+    "defendables": [
+      { "competence": "conscience de soi", "pourquoi": "Comprendre ce qui manque, à deux points près, demande une analyse honnête." }
+    ]
+  },
+  {
+    "id": "c23",
+    "texte": "Dans la cuisine du restaurant, la coutume est simple : la première personne qui finit aide les autres à fermer. Depuis un mois, Bastien range son poste, salue et part. Il rappelle que son contrat se termine à 22 h. Le reste de l’équipe sort vers 22 h 45. Ce soir, tu fermes avec lui.",
+    "presentes": [
+      { "competence": "collaboration", "indice": "la première personne qui finit aide les autres à fermer", "pourquoi": "L’équipe fonctionne sur l’entraide. Quand quelqu’un s’en retire, la charge retombe sur les autres." },
+      { "competence": "professionnalisme", "indice": "Il rappelle que son contrat se termine à 22 h", "pourquoi": "Où s’arrêtent les obligations de chacun? Les attentes du milieu et les heures payées doivent être claires et respectées." }
+    ],
+    "defendables": [
+      { "competence": "équité", "pourquoi": "Les mêmes personnes finissent toujours plus tard, peut-être sans être payées." },
+      { "competence": "communication", "pourquoi": "Rien n’indique que quelqu’un en a parlé avec Bastien." }
+    ]
+  },
+  {
+    "id": "c24",
+    "texte": "Ton cégep annonce que les cours du soir se donneront en ligne seulement. Dans le groupe de discussion, tout le monde se réjouit. En privé, Sandrine t’écrit qu’elle n’a pas Internet à la maison et qu’elle n’ose pas le dire. Tu représentes ton groupe à la rencontre de demain.",
+    "presentes": [
+      { "competence": "équité", "indice": "elle n’a pas Internet à la maison", "pourquoi": "Une mesure pratique pour la majorité laisse des personnes de côté. L’équité, c’est vérifier qui ne peut pas suivre." },
+      { "competence": "communication", "indice": "elle n’ose pas le dire", "pourquoi": "Tu peux présenter le problème sans la nommer. Savoir quoi dire, et quoi garder pour toi, est au centre de ton rôle." }
+    ],
+    "defendables": [
+      { "competence": "empathie", "pourquoi": "Comprendre sa gêne t’aide à choisir comment agir." },
+      { "competence": "éthique", "pourquoi": "Elle s’est confiée à toi : sa vie privée est en jeu." }
+    ]
+  },
+  {
+    "id": "c25",
+    "texte": "Votre documentaire étudiant doit être présenté ce soir. Hier, le disque dur a lâché : la moitié du montage est perdue. Camille est en larmes, Théo cherche à qui la faute. Quelqu’un propose une version courte, avec des extraits et une discussion. Il vous reste dix heures et quatre ordinateurs.",
+    "presentes": [
+      { "competence": "résilience", "indice": "la moitié du montage est perdue", "pourquoi": "Le projet prévu n’existe plus. Il faut accepter la perte et s’adapter vite." },
+      { "competence": "collaboration", "indice": "Théo cherche à qui la faute", "pourquoi": "Chercher un coupable divise l’équipe au moment où elle doit se répartir le travail." }
+    ],
+    "defendables": [
+      { "competence": "résolution de problèmes", "pourquoi": "La version courte est une solution réaliste à évaluer." },
+      { "competence": "empathie", "pourquoi": "Camille est en larmes : son état compte aussi." }
+    ]
+  },
+  {
+    "id": "c26",
+    "texte": "Tu vends des abonnements dans un centre sportif pour payer tes études. Ta prime dépend du nombre de contrats signés. Une dame t’explique qu’elle veut surtout marcher un peu après une opération au genou. Le forfait de base lui suffirait, mais seul l’abonnement de deux ans te ferait atteindre ton objectif du mois.",
+    "presentes": [
+      { "competence": "motivation", "indice": "Ta prime dépend du nombre de contrats signés", "pourquoi": "Une récompense peut pousser à mal agir. Il faut se demander ce qui guide vraiment ton travail." },
+      { "competence": "éthique", "indice": "Le forfait de base lui suffirait", "pourquoi": "Ce qui t’avantage n’est pas ce qui lui convient. Lui cacher l’option adaptée reviendrait à profiter de sa confiance." }
+    ],
+    "defendables": [
+      { "competence": "professionnalisme", "pourquoi": "Bien conseiller la clientèle fait partie du métier." },
+      { "competence": "empathie", "pourquoi": "Elle se remet d’une opération et cherche quelque chose de simple." }
+    ]
+  },
+  {
+    "id": "c27",
+    "texte": "Tu aides à choisir une personne pour un emploi d’été. Deux candidatures se valent, mais tu penches vers Félix sans trop savoir pourquoi. En relisant tes notes, tu vois que tu as écrit « vient du même village que moi » et que tu as posé à Amina des questions que tu n’as pas posées à Félix.",
+    "presentes": [
+      { "competence": "conscience de soi", "indice": "tu penches vers Félix sans trop savoir pourquoi", "pourquoi": "Tu interroges ta préférence au lieu de t’y fier. Repérer son propre biais est un signe de conscience de soi." },
+      { "competence": "équité", "indice": "tu as posé à Amina des questions que tu n’as pas posées à Félix", "pourquoi": "Les deux personnes n’ont pas eu la même chance de se faire valoir. Une évaluation juste repose sur les mêmes critères." }
+    ],
+    "defendables": [
+      { "competence": "professionnalisme", "pourquoi": "Un processus de sélection demande de la rigueur." },
+      { "competence": "éthique", "pourquoi": "Laisser un lien personnel influencer une embauche pose un problème d’intégrité." }
+    ]
+  },
+  {
+    "id": "c28",
+    "texte": "Tu travailles au comptoir d’une bibliothèque. Un mardi soir, le système informatique tombe en panne et une file se forme. Certaines personnes rapportent des livres, d’autres veulent en emprunter, une dame doit imprimer un document pour le lendemain matin. Ta responsable ne répond pas. Un usager te lance que « c’est toujours pareil ici ».",
+    "presentes": [
+      { "competence": "résolution de problèmes", "indice": "le système informatique tombe en panne et une file se forme", "pourquoi": "Il faut improviser une méthode, par exemple noter les prêts à la main, et traiter d’abord ce qui presse." },
+      { "competence": "professionnalisme", "indice": "c’est toujours pareil ici", "pourquoi": "Rester calme et courtois devant un reproche, tout en représentant bien ton milieu, fait partie du rôle." }
+    ],
+    "defendables": [
+      { "competence": "communication", "pourquoi": "Expliquer la panne et le délai aide les gens à patienter." },
+      { "competence": "résilience", "pourquoi": "La soirée demande de garder ton sang-froid sous pression." }
+    ]
+  },
+  {
+    "id": "c29",
+    "texte": "Ton coéquipier Noah a raté le tir qui aurait qualifié l’équipe. Depuis, il ne vient plus aux entraînements et répond seulement « ça va » à tes messages. Certains disent qu’il boude. Il y a deux ans, une erreur semblable t’avait fait abandonner un sport que tu aimais.",
+    "presentes": [
+      { "competence": "empathie", "indice": "Certains disent qu’il boude", "pourquoi": "Le jugement est rapide. L’empathie consiste à voir la honte ou la peine derrière le silence." },
+      { "competence": "résilience", "indice": "une erreur semblable t’avait fait abandonner un sport que tu aimais", "pourquoi": "Il s’agit de voir comment on se relève d’un échec public, et comment on aide quelqu’un à le faire." }
+    ],
+    "defendables": [
+      { "competence": "communication", "pourquoi": "Il faut trouver comment l’approcher malgré ses réponses courtes." },
+      { "competence": "conscience de soi", "pourquoi": "Ton souvenir t’aide à comprendre, mais son vécu n’est pas forcément le tien." }
+    ]
+  },
+  {
+    "id": "c30",
+    "texte": "Au travail, tu envoies des messages très courts parce que tu veux aller vite. Deux collègues croient que tu leur en veux et ont commencé à régler des dossiers sans toi. Tu l’apprends par ta cheffe. Ta première réaction est de te dire que les autres sont trop sensibles.",
+    "presentes": [
+      { "competence": "communication", "indice": "tu envoies des messages très courts", "pourquoi": "Le message reçu n’est pas celui que tu voulais envoyer. Le ton se perd à l’écrit." },
+      { "competence": "collaboration", "indice": "ont commencé à régler des dossiers sans toi", "pourquoi": "Le malentendu brise le travail d’équipe : l’information ne circule plus." },
+      { "competence": "conscience de soi", "indice": "te dire que les autres sont trop sensibles", "pourquoi": "Tu te défends avant de regarder ta part. Reconnaître l’effet de tes habitudes est le vrai enjeu." }
+    ],
+    "defendables": [
+      { "competence": "professionnalisme", "pourquoi": "La façon d’écrire à ses collègues fait partie de la conduite au travail." }
+    ]
+  },
+  {
+    "id": "c31",
+    "texte": "Tu fais du bénévolat dans un musée. On t’avait promis d’animer des visites, mais depuis un mois tu classes des boîtes au sous-sol. Personne ne vérifie ton travail. Un samedi, tes amis t’invitent à la montagne : tu pourrais dire que tu es malade.",
+    "presentes": [
+      { "competence": "motivation", "indice": "depuis un mois tu classes des boîtes au sous-sol", "pourquoi": "La tâche n’est pas celle que tu espérais. Qu’est-ce qui te donne une raison de la faire, et de bien la faire?" },
+      { "competence": "professionnalisme", "indice": "Personne ne vérifie ton travail", "pourquoi": "Un engagement tient même quand il est bénévole et sans surveillance." }
+    ],
+    "defendables": [
+      { "competence": "éthique", "pourquoi": "Prétendre être malade serait un mensonge." },
+      { "competence": "communication", "pourquoi": "Rappeler la promesse et dire ce que tu aimerais faire peut débloquer la situation." }
+    ]
+  },
+  {
+    "id": "c32",
+    "texte": "Pour un travail sur la sécurité routière, tu interviewes ton oncle, qui a déjà causé un accident. Il te raconte tout, puis te demande de ne pas utiliser un passage. C’est le plus fort de l’entrevue. Tu te surprends à chercher une raison de l’inclure quand même, parce que tu vises la meilleure note.",
+    "presentes": [
+      { "competence": "éthique", "indice": "te demande de ne pas utiliser un passage", "pourquoi": "Il retire son consentement pour une partie de son récit. Sa volonté passe avant l’intérêt du travail." },
+      { "competence": "conscience de soi", "indice": "Tu te surprends à chercher une raison de l’inclure quand même", "pourquoi": "Tu vois ton ambition influencer ton raisonnement. Cette lucidité t’évite de te justifier après coup." }
+    ],
+    "defendables": [
+      { "competence": "empathie", "pourquoi": "Raconter cet accident lui a sûrement coûté." },
+      { "competence": "communication", "pourquoi": "Tu peux lui demander ce qu’il accepterait de partager." }
+    ]
+  },
+  {
+    "id": "c33",
+    "texte": "Tu travailles au comptoir d’une gare d’autobus. Une femme qui parle peu français a raté sa correspondance avec son bébé, et le prochain départ est demain matin. Elle pleure et répète un mot que tu ne comprends pas. La gare ferme dans une heure.",
+    "presentes": [
+      { "competence": "empathie", "indice": "Elle pleure", "pourquoi": "Elle est seule, le soir, avec un bébé. La rassurer fait partie de l’aide." },
+      { "competence": "communication", "indice": "répète un mot que tu ne comprends pas", "pourquoi": "Sans langue commune, il faut trouver un autre moyen : une application de traduction, un dessin, une personne qui parle sa langue." },
+      { "competence": "résolution de problèmes", "indice": "La gare ferme dans une heure", "pourquoi": "Un endroit où dormir, un billet, une personne à joindre : il faut établir les priorités et agir vite." }
+    ],
+    "defendables": [
+      { "competence": "professionnalisme", "pourquoi": "Il faut savoir jusqu’où va ton rôle et qui appeler." }
+    ]
+  },
+  {
+    "id": "c34",
+    "texte": "Après ta première session à l’université, tu as deux échecs. Au secondaire, tu réussissais sans étudier. Tu dis à tout le monde que les cours sont mal donnés, mais tu sais que tu en as manqué la moitié. Ta conseillère te demande : « Qu’est-ce que tu veux faire de ta place ici? »",
+    "presentes": [
+      { "competence": "résilience", "indice": "tu as deux échecs", "pourquoi": "C’est un choc après des années de réussite facile. Il faut s’en relever et changer de méthode." },
+      { "competence": "conscience de soi", "indice": "tu sais que tu en as manqué la moitié", "pourquoi": "Derrière l’excuse, tu connais ta part de responsabilité. L’admettre est le point de départ." },
+      { "competence": "motivation", "indice": "Qu’est-ce que tu veux faire de ta place ici", "pourquoi": "La question porte sur tes raisons d’être là. Sans but clair, les bonnes habitudes ne tiendront pas." }
+    ],
+    "defendables": [
+      { "competence": "résolution de problèmes", "pourquoi": "Un plan concret devra suivre : horaire, aide, choix de cours." }
+    ]
+  },
+  {
+    "id": "c35",
+    "texte": "Vous êtes trois à partager une voiture achetée en commun. Léo, qui voyage pour son travail, manque presque chaque fois son tour d’entretien. Il offre de payer l’essence en échange. Ariane accepte, mais Kim trouve que l’argent ne devrait pas remplacer la participation. Vous voulez que l’entente tienne au moins deux ans.",
+    "presentes": [
+      { "competence": "équité", "indice": "l’argent ne devrait pas remplacer la participation", "pourquoi": "Qu’est-ce qu’un partage juste quand les contraintes diffèrent? Égal ne veut pas toujours dire identique." },
+      { "competence": "collaboration", "indice": "Vous voulez que l’entente tienne au moins deux ans", "pourquoi": "La solution doit convenir aux trois personnes, sinon elle ne durera pas." }
+    ],
+    "defendables": [
+      { "competence": "communication", "pourquoi": "Chacun doit pouvoir dire ce qui compte pour lui." },
+      { "competence": "résolution de problèmes", "pourquoi": "Plusieurs formules d’échange sont possibles." }
+    ]
+  },
+  {
+    "id": "c36",
+    "texte": "Tu enseignes la natation. Ce matin, un père a crié après toi devant tout le monde parce que son fils n’a pas réussi son niveau. Il se trompait sur les critères, mais tu as encore les mains qui tremblent. Ton prochain groupe, des tout-petits de quatre ans, arrive dans cinq minutes.",
+    "presentes": [
+      { "competence": "résilience", "indice": "tu as encore les mains qui tremblent", "pourquoi": "Il faut encaisser un moment difficile et retrouver ton calme rapidement." },
+      { "competence": "professionnalisme", "indice": "Ton prochain groupe, des tout-petits de quatre ans, arrive dans cinq minutes", "pourquoi": "Ces enfants ont besoin de toute ton attention, peu importe ce qui vient de se passer." }
+    ],
+    "defendables": [
+      { "competence": "conscience de soi", "pourquoi": "Reconnaître ton état et demander deux minutes de relais, c’est bien te connaître." },
+      { "competence": "empathie", "pourquoi": "Le père défendait peut-être un enfant très déçu." }
+    ]
+  },
+  {
+    "id": "c37",
+    "texte": "Tu fais partie du jury d’un concours de photo étudiant. La photo favorite montre une personne itinérante endormie sur un banc. Rien n’indique qu’elle a donné son accord. La semaine dernière, une autre photo a été disqualifiée pour la même raison. C’est toi qui devras annoncer la décision du jury.",
+    "presentes": [
+      { "competence": "éthique", "indice": "Rien n’indique qu’elle a donné son accord", "pourquoi": "La dignité et la vie privée d’une personne vulnérable sont en jeu, même si la photo est réussie." },
+      { "competence": "équité", "indice": "une autre photo a été disqualifiée pour la même raison", "pourquoi": "La même règle doit s’appliquer à tout le monde, y compris à la favorite." },
+      { "competence": "communication", "indice": "annoncer la décision du jury", "pourquoi": "Il faut expliquer la décision clairement et avec respect à quelqu’un qui croyait gagner." }
+    ],
+    "defendables": [
+      { "competence": "empathie", "pourquoi": "On peut se demander comment cette personne réagirait en voyant la photo affichée." }
+    ]
+  },
+  {
+    "id": "c38",
+    "texte": "Depuis deux ans, tu veux créer un jardin collectif derrière ton école. La direction vient enfin de dire oui, mais sans budget et avec un terrain plein de gravier. Ton équipe de départ a obtenu son diplôme. Il te reste une subvention à demander avant vendredi et une envie intacte.",
+    "presentes": [
+      { "competence": "résolution de problèmes", "indice": "sans budget et avec un terrain plein de gravier", "pourquoi": "Argent, terrain, équipe : il faut découper le projet en étapes et commencer par ce qui débloque le reste." },
+      { "competence": "motivation", "indice": "une envie intacte", "pourquoi": "Le projet te tient à cœur depuis deux ans. C’est cette envie qui te fait continuer malgré les obstacles." }
+    ],
+    "defendables": [
+      { "competence": "collaboration", "pourquoi": "Il faudra recruter et rassembler une nouvelle équipe." },
+      { "competence": "résilience", "pourquoi": "Repartir sans l’équipe de départ demande de s’adapter." }
+    ]
+  },
+  {
+    "id": "c39",
+    "texte": "Ta chorale prépare une pièce très difficile. Les meilleures voix s’ennuient, les débutants se découragent. La cheffe propose que chaque membre expérimenté aide un débutant, mais plusieurs répondent qu’ils sont venus chanter, pas enseigner. Le concert est dans deux mois et vous n’avez jamais chanté la pièce au complet.",
+    "presentes": [
+      { "competence": "motivation", "indice": "Les meilleures voix s’ennuient, les débutants se découragent", "pourquoi": "Chaque groupe a perdu son élan pour une raison différente. Il faut redonner un sens à l’effort des deux côtés." },
+      { "competence": "collaboration", "indice": "chaque membre expérimenté aide un débutant", "pourquoi": "Une chorale avance au rythme de l’ensemble : l’aide des plus forts profite à tous." }
+    ],
+    "defendables": [
+      { "competence": "communication", "pourquoi": "La proposition de la cheffe a été mal reçue : il faut mieux l’expliquer." },
+      { "competence": "équité", "pourquoi": "Demander toujours plus aux mêmes personnes peut sembler injuste." }
+    ]
+  },
+  {
+    "id": "c40",
+    "texte": "Tu travailles depuis un mois dans une unité de soins de longue durée. Cette semaine, une résidente que tu aimais beaucoup est morte. Tu dors mal, ta patience diminue et, hier, tu as oublié deux tâches. Une collègue te propose de prendre un quart supplémentaire demain. Tu as besoin de l’argent.",
+    "presentes": [
+      { "competence": "résilience", "indice": "une résidente que tu aimais beaucoup est morte", "pourquoi": "Tu traverses un deuil dans un milieu encore nouveau. Il faut trouver comment tenir et te remettre." },
+      { "competence": "conscience de soi", "indice": "Tu dors mal, ta patience diminue", "pourquoi": "Reconnaître tes signes de fatigue te permet de fixer une limite à temps." },
+      { "competence": "professionnalisme", "indice": "tu as oublié deux tâches", "pourquoi": "Des oublis peuvent toucher les résidents. Assurer des soins fiables, c’est aussi savoir refuser un quart quand tu n’es pas en état." }
+    ],
+    "defendables": [
+      { "competence": "communication", "pourquoi": "Il faut expliquer ton refus, ou parler de ton état à ta cheffe." }
+    ]
+  },
+  {
+    "id": "c41",
+    "texte": "Au café où tu travailles, les pourboires vont dans un pot commun, partagé à parts égales. L’équipe du comptoir trouve que Rosa, à la plonge, ne devrait pas y avoir droit, « parce que les clients ne la voient pas ». On te demande de trancher. Rosa ne sait pas que la question se pose.",
+    "presentes": [
+      { "competence": "équité", "indice": "parce que les clients ne la voient pas", "pourquoi": "Le service dépend aussi du travail invisible. Il faut se demander ce qui rend un partage juste." },
+      { "competence": "communication", "indice": "Rosa ne sait pas que la question se pose", "pourquoi": "Une décision qui touche son revenu se discute sans elle. Il faut l’informer et l’entendre avant de trancher." }
+    ],
+    "defendables": [
+      { "competence": "collaboration", "pourquoi": "L’équipe se divise entre l’avant et l’arrière du café." },
+      { "competence": "empathie", "pourquoi": "Il vaut la peine de se demander comment Rosa recevrait ce commentaire." }
+    ]
+  },
+  {
+    "id": "c42",
+    "texte": "Tu livres des repas à des personnes âgées. Le service prévoit cinq minutes par arrêt. M. Roy, ton dernier client, te retient chaque fois : il te montre ses plants de tomates et te parle de sa femme, morte au printemps. Si tu restes, tu rentres en retard, et un collègue attend le camion.",
+    "presentes": [
+      { "competence": "empathie", "indice": "te parle de sa femme, morte au printemps", "pourquoi": "Derrière la conversation, il y a un deuil et de la solitude. Le remarquer change la façon de passer ces cinq minutes." },
+      { "competence": "professionnalisme", "indice": "un collègue attend le camion", "pourquoi": "Tu as un horaire et des collègues qui comptent sur toi. Il faut respecter ton rôle et signaler le besoin à la bonne personne." }
+    ],
+    "defendables": [
+      { "competence": "résolution de problèmes", "pourquoi": "Un organisme d’accompagnement ou un autre trajet pourrait aider." },
+      { "competence": "communication", "pourquoi": "On peut mettre fin à la visite avec chaleur et clarté." }
+    ]
+  },
+  {
+    "id": "c43",
+    "texte": "Tu analyses les réponses d’un sondage sur la santé mentale des étudiants. On leur a promis l’anonymat. En ouvrant le fichier, tu vois que leur adresse courriel a été enregistrée à côté de chaque réponse. Le rapport est attendu demain. Une coéquipière propose d’effacer la colonne et de ne rien dire.",
+    "presentes": [
+      { "competence": "éthique", "indice": "On leur a promis l’anonymat", "pourquoi": "La promesse a été brisée, même sans mauvaise intention. Ces personnes ont droit à la protection de leurs réponses, et peut-être à une explication." },
+      { "competence": "résolution de problèmes", "indice": "leur adresse courriel a été enregistrée à côté de chaque réponse", "pourquoi": "Il faut limiter le risque tout de suite, comprendre l’origine de l’erreur et éviter qu’elle se répète." }
+    ],
+    "defendables": [
+      { "competence": "professionnalisme", "pourquoi": "Une erreur de ce genre se signale à la personne responsable." },
+      { "competence": "communication", "pourquoi": "Il faudra décider quoi dire, et à qui." }
+    ]
+  },
+  {
+    "id": "c44",
+    "texte": "Tu diriges le journal étudiant et tu réécris presque chaque article avant la publication, pour que tout soit à ton goût. Deux membres ont quitté l’équipe. En relisant un texte que tu viens de refaire au complet, tu constates que la première version était bonne, simplement différente de la tienne.",
+    "presentes": [
+      { "competence": "collaboration", "indice": "Deux membres ont quitté l’équipe", "pourquoi": "En prenant toute la place, tu prives les autres de la leur. Un projet commun demande de faire confiance." },
+      { "competence": "conscience de soi", "indice": "la première version était bonne, simplement différente de la tienne", "pourquoi": "Tu découvres ton besoin de tout contrôler. C’est le genre de constat qui permet de changer." }
+    ],
+    "defendables": [
+      { "competence": "communication", "pourquoi": "Donner des commentaires au lieu de réécrire aiderait l’équipe à progresser." }
+    ]
+  },
+  {
+    "id": "c45",
+    "texte": "Pendant un exposé, tu perds le fil et tu restes une longue minute sans parler. Quelques personnes rient. La semaine prochaine, tu dois présenter à nouveau. Ton enseignant te permet de remettre un travail écrit à la place. Tu sais que tu évites déjà toutes les occasions de parler devant un groupe.",
+    "presentes": [
+      { "competence": "résilience", "indice": "tu dois présenter à nouveau", "pourquoi": "Après un moment gênant, il faut décider de s’exposer de nouveau, avec une meilleure préparation." },
+      { "competence": "conscience de soi", "indice": "tu évites déjà toutes les occasions de parler devant un groupe", "pourquoi": "Tu reconnais une habitude qui te protège à court terme et te nuit à long terme." }
+    ],
+    "defendables": [
+      { "competence": "motivation", "pourquoi": "Ce que tu veux accomplir plus tard peut te donner une raison d’affronter cette peur." },
+      { "competence": "communication", "pourquoi": "Parler devant un groupe est aussi une habileté qui se travaille." }
+    ]
+  },
+  {
+    "id": "c46",
+    "texte": "Tu aides Zachary, 14 ans, en mathématiques. Il arrive en retard, soupire et répète que « ça sert à rien ». Sa mère, qui paie les séances, te demande des résultats. Aujourd’hui, il lâche à mi-voix que son grand frère a toujours eu de meilleures notes que lui.",
+    "presentes": [
+      { "competence": "motivation", "indice": "ça sert à rien", "pourquoi": "Zachary ne voit pas de raison de faire l’effort. Il faut l’aider à trouver un but qui compte pour lui." },
+      { "competence": "empathie", "indice": "son grand frère a toujours eu de meilleures notes que lui", "pourquoi": "Le découragement cache une comparaison douloureuse. La reconnaître peut lui donner envie de se confier." }
+    ],
+    "defendables": [
+      { "competence": "communication", "pourquoi": "Il faut parler à sa mère sans trahir la confidence." },
+      { "competence": "professionnalisme", "pourquoi": "On te paie pour aider, pas pour promettre des notes." }
+    ]
+  },
+  {
+    "id": "c47",
+    "texte": "Tu as passé l’été à recueillir des données pour une affiche scientifique. Le jour du dépôt, tu vois que ton nom n’y est pas. La doctorante parle d’un oubli et dit qu’il est trop tard. Deux personnes qui ont seulement relu le texte, elles, y figurent. Tu dois encore travailler avec cette équipe tout l’automne.",
+    "presentes": [
+      { "competence": "équité", "indice": "Deux personnes qui ont seulement relu le texte, elles, y figurent", "pourquoi": "Le mérite n’est pas attribué selon la contribution. Le même critère devrait valoir pour tout le monde." },
+      { "competence": "communication", "indice": "La doctorante parle d’un oubli", "pourquoi": "Il faut faire valoir ton travail avec calme et des faits, sans présumer de ses intentions." }
+    ],
+    "defendables": [
+      { "competence": "éthique", "pourquoi": "L’honnêteté scientifique exige de reconnaître le travail de chacun." },
+      { "competence": "résilience", "pourquoi": "C’est une déception à surmonter pour bien travailler cet automne." }
+    ]
+  },
+  {
+    "id": "c48",
+    "texte": "Tu animes le compte Instagram d’un refuge pour animaux. Un soir, en croyant utiliser ton compte, tu publies au nom du refuge une blague sur un politicien. Trois cents personnes la voient avant que tu l’effaces. La directrice n’en sait rien. Un donateur, lui, a fait une capture d’écran.",
+    "presentes": [
+      { "competence": "professionnalisme", "indice": "tu publies au nom du refuge une blague sur un politicien", "pourquoi": "Tu parles pour l’organisme. Son image et sa neutralité dépendent de ta rigueur." },
+      { "competence": "éthique", "indice": "La directrice n’en sait rien", "pourquoi": "Tu peux te taire ou assumer. Avouer une erreur que personne ne t’a reprochée demande de l’honnêteté." }
+    ],
+    "defendables": [
+      { "competence": "communication", "pourquoi": "Il faudra peut-être publier une mise au point et parler au donateur." },
+      { "competence": "résolution de problèmes", "pourquoi": "Il faut limiter les dégâts et éviter que ça se répète." }
+    ]
+  },
+  {
+    "id": "c49",
+    "texte": "Tu guides une randonnée entre amis. La neige a effacé le sentier et il reste deux heures de clarté. Tu as choisi ce chemin en disant que tu le connaissais par cœur. Une amie regarde la carte et suggère de rebrousser chemin. Tu sens que tu n’as pas envie d’admettre ton erreur.",
+    "presentes": [
+      { "competence": "résolution de problèmes", "indice": "La neige a effacé le sentier et il reste deux heures de clarté", "pourquoi": "Le temps, la météo et la carte obligent à comparer les options et à choisir la plus sûre." },
+      { "competence": "conscience de soi", "indice": "tu n’as pas envie d’admettre ton erreur", "pourquoi": "Ton orgueil peut mettre le groupe en danger. Le remarquer te permet de décider pour les bonnes raisons." }
+    ],
+    "defendables": [
+      { "competence": "collaboration", "pourquoi": "Décider avec le groupe vaut mieux qu’imposer ton choix." },
+      { "competence": "communication", "pourquoi": "Il faut annoncer le changement de plan sans créer de panique." }
+    ]
+  },
+  {
+    "id": "c50",
+    "texte": "Un nouveau collègue malentendant demande que les réunions soient sous-titrées et qu’une seule personne parle à la fois. L’outil est gratuit, mais quelques personnes trouvent que « ça casse le rythme ». Pendant la dernière rencontre, il a cessé de prendre des notes après dix minutes.",
+    "presentes": [
+      { "competence": "équité", "indice": "ça casse le rythme", "pourquoi": "Un petit effort de l’équipe lui donnerait la même chance de participer. L’équité, c’est adapter les conditions, pas baisser les attentes." },
+      { "competence": "collaboration", "indice": "il a cessé de prendre des notes après dix minutes", "pourquoi": "Une équipe qui perd la contribution d’un membre travaille moins bien. Les façons de faire doivent permettre à chacun de participer." }
+    ],
+    "defendables": [
+      { "competence": "empathie", "pourquoi": "On peut imaginer ce que représente une réunion impossible à suivre." },
+      { "competence": "communication", "pourquoi": "Des règles de parole claires aideraient tout le monde." }
+    ]
+  }
+]

@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.7",
+    "date": "2026-12-24",
+    "changements": [
+      "Nouvelle interface : menu à gauche, en-têtes illustrés, couleurs plus vives et textes plus gros. La taille s’ajuste toute seule à ton écran et à la fenêtre; Réglages > Affichage permet de la grossir ou de la réduire.",
+      "Mode clair ou sombre : un bouton dans le menu, ou le choix automatique selon ton ordinateur dans Réglages.",
+      "Nouvelle section Compétences : lis une courte situation et nomme les compétences du Casper qu’elle met en jeu, dans la liste ou de mémoire. La correction surligne les indices dans le texte et explique pourquoi. 50 situations originales.",
+      "Questions personnelles : dans Pratique illimitée, un interrupteur ajoute 33 questions sur toi (ta motivation, tes limites, tes échecs, tes valeurs…). Les consignes copiées pour Claude s’adaptent à ce type de question.",
+      "Décompte avant le Casper : les jours qui restent avant chaque séance officielle en français. Choisis la tienne, ou ajoute une autre date.",
+      "Sur un grand écran, la mise en situation reste affichée à côté des questions pendant que tu réponds.",
+      "Corrigé : le mot « null » n’apparaît plus sous une réponse terminée ni dans un historique vide."
+    ]
+  },
+  {
     "version": "1.6",
     "date": "2026-12-04",
     "changements": [

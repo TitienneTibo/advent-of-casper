@@ -1,0 +1,19 @@
+{
+  "cycle": "2026-2027",
+  "test": "Casper en français, programmes canadiens (Canada Casper 2, CSP-20200F)",
+  "verifie": "2026-12-23",
+  "page_officielle": "https://my.acuityinsights.app/dates-times?lang=fr",
+  "sources": [
+    "UQTR, Département sage-femme, « Examen Casper en français » : liste des séances 2026-2027 avec les heures",
+    "Université Laval, doctorat en médecine : séances du 5 novembre 2026 au 2 mars 2027",
+    "Université de Montréal, « L’examen Casper » : 18 février et 2 mars 2027 en français",
+    "Université de Sherbrooke, « Examen Casper » : 18 février 2027 à 20 h",
+    "Collège Lionel-Groulx, document sur l’examen Casper mis à jour en octobre 2026"
+  ],
+  "seances": [
+    { "date": "2026-12-06", "heure": "13:00" },
+    { "date": "2027-01-14", "heure": "20:00" },
+    { "date": "2027-02-18", "heure": "20:00" },
+    { "date": "2027-03-02", "heure": "20:00" }
+  ]
+}

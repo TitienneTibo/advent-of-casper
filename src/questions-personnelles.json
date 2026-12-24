@@ -1,0 +1,332 @@
+[
+  {
+    "id": "qp-01",
+    "type": "écrit",
+    "titre": "Ce qui te fait avancer",
+    "description": "Pense à un but qui compte pour toi en ce moment, dans tes études, au travail ou ailleurs.",
+    "questions": [
+      "Qu’est-ce qui te motive à l’atteindre? Donne un exemple concret qui le montre.",
+      "Que fais-tu les jours où cette motivation n’est pas là?"
+    ],
+    "competences": ["motivation", "conscience de soi"]
+  },
+  {
+    "id": "qp-02",
+    "type": "écrit",
+    "titre": "L’effort que personne n’a vu",
+    "description": "Pense à une tâche ou à un projet que tu as mené avec soin sans récompense ni reconnaissance.",
+    "questions": [
+      "Pourquoi y as-tu mis autant d’efforts?",
+      "Qu’est-ce que cela dit de ce qui compte pour toi?"
+    ],
+    "competences": ["motivation", "professionnalisme"]
+  },
+  {
+    "id": "qp-03",
+    "type": "vidéo",
+    "titre": "Le domaine que tu vises",
+    "description": "On te demande souvent pourquoi tu as choisi ton domaine, ou celui que tu vises.",
+    "questions": [
+      "Quelle expérience précise t’a donné envie d’y aller?",
+      "Qu’est-ce qui pourrait te faire douter de ce choix, et comment y réagirais-tu?"
+    ],
+    "competences": ["motivation", "résilience", "conscience de soi"]
+  },
+  {
+    "id": "qp-04",
+    "type": "écrit",
+    "titre": "Le plan qui a changé",
+    "description": "Pense à un projet important qui ne s’est pas passé comme prévu.",
+    "questions": [
+      "Comment as-tu réagi sur le moment, puis dans les semaines suivantes?",
+      "Qu’est-ce qui t’a permis de repartir?"
+    ],
+    "competences": ["résilience", "résolution de problèmes"]
+  },
+  {
+    "id": "qp-05",
+    "type": "vidéo",
+    "titre": "Tout en même temps",
+    "description": "Pense à une période où tu devais tout mener de front : études, travail, famille ou autre chose.",
+    "questions": [
+      "Comment as-tu choisi tes priorités?",
+      "Que ferais-tu autrement aujourd’hui?"
+    ],
+    "competences": ["résilience", "résolution de problèmes", "conscience de soi"]
+  },
+  {
+    "id": "qp-06",
+    "type": "écrit",
+    "titre": "Partir de zéro",
+    "description": "Pense à quelque chose que tu as dû apprendre, ou réapprendre, depuis le début.",
+    "questions": [
+      "Qu’est-ce qui a été le plus difficile, et comment as-tu continué?",
+      "Comment savais-tu que tu progressais?"
+    ],
+    "competences": ["résilience", "motivation"]
+  },
+  {
+    "id": "qp-07",
+    "type": "écrit",
+    "titre": "Une limite que tu connais",
+    "description": "Tout le monde a des limites, et les reconnaître n’est pas toujours facile.",
+    "questions": [
+      "Décris une de tes limites et une situation où elle s’est fait sentir.",
+      "Que fais-tu concrètement pour qu’elle ne nuise pas aux autres?"
+    ],
+    "competences": ["conscience de soi", "professionnalisme"]
+  },
+  {
+    "id": "qp-08",
+    "type": "écrit",
+    "titre": "Changer d’avis",
+    "description": "Pense à une opinion à laquelle tu tenais et que tu as fini par changer.",
+    "questions": [
+      "Qu’est-ce qui t’a fait changer d’avis?",
+      "Qu’est-ce que cette expérience t’a appris sur ta façon de juger?"
+    ],
+    "competences": ["conscience de soi", "équité"]
+  },
+  {
+    "id": "qp-09",
+    "type": "vidéo",
+    "titre": "La première impression",
+    "description": "Pense à une personne que tu avais mal jugée au départ.",
+    "questions": [
+      "Sur quoi reposait ton jugement?",
+      "Comment évites-tu de refaire la même erreur?"
+    ],
+    "competences": ["conscience de soi", "empathie", "équité"]
+  },
+  {
+    "id": "qp-10",
+    "type": "écrit",
+    "titre": "Être là pour quelqu’un",
+    "description": "Pense à un moment où une personne de ton entourage vivait quelque chose de difficile.",
+    "questions": [
+      "Comment as-tu su ce dont elle avait besoin?",
+      "Avec le recul, que referais-tu différemment?"
+    ],
+    "competences": ["empathie", "communication"]
+  },
+  {
+    "id": "qp-11",
+    "type": "écrit",
+    "titre": "Une réalité loin de la tienne",
+    "description": "Pense à une conversation avec quelqu’un dont la vie est très différente de la tienne.",
+    "questions": [
+      "Qu’as-tu compris que tu ne voyais pas avant?",
+      "En quoi cela a-t-il changé ta façon d’agir?"
+    ],
+    "competences": ["empathie", "conscience de soi"]
+  },
+  {
+    "id": "qp-12",
+    "type": "vidéo",
+    "titre": "Quand les mots manquent",
+    "description": "Il arrive qu’on ne trouve pas les mots devant la peine de quelqu’un.",
+    "questions": [
+      "Raconte une fois où cela t’est arrivé. Qu’as-tu fait?",
+      "Selon toi, qu’est-ce qui aide vraiment une personne dans ces moments-là?"
+    ],
+    "competences": ["empathie", "communication"]
+  },
+  {
+    "id": "qp-13",
+    "type": "écrit",
+    "titre": "Le malentendu",
+    "description": "Pense à un malentendu qui a eu des conséquences.",
+    "questions": [
+      "Quelle était ta part dans ce malentendu?",
+      "Comment l’avez-vous réglé, et que fais-tu maintenant pour l’éviter?"
+    ],
+    "competences": ["communication", "conscience de soi"]
+  },
+  {
+    "id": "qp-14",
+    "type": "écrit",
+    "titre": "Dire non",
+    "description": "Pense à une fois où tu as dû refuser une demande ou annoncer une mauvaise nouvelle.",
+    "questions": [
+      "Comment as-tu préparé ce que tu allais dire?",
+      "Comment la personne a-t-elle réagi, et qu’en as-tu retenu?"
+    ],
+    "competences": ["communication", "empathie"]
+  },
+  {
+    "id": "qp-15",
+    "type": "vidéo",
+    "titre": "Expliquer simplement",
+    "description": "Choisis un sujet que tu connais bien et que peu de gens comprennent.",
+    "questions": [
+      "Explique-le comme tu le ferais à une personne de douze ans.",
+      "Comment vérifies-tu que ton message a été compris?"
+    ],
+    "competences": ["communication"]
+  },
+  {
+    "id": "qp-16",
+    "type": "écrit",
+    "titre": "Ton rôle dans une équipe",
+    "description": "Pense à une équipe dont tu as fait partie, à l’école, au travail ou dans un sport.",
+    "questions": [
+      "Quel rôle y prenais-tu naturellement? Donne un exemple.",
+      "Raconte une fois où tu as dû sortir de ce rôle. Comment cela s’est-il passé?"
+    ],
+    "competences": ["collaboration", "conscience de soi"]
+  },
+  {
+    "id": "qp-17",
+    "type": "écrit",
+    "titre": "Travailler avec quelqu’un de difficile",
+    "description": "Pense à une personne avec qui tu as eu de la difficulté à travailler.",
+    "questions": [
+      "Qu’as-tu fait pour que le travail avance quand même?",
+      "Avec le recul, quelle était ta part dans cette difficulté?"
+    ],
+    "competences": ["collaboration", "professionnalisme", "conscience de soi"]
+  },
+  {
+    "id": "qp-18",
+    "type": "vidéo",
+    "titre": "Ton idée n’a pas été retenue",
+    "description": "Pense à une décision de groupe qui n’allait pas dans ton sens.",
+    "questions": [
+      "Comment as-tu réagi devant les autres?",
+      "As-tu appuyé la décision ensuite? Explique."
+    ],
+    "competences": ["collaboration", "résilience", "professionnalisme"]
+  },
+  {
+    "id": "qp-19",
+    "type": "écrit",
+    "titre": "Une règle injuste",
+    "description": "Pense à une règle qui te semblait injuste, pour toi ou pour quelqu’un d’autre.",
+    "questions": [
+      "Qu’est-ce qui la rendait injuste à tes yeux?",
+      "Qu’as-tu fait, ou qu’aurais-tu pu faire, pour la changer?"
+    ],
+    "competences": ["équité", "communication"]
+  },
+  {
+    "id": "qp-20",
+    "type": "écrit",
+    "titre": "Un avantage que tu as eu",
+    "description": "Tout le monde ne part pas du même point.",
+    "questions": [
+      "Nomme un avantage que tu as eu et qui t’a ouvert des portes.",
+      "Comment en tiens-tu compte dans tes rapports avec les autres?"
+    ],
+    "competences": ["équité", "conscience de soi"]
+  },
+  {
+    "id": "qp-21",
+    "type": "vidéo",
+    "titre": "Une personne laissée de côté",
+    "description": "Pense à un moment où quelqu’un était tenu à l’écart d’un groupe.",
+    "questions": [
+      "Qu’as-tu fait, ou pas fait?",
+      "Que ferais-tu aujourd’hui dans la même situation?"
+    ],
+    "competences": ["équité", "empathie"]
+  },
+  {
+    "id": "qp-22",
+    "type": "écrit",
+    "titre": "Le choix facile",
+    "description": "Pense à une situation où le choix facile n’était pas le choix juste.",
+    "questions": [
+      "Qu’as-tu choisi, et pourquoi?",
+      "Qu’est-ce que ce choix t’a coûté, ou t’a apporté?"
+    ],
+    "competences": ["éthique", "conscience de soi"]
+  },
+  {
+    "id": "qp-23",
+    "type": "écrit",
+    "titre": "Un secret difficile à garder",
+    "description": "Pense à une confidence que tu hésitais à garder pour toi.",
+    "questions": [
+      "Comment as-tu décidé quoi faire?",
+      "Où places-tu la limite entre la loyauté et le devoir de parler?"
+    ],
+    "competences": ["éthique", "communication"]
+  },
+  {
+    "id": "qp-24",
+    "type": "vidéo",
+    "titre": "Une valeur qui te guide",
+    "description": "Pense à une valeur que tu essaies de respecter au quotidien.",
+    "questions": [
+      "D’où te vient-elle, et comment se voit-elle dans tes gestes?",
+      "Raconte une fois où tu ne l’as pas respectée. Qu’as-tu fait ensuite?"
+    ],
+    "competences": ["éthique", "conscience de soi"]
+  },
+  {
+    "id": "qp-25",
+    "type": "écrit",
+    "titre": "Une vraie responsabilité",
+    "description": "Pense à la première vraie responsabilité qu’on t’a confiée.",
+    "questions": [
+      "Qu’as-tu fait pour mériter cette confiance?",
+      "Qu’est-ce que cette expérience t’a appris sur tes engagements envers les autres?"
+    ],
+    "competences": ["professionnalisme", "motivation"]
+  },
+  {
+    "id": "qp-26",
+    "type": "écrit",
+    "titre": "Une mauvaise journée",
+    "description": "Pense à une journée où tu n’étais pas au meilleur de ta forme, mais où des gens comptaient sur toi.",
+    "questions": [
+      "Comment as-tu rempli ton rôle ce jour-là?",
+      "À quel moment vaut-il mieux demander un relais?"
+    ],
+    "competences": ["professionnalisme", "résilience", "conscience de soi"]
+  },
+  {
+    "id": "qp-27",
+    "type": "vidéo",
+    "titre": "La consigne inutile",
+    "description": "Pense à une consigne, au travail ou à l’école, que tu trouvais inutile.",
+    "questions": [
+      "L’as-tu suivie? Explique.",
+      "Comment exprimes-tu un désaccord à une personne en autorité?"
+    ],
+    "competences": ["professionnalisme", "communication"]
+  },
+  {
+    "id": "qp-28",
+    "type": "écrit",
+    "titre": "Avec les moyens du bord",
+    "description": "Pense à un problème que tu as réglé avec peu de moyens.",
+    "questions": [
+      "Quelles options as-tu envisagées?",
+      "Pourquoi as-tu choisi celle-là, et a-t-elle donné le résultat voulu?"
+    ],
+    "competences": ["résolution de problèmes", "résilience"]
+  },
+  {
+    "id": "qp-29",
+    "type": "écrit",
+    "titre": "Décider sans tout savoir",
+    "description": "Pense à une décision que tu as dû prendre sans avoir toute l’information.",
+    "questions": [
+      "Comment as-tu évalué les risques?",
+      "Qu’aurais-tu voulu savoir avant de décider?"
+    ],
+    "competences": ["résolution de problèmes", "conscience de soi"]
+  },
+  {
+    "id": "qp-30",
+    "type": "vidéo",
+    "titre": "Demander de l’aide",
+    "description": "Pense à un problème que tu n’arrivais pas à régler sans aide.",
+    "questions": [
+      "À qui en as-tu parlé, et à quel moment?",
+      "Qu’est-ce qui rend cette démarche difficile pour toi, et comment la facilites-tu?"
+    ],
+    "competences": ["résolution de problèmes", "collaboration", "conscience de soi"]
+  }
+]

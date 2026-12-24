@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Vue « Réglages » : mode sérieux, format des questions du jour, sauvegarde des données
+   Vue « Réglages » : thème, taille, mode sérieux, format des questions du jour, sauvegarde des données
    ========================================================================== */
 (() => {
   const caseSerieux = $('case-serieux');
@@ -8,20 +8,37 @@
   const champRestaurer = $('fichier-restaurer');
   const resultatSauvegarde = $('resultat-sauvegarde');
 
+  /* ---------- Thème et taille ---------- */
+
+  // Relie un groupe de boutons radio à un réglage d'affichage (theme ou taille).
+  function lierApparence(nom, defaut) {
+    const boutons = [...document.querySelectorAll(`input[type="radio"][name="${nom}"]`)];
+    const synchroniser = () => {
+      const actuel = preferences.lire()[nom];
+      const valeur = boutons.some((b) => b.value === actuel) ? actuel : defaut;
+      for (const bouton of boutons) bouton.checked = bouton.value === valeur;
+    };
+    for (const bouton of boutons) {
+      bouton.addEventListener('change', () => {
+        if (bouton.checked) modifierApparence({ [nom]: bouton.value });
+      });
+    }
+    document.addEventListener('casper:preferences', synchroniser);
+    synchroniser();
+  }
+  lierApparence('theme', 'auto');
+  lierApparence('taille', 'normale');
+
   /* ---------- Mode sérieux ---------- */
 
   function rendreSerieux() {
     caseSerieux.checked = modeSerieux();
     etatSerieux.textContent = modeSerieux()
-      ? 'Mode sérieux activé : la flamme, la série de jours et les messages d’encouragement sont masqués.'
+      ? 'Mode sérieux activé : la flamme, la série de jours, les messages d’encouragement et les paysages sont masqués.'
       : 'La flamme et la série de jours sont affichées.';
   }
 
-  caseSerieux.addEventListener('change', () => {
-    preferences.modifier({ serieux: caseSerieux.checked });
-    appliquerModeSerieux();
-    signaler('preferences', { serieux: caseSerieux.checked });
-  });
+  caseSerieux.addEventListener('change', () => modifierApparence({ serieux: caseSerieux.checked }));
   document.addEventListener('casper:preferences', (evenement) => {
     if ('serieux' in (evenement.detail || {})) rendreSerieux();
   });
@@ -82,6 +99,7 @@
       }
       stockage.ecrire('scenarios-perso', [...parId.values()].slice(-200));
     }
+    const situations = resultatsCompetences.fusionner(d.competences);
     let brouillons = 0;
     for (const [cle, valeur] of Object.entries(d)) {
       const permise = cle.startsWith('brouillon:') || cle === 'prefs' || cle === 'serie';
@@ -90,7 +108,8 @@
         if (cle.startsWith('brouillon:')) brouillons += 1;
       }
     }
-    return { reponses, scenarios, brouillons };
+    appliquerApparence();
+    return { reponses, scenarios, situations, brouillons };
   }
 
   champRestaurer.addEventListener('change', async () => {
@@ -101,13 +120,14 @@
       const bilan = restaurer(await lireJson(fichier));
       resultatSauvegarde.className = 'alerte alerte-succes';
       resultatSauvegarde.append(el('p', {},
-        `Sauvegarde restaurée : ${pluriel(bilan.reponses, 'réponse ajoutée', 'réponses ajoutées')}, ${pluriel(bilan.scenarios, 'scénario personnel ajouté', 'scénarios personnels ajoutés')}, ${pluriel(bilan.brouillons, 'brouillon ajouté', 'brouillons ajoutés')}. Rien n’a été effacé.`));
+        `Sauvegarde restaurée : ${pluriel(bilan.reponses, 'réponse ajoutée', 'réponses ajoutées')}, ${pluriel(bilan.situations, 'situation de compétences ajoutée', 'situations de compétences ajoutées')}, ${pluriel(bilan.scenarios, 'scénario importé ajouté', 'scénarios importés ajoutés')}, ${pluriel(bilan.brouillons, 'brouillon ajouté', 'brouillons ajoutés')}. Rien n’a été effacé.`));
     } catch (erreur) {
       resultatSauvegarde.className = 'alerte alerte-erreur';
       resultatSauvegarde.append(el('p', {}, erreur.message));
     } finally {
       champRestaurer.value = '';
       signaler('historique', { restauration: true });
+      signaler('preferences', { restauration: true });
     }
   });
 

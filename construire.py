@@ -16,6 +16,7 @@ import subprocess
 import tempfile
 import urllib.parse
 import zipfile
+from datetime import datetime
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -24,6 +25,10 @@ RACINE = Path(__file__).resolve().parent
 SRC = RACINE / 'src'
 DIST = RACINE / 'dist'
 AVERTISSEMENT = 'Outil de pratique non affilié à Altus ni à Acuity Insights. Les notes sont des estimations.'
+COMPETENCES = {'collaboration', 'communication', 'empathie', 'équité', 'éthique', 'motivation',
+               'résolution de problèmes', 'professionnalisme', 'résilience', 'conscience de soi'}
+# Polices intégrées au fichier (licence OFL, voir src/polices/LICENCES.txt) : nom, fichier, graisses de la police variable.
+POLICES = [('Gabarito', 'gabarito.woff2', '400 900'), ('Figtree', 'figtree.woff2', '300 900')]
 
 
 def lire(nom):
@@ -79,7 +84,80 @@ def favicon():
 def logo():
     svg = svg_icone()
     assert svg.startswith('<svg ') and svg.count('id="degrade-icone"') == 1
-    return svg.replace('<svg ', '<svg width="40" height="40" focusable="false" ', 1)
+    return svg.replace('<svg ', '<svg width="46" height="46" focusable="false" ', 1)
+
+
+def polices():
+    regles = []
+    for nom, fichier, graisses in POLICES:
+        donnees = base64.b64encode((SRC / 'polices' / fichier).read_bytes()).decode('ascii')
+        regles.append(f"@font-face {{ font-family: '{nom}'; font-style: normal; font-weight: {graisses}; font-display: block; "
+                      f"src: url(data:font/woff2;base64,{donnees}) format('woff2'); }}")
+    return '\n'.join(regles)
+
+
+def icones():
+    # Tracés des icônes, lus dans src/commun.js (TRACES_ICONES) : une seule source pour la page et le script.
+    bloc = re.search(r'const TRACES_ICONES = \{\n(.*?)\n\};', lire('commun.js'), re.S).group(1)
+    resultat = {}
+    for nom, traces in re.findall(r"^  (\w+): \[(.*)\],$", bloc, re.M):
+        chemins = ''.join(f'<path d="{d}"/>' for d in re.findall(r"'([^']+)'", traces))
+        resultat[nom] = ('<svg class="icone" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" '
+                         f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{chemins}</svg>')
+    return resultat
+
+
+def decor(nom):
+    return re.sub(r'>\s+<', '><', lire(f'decors/{nom}.svg')).strip()
+
+
+def apostrophes(valeur):
+    # Typographie des textes affichés : apostrophe courbe (les fichiers JSON peuvent utiliser l'apostrophe droite)
+    # et espace insécable entre un nombre et son unité.
+    if isinstance(valeur, str):
+        return re.sub(r'(\d) (h|min|s|ans|%|\$)(?!\w)', '\\1\u00a0\\2', valeur.replace("'", '’'))
+    if isinstance(valeur, list):
+        return [apostrophes(v) for v in valeur]
+    if isinstance(valeur, dict):
+        return {cle: apostrophes(v) for cle, v in valeur.items()}
+    return valeur
+
+
+def situations_competences():
+    # Situations de la vue Compétences : chaque indice doit être un extrait exact et unique du texte, sans chevauchement.
+    liste = json.loads(lire('situations-competences.json'))
+    assert len({s['id'] for s in liste}) == len(liste), 'situations-competences.json : identifiant en double.'
+    for s in liste:
+        noms = [c['competence'] for c in s['presentes'] + s['defendables']]
+        assert set(noms) <= COMPETENCES and len(set(noms)) == len(noms), f"{s['id']} : compétence inconnue ou répétée."
+        assert 2 <= len(s['presentes']) <= 3 and all(c['pourquoi'].strip() for c in s['presentes'] + s['defendables']), f"{s['id']} : correction incomplète."
+        positions = []
+        for c in s['presentes']:
+            assert s['texte'].count(c['indice']) == 1, f"{s['id']} : indice absent ou répété dans le texte ({c['indice']})."
+            debut = s['texte'].index(c['indice'])
+            positions.append((debut, debut + len(c['indice'])))
+        positions.sort()
+        assert all(a[1] <= b[0] for a, b in zip(positions, positions[1:])), f"{s['id']} : indices qui se chevauchent."
+    return liste
+
+
+def questions_personnelles():
+    liste = json.loads(lire('questions-personnelles.json'))
+    assert len({q['id'] for q in liste}) == len(liste) and all(re.fullmatch(r'qp-\d+', q['id']) for q in liste), 'questions-personnelles.json : identifiants qp-NN uniques attendus.'
+    for q in liste:
+        assert set(q['competences']) <= COMPETENCES and len(q['questions']) == 2 and q['type'] in ('écrit', 'vidéo'), f"{q['id']} : question invalide."
+    return liste
+
+
+def dates_casper():
+    # Séances officielles du test, avec leur source et la date de la vérification.
+    donnees = json.loads(lire('dates-casper.json'))
+    dates = [s['date'] for s in donnees['seances']]
+    assert dates == sorted(set(dates)) and donnees['sources'], 'dates-casper.json : dates uniques en ordre et sources attendues.'
+    for s in donnees['seances']:
+        datetime.strptime(f"{s['date']} {s['heure']}", '%Y-%m-%d %H:%M')
+    datetime.strptime(donnees['verifie'], '%Y-%m-%d')
+    return {cle: donnees[cle] for cle in ('cycle', 'verifie', 'page_officielle', 'seances')}
 
 
 def depot_github():
@@ -91,8 +169,10 @@ def depot_github():
 
 
 def guillemets(texte):
-    # Typographie : espace insécable entre les guillemets français et le texte, pour qu'un « ne reste pas seul en fin de ligne.
-    return texte.replace('« ', '«\u00a0').replace(' »', '\u00a0»')
+    # Typographie : espace insécable entre les guillemets français et le texte, et avant le deux-points,
+    # pour qu'un signe ne reste pas seul au bout ou au début d'une ligne. (Dans le code JavaScript, où l'on trouve
+    # aussi « a ? b : c », l'espace insécable est une espace comme une autre.)
+    return texte.replace('« ', '«\u00a0').replace(' »', '\u00a0»').replace(' : ', '\u00a0: ')
 
 
 def notes_de_version(v):
@@ -142,31 +222,48 @@ def main():
     depot = depot_github()
     page_versions = f'https://github.com/{depot}/releases'
 
+    donnees = {
+        'DONNEES_SCENARIOS': apostrophes(scenarios),
+        'DONNEES_PERSONNELLES': apostrophes(questions_personnelles()),
+        'SITUATIONS_COMPETENCES': apostrophes(situations_competences()),
+        'DATES_CASPER': dates_casper(),
+        'JOURNAL_VERSIONS': versions,
+        'DEPOT_GITHUB': depot,
+    }
     script = '\n\n'.join([
-        f'const DONNEES_SCENARIOS = {json_js(scenarios)};\nconst JOURNAL_VERSIONS = {json_js(versions)};\nconst DEPOT_GITHUB = {json_js(depot)};',
-        *(lire(n).rstrip() for n in ['commun.js', 'jour.js', 'pratique.js', 'reglages.js', 'maj.js', 'app.js']),
+        '\n'.join(f'const {nom} = {json_js(valeur)};' for nom, valeur in donnees.items()),
+        *(lire(n).rstrip() for n in ['commun.js', 'jour.js', 'pratique.js', 'competences.js', 'decompte.js', 'reglages.js', 'maj.js', 'app.js']),
     ])
-    assert '</script' not in script.lower()
-    with tempfile.NamedTemporaryFile('w', suffix='.js', delete=False, encoding='utf-8') as f:
-        f.write(script)
-    subprocess.run(['node', '--check', f.name], check=True)
+    apparence = lire('apparence.js').rstrip()
+    assert '</script' not in (script + apparence).lower()
 
-    style = '\n\n'.join(lire(n).rstrip() for n in ['commun.css', 'jour.css', 'pratique.css', 'app.css'])
-    html = (lire('gabarit.html')
+    style = '\n\n'.join([polices(), *(lire(n).rstrip() for n in ['commun.css', 'decors.css', 'app.css', 'jour.css', 'pratique.css', 'competences.css'])])
+    traces = icones()
+    html = re.sub(r'\{\{ICONE:(\w+)\}\}', lambda m: traces[m.group(1)], lire('gabarit.html'))
+    html = re.sub(r'\{\{DECOR:(\w+)\}\}', lambda m: decor(m.group(1)), html)
+    html = (html
+            .replace('/*APPARENCE*/', apparence)
             .replace('/*STYLE*/', style)
             .replace('/*SCRIPT*/', script)
             .replace('{{VERSION}}', version)
             .replace('{{PAGE_VERSIONS}}', page_versions)
             .replace('{{FAVICON}}', favicon())
             .replace('{{LOGO}}', logo()))
-    html = guillemets(html)
+    # Tout sauf les styles : en CSS, l'espace insécable ne sépare pas les mots.
+    html = ''.join(m if m.startswith('<style>') else guillemets(m) for m in re.split(r'(<style>[\s\S]*?</style>)', html))
     scripts = re.findall(r'<script>([\s\S]*?)</script>', html)
     styles = re.findall(r'<style>([\s\S]*?)</style>', html)
-    assert len(scripts) == 1 and len(styles) == 1
+    assert len(scripts) == 2 and len(styles) == 1
+    for source in scripts:
+        with tempfile.NamedTemporaryFile('w', suffix='.js', encoding='utf-8') as f:
+            f.write(source)
+            f.flush()
+            subprocess.run(['node', '--check', f.name], check=True)
     csp = "; ".join([
         "default-src 'none'",
-        f"script-src 'sha256-{empreinte(scripts[0])}'",
+        'script-src ' + ' '.join(f"'sha256-{empreinte(s)}'" for s in scripts),
         f"style-src 'sha256-{empreinte(styles[0])}'",
+        "font-src data:",
         "img-src data:",
         "media-src blob:",
         "connect-src https://api.github.com",
@@ -189,6 +286,7 @@ def main():
     im.save(dossier / 'fichiers' / 'icone.ico', sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
     im.save(dossier / 'fichiers' / 'icone.icns')
     im.resize((256, 256), Image.LANCZOS).save(dossier / 'fichiers' / 'icone.png')
+    shutil.copyfile(SRC / 'polices' / 'LICENCES.txt', dossier / 'fichiers' / 'licences-polices.txt')
 
     # Installateurs et outils de mise à jour (bouton « Mettre à jour maintenant »).
     inst = SRC / 'installateurs'
@@ -240,7 +338,8 @@ def main():
     print(f'Version {version} : {dossier / "fichiers" / "advent-of-casper.html"} ({len(html.encode()) // 1024} Ko)')
     print(f'Archive : {archive} ({archive.stat().st_size // 1024} Ko)')
     print(f'Notes de version : {notes}')
-    print(f'Scénarios intégrés : {len(scenarios)} · CSP : {csp[:60]}…')
+    print(f"Contenu : {len(scenarios)} scénarios, {len(donnees['DONNEES_PERSONNELLES'])} questions personnelles, "
+          f"{len(donnees['SITUATIONS_COMPETENCES'])} situations de compétences, {len(donnees['DATES_CASPER']['seances'])} séances du Casper")
 
 
 if __name__ == '__main__':
